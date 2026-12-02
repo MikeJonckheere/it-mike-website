@@ -44,9 +44,15 @@
   </url>
   <url>
     <loc>https://it-mike.be/cve/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://it-mike.be/cve/2026-12-02/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://it-mike.be/cve/2026-10-29/</loc>

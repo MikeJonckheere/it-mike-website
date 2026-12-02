@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CVE-briefing 02/12/2026 – 4 kritiek, 4 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Hackers misbruiken een kritiek lek in de populaire WordPress-plugin WP Rocket en een lek in TYPO3, een CMS dat veel overheidssites gebruikt. Ook de bestandsserver Rejetto HFS wordt aangevallen. Gebruikt uw personeel oudere iPhones? WhatsApp gaat hen verplichten om iOS bij te werken na aanvallen via "/>
+<meta name="author" content="Mike Jonckheere — IT-Mike"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://it-mike.be/cve/2026-12-02/"/>
+<link rel="icon" type="image/png" href="/media/Favicon.png"/>
+<link rel="apple-touch-icon" href="/media/Favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://it-mike.be/cve/2026-12-02/"/>
+<meta property="og:title" content="CVE-briefing 02/12/2026 – 4 kritiek, 4 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Hackers misbruiken een kritiek lek in de populaire WordPress-plugin WP Rocket en een lek in TYPO3, een CMS dat veel overheidssites gebruikt. Ook de bestandsserver Rejetto HFS wordt aangevallen. Gebruikt uw personeel oudere iPhones? WhatsApp gaat hen verplichten om iOS bij te werken na aanvallen via "/>
+<meta property="og:locale" content="nl_BE"/>
+<meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 02/12/2026", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "nl-BE", "description": "Hackers misbruiken een kritiek lek in de populaire WordPress-plugin WP Rocket en een lek in TYPO3, een CMS dat veel overheidssites gebruikt. Ook de bestandsserver Rejetto HFS wordt aangevallen. Gebruikt uw personeel oudere iPhones? WhatsApp gaat hen verplichten om iOS bij te werken na aanvallen via ", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/2026-12-02/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="stylesheet" href="/cve/cve.css"/>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Sluit menu">×</button>
+  <a href="/#diensten" class="mobile-link"><span>01</span>Diensten</a>
+  <a href="/#werkwijze" class="mobile-link"><span>02</span>Werkwijze</a>
+  <a href="/#over" class="mobile-link"><span>03</span>Over Mike</a>
+  <a href="#contact" class="mobile-link"><span>04</span>Contact</a>
+  <a href="tel:+32496797671" class="mobile-call">04 96 79 76 71</a>
+</div>
+
+<nav id="navbar" class="nav scrolled">
+  <a href="/" class="nav-brand" aria-label="IT-Mike home">
+    <img src="/media/Dog mark.png" alt="" class="nav-dog"/>
+    <span class="nav-name">MIKE JONCKHEERE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#diensten"><span class="nav-num">01</span>Diensten</a></li>
+    <li><a href="/#werkwijze"><span class="nav-num">02</span>Werkwijze</a></li>
+    <li><a href="/#over"><span class="nav-num">03</span>Over Mike</a></li>
+    <li><a href="#contact"><span class="nav-num">04</span>Contact</a></li>
+  </ul>
+  <a href="tel:+32496797671" class="nav-cta"><span class="nav-cta-dot"></span>04 96 79 76 71</a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+
+<section class="section cve-hero">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · woensdag 2 december 2026</div>
+    <h1 class="section-title">WordPress en TYPO3 actief aangevallen. <em>Oude iPhones: nu updaten.</em></h1>
+    <p class="section-sub">Hackers misbruiken een kritiek lek in de populaire WordPress-plugin WP Rocket en een lek in TYPO3, een CMS dat veel overheidssites gebruikt. Ook de bestandsserver Rejetto HFS wordt aangevallen. Gebruikt uw personeel oudere iPhones? WhatsApp gaat hen verplichten om iOS bij te werken na aanvallen via websites.</p>
+    <div class="cve-meta"><span>Periode <strong>1/12 ochtend – 2/12 ochtend</strong></span><span>Bijgewerkt <strong>02/12/2026</strong></span><a href="#archief">Archief →</a></div>
+  </div>
+  <div class="cve-stats">
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">4</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">4</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">3</div><div class="cve-stat-label">Nieuwe fixes</div></div>
+  </div>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">3</span></a><a href="#algemeen">Algemeen <span class="cve-count">1</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">2</span></a></nav>
+</section>
+
+<section class="section cve-group reveal" id="systeembeheer">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
+    <h2 class="section-title">Servers, NAS <em>&amp; bestandsdeling.</em></h2>
+    <p class="section-sub">Voor wie Linux-servers, NAS-toestellen of zelfgehoste diensten beheert.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.3</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Rejetto HFS (HTTP File Server)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500" target="_blank" rel="noopener">CVE-2026-61500</a></div>
+      <p class="cve-what">Zonder login kan een aanvaller zich voordoen als beheerder van deze eenvoudige bestandsserver en er code op uitvoeren. CISA zette het lek op 30/11 op de lijst van actief misbruikte kwetsbaarheden; gekraakte HFS-servers werden gebruikt als springplank voor verdere aanvallen. De score is 9.3 (CVSS 4) of 9.8 (CVSS 3.1), afhankelijk van de bron.</p>
+      <ul class="cve-steps"><li>HFS 3.0.0 t/m 3.2.0 → updaten naar 3.2.1 of nieuwer (patch bestaat sinds juli 2026)</li><li>HFS niet rechtstreeks op het internet zetten; gebruik VPN</li><li>Controleer de HFS-configuratie op onbekende &#x27;server_code&#x27; en wijzig beheerderswachtwoorden</li></ul>
+      <div class="cve-sources"><a href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/" target="_blank" rel="noopener">BleepingComputer – HFS <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">The Hacker News – HFS &amp; TYPO3 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Linux NFS-server (NFS2ROOT)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362" target="_blank" rel="noopener">CVE-2026-99362</a></div>
+      <p class="cve-what">Via het netwerk en zonder login kan een aanvaller een Linux-server of NAS die bestanden deelt via NFS 4.1/4.2 overnemen. Het CCB waarschuwde op 30/11. Misbruik is nog niet bekend; of een publiek exploit circuleert, spreken bronnen elkaar tegen.</p>
+      <ul class="cve-steps"><li>Kernel bijwerken en herstarten: 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.61 of 7.3.2 (of de backport van je distributie)</li><li>NAS met NFS (Synology, QNAP, TrueNAS …)? Firmware-updates van de fabrikant opvolgen</li><li>Poort 2049 (NFS) nooit open zetten naar het internet</li><li>Nog niet kunnen updaten? NFS 4.1 en 4.2 uitschakelen in de NFS-configuratie</li></ul>
+      <div class="cve-sources"><a href="https://watchtowr.com/intelligence/nfs2root-linux-nfs-cve-2026-99362-faq/" target="_blank" rel="noopener">watchTowr – NFS2ROOT FAQ <span aria-hidden="true">↗</span></a><a href="https://cybernews.com/security/nfs2root-linux-kernel-vulnerability-exposes-nas-kubernetes/" target="_blank" rel="noopener">Cybernews – NFS2ROOT <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        
+      </div>
+      <h3 class="cve-title">Linux-kernel via USB (USB2Shell)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-98232" target="_blank" rel="noopener">CVE-2026-98232</a></div>
+      <p class="cve-what">Wie fysiek een speciaal gemaakt USB-toestel in een Linux-machine steekt, kan er zonder login root worden. Kernels vanaf 6.5 zijn kwetsbaar. Er zijn geen aanvallen bekend en er is nog geen officiële score.</p>
+      <ul class="cve-steps"><li>Kernel-update van je distributie installeren en herstarten</li><li>Machines zonder nood aan USB-opslag: drivers usb-storage en uas blokkeren</li><li>Servers en kiosk-pc&#x27;s fysiek afschermen; overweeg USBGuard</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html" target="_blank" rel="noopener">The Hacker News – USB2Shell <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="algemeen">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 02</span>Algemeen</div>
+    <h2 class="section-title">Voor <em>iedereen.</em></h2>
+    <p class="section-sub">Telefoons, tablets en apps die elke medewerker of zaakvoerder gebruikt.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        
+      </div>
+      <h3 class="cve-title">iPhone met oudere iOS-versie (WhatsApp-waarschuwing)</h3>
+      
+      <p class="cve-what">Aanvallers besmetten iPhones met een verouderde iOS-versie louter via een bezoek aan een kwaadaardige of gehackte website. WhatsApp meldde op 1/12 dat het gebruikers op kwetsbare versies zal uitloggen en verplichten iOS bij te werken. Welke CVE&#x27;s het precies zijn, is niet bekendgemaakt.</p>
+      <ul class="cve-steps"><li>Alle bedrijfs-iPhones en -iPads bijwerken naar de nieuwste iOS/iPadOS (Instellingen → Algemeen → Software-update)</li><li>Oude toestellen die geen updates meer krijgen, uit dienst nemen</li><li>Automatische updates aanzetten</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html" target="_blank" rel="noopener">The Hacker News – WhatsApp &amp; iOS <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="cameras">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 03</span>Camera&#x27;s &amp; toegang</div>
+    <h2 class="section-title">Camera&#x27;s &amp; <em>toegangscontrole.</em></h2>
+    <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
+  </div>
+  
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen.</p>
+</section>
+<section class="section cve-group reveal" id="websites">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 04</span>Websites &amp; webshops</div>
+    <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
+    <p class="section-sub">WordPress, TYPO3, Joomla en PHP-hosting.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">WP Rocket (WordPress)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125812" target="_blank" rel="noopener">CVE-2026-125812</a></div>
+      <p class="cve-what">Zonder login kan een aanvaller PHP-code op je site zetten en uitvoeren. Sinds 26/11 lopen geautomatiseerde aanvallen. Alleen sites met &#x27;LazyLoad for CSS background images&#x27; of &#x27;Host Fonts Locally&#x27; aan zijn kwetsbaar (standaard uit).</p>
+      <ul class="cve-steps"><li>WP Rocket updaten naar 3.24.2 of nieuwer</li><li>Kan dat niet meteen? Beide opties uitzetten onder WP Rocket → Page Optimization → Media</li><li>Een update verwijdert geen geplaatste backdoors: zoek naar onbekende .php-bestanden en verdachte uitgaande verbindingen</li><li>Iets gevonden? Behandel de site als gehackt</li></ul>
+      <div class="cve-sources"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank" rel="noopener">BleepingComputer – WP Rocket <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html" target="_blank" rel="noopener">The Hacker News – WP Rocket <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.4</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">TYPO3 CMS</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125160" target="_blank" rel="noopener">CVE-2026-125160</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119623" target="_blank" rel="noopener">CVE-2026-119623</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119622" target="_blank" rel="noopener">CVE-2026-119622</a></div>
+      <p class="cve-what">Een lek in de formulieren (score 6.3) wordt actief misbruikt en staat sinds 30/11 op de CISA-lijst. Dezelfde update dicht ook een kritiek installer-lek (9.4) waarmee een gewone redacteur beheerder kan worden en code kan uitvoeren; voor dat lek is geen misbruik gemeld.</p>
+      <ul class="cve-steps"><li>Updaten naar 14.3.12, 13.4.40 of 12.4.52 (ELTS: 11.5.57 of 10.4.63)</li><li>Geen Apache? Zorg dat de upload-map van formulieren een strikte Content-Security-Policy krijgt (nginx: handmatig instellen)</li><li>Zoek in de webroot naar bestanden die met FIRST_INSTALL beginnen en verwijder ze</li><li>Controleer of er onbekende beheerders zijn bijgekomen</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">The Hacker News – HFS &amp; TYPO3 <span aria-hidden="true">↗</span></a><a href="https://corgea.com/research/cve-2026-119623-119622-119621-125159-125160-typo3-installer-rce-chain-november-2026/" target="_blank" rel="noopener">Corgea – TYPO3 installer-keten <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+
+<section class="section cve-fixed reveal" id="opgelost">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ FIX</span>Opgelost</div>
+    <h2 class="section-title">Nieuwe <em>patches.</em></h2>
+    <p class="section-sub">Updates die sinds de vorige briefing verschenen.</p>
+  </div>
+  <div class="cve-fixed-list">
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">WP Rocket</span>
+      <span class="cve-fixed-ver">3.24.2</span>
+      <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">TYPO3 CMS</span>
+      <span class="cve-fixed-ver">14.3.12 / 13.4.40 / 12.4.52</span>
+      <a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Linux-kernel (NFS2ROOT)</span>
+      <span class="cve-fixed-ver">6.12.117 / 6.18.61 / 7.3.2</span>
+      <a href="https://watchtowr.com/intelligence/nfs2root-linux-nfs-cve-2026-99362-faq/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div></div>
+</section>
+
+<section class="section reveal" id="archief">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
+    <h2 class="section-title">Eerder <em>gemeld.</em></h2>
+  </div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-02/" aria-current="page">02/12/2026</a><a href="/cve/2026-10-29/">29/10/2026</a><a href="/cve/2026-10-28/">28/10/2026</a></div>
+</section>
+
+<section class="section wb-contact reveal" id="contact">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ CONTACT</span>Hulp nodig?</div>
+    <h2 class="section-title">Geen tijd om <em>te patchen?</em></h2>
+    <p class="section-sub">Ik volg dit dagelijks op voor kmo's en lokale besturen in West-Vlaanderen. Bel of mail, dan bekijken we samen wat er bij u moet gebeuren.</p>
+  </div>
+  <div class="wb-contact-actions">
+    <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2002/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+  </div>
+</section>
+
+<p class="cve-disclaimer">Deze briefing wordt automatisch samengesteld uit publieke bronnen (CCB, CISA, NVD, advisories van leveranciers en vakpers), met een link naar elke bron. Ze is informatief en zonder garantie: controleer versienummers en stappen altijd bij de leverancier voordat u updates uitrolt.</p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-brand">
+      <img src="/media/Dog mark.png" alt="IT-Mike" class="footer-dog"/>
+      <span class="footer-name">MIKE JONCKHEERE</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 IT-Mike — Mike Jonckheere — Ardooie</span>
+      <span class="footer-sep">·</span>
+      <a href="https://mjon.be">→ MJON.be</a>
+    </div>
+  </div>
+  <div class="footer-areas">
+    <span>Actief in:</span>
+    <a href="/ardooie/">Ardooie</a> ·
+    <a href="/lichtervelde/">Lichtervelde</a> ·
+    <a href="/pittem/">Pittem</a> ·
+    <a href="/izegem/">Izegem</a> ·
+    <a href="/roeselare/">Roeselare</a>
+    <span>· en de ruime regio</span>
+  </div>
+  <div class="footer-bar">
+    <address class="footer-address">
+      <strong>IT-Mike</strong> · Mike Jonckheere · Ardooie, 8850 West-Vlaanderen · België ·
+      <a href="tel:+32496797671">+32 496 79 76 71</a> ·
+      <a href="mailto:mike@it-mike.be">mike@it-mike.be</a>
+    </address>
+    <span>🔒 Geen cookies · GDPR-conform via Cloudflare Web Analytics · BTW BE0780.671.242</span>
+  </div>
+</footer>
+
+<script>
+var mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('navBurger').addEventListener('click', function() { mobileMenu.classList.add('open'); });
+document.getElementById('mobileClose').addEventListener('click', function() { mobileMenu.classList.remove('open'); });
+document.querySelectorAll('.mobile-link').forEach(function(l) { l.addEventListener('click', function() { mobileMenu.classList.remove('open'); }); });
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+}
+</script>
+</body>
+</html>

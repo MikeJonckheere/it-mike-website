@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-02",
+  "period": "1/12 ochtend – 2/12 ochtend",
+  "headline": "WordPress en TYPO3 actief aangevallen.",
+  "headline_em": "Oude iPhones: nu updaten.",
+  "summary": "Hackers misbruiken een kritiek lek in de populaire WordPress-plugin WP Rocket en een lek in TYPO3, een CMS dat veel overheidssites gebruikt. Ook de bestandsserver Rejetto HFS wordt aangevallen. Gebruikt uw personeel oudere iPhones? WhatsApp gaat hen verplichten om iOS bij te werken na aanvallen via websites.",
+  "stats": {
+    "critical": 4,
+    "exploited": 4,
+    "fixes": 3
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Servers, NAS",
+      "title_em": "& bestandsdeling.",
+      "sub": "Voor wie Linux-servers, NAS-toestellen of zelfgehoste diensten beheert.",
+      "items": [
+        {
+          "product": "Rejetto HFS (HTTP File Server)",
+          "cves": [
+            "CVE-2026-61500"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Zonder login kan een aanvaller zich voordoen als beheerder van deze eenvoudige bestandsserver en er code op uitvoeren. CISA zette het lek op 30/11 op de lijst van actief misbruikte kwetsbaarheden; gekraakte HFS-servers werden gebruikt als springplank voor verdere aanvallen. De score is 9.3 (CVSS 4) of 9.8 (CVSS 3.1), afhankelijk van de bron.",
+          "steps": [
+            "HFS 3.0.0 t/m 3.2.0 → updaten naar 3.2.1 of nieuwer (patch bestaat sinds juli 2026)",
+            "HFS niet rechtstreeks op het internet zetten; gebruik VPN",
+            "Controleer de HFS-configuratie op onbekende 'server_code' en wijzig beheerderswachtwoorden"
+          ],
+          "sources": [
+            {
+              "label": "BleepingComputer – HFS",
+              "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/"
+            },
+            {
+              "label": "The Hacker News – HFS & TYPO3",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+            }
+          ]
+        },
+        {
+          "product": "Linux NFS-server (NFS2ROOT)",
+          "cves": [
+            "CVE-2026-99362"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via het netwerk en zonder login kan een aanvaller een Linux-server of NAS die bestanden deelt via NFS 4.1/4.2 overnemen. Het CCB waarschuwde op 30/11. Misbruik is nog niet bekend; of een publiek exploit circuleert, spreken bronnen elkaar tegen.",
+          "steps": [
+            "Kernel bijwerken en herstarten: 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.117, 6.18.61 of 7.3.2 (of de backport van je distributie)",
+            "NAS met NFS (Synology, QNAP, TrueNAS …)? Firmware-updates van de fabrikant opvolgen",
+            "Poort 2049 (NFS) nooit open zetten naar het internet",
+            "Nog niet kunnen updaten? NFS 4.1 en 4.2 uitschakelen in de NFS-configuratie"
+          ],
+          "sources": [
+            {
+              "label": "watchTowr – NFS2ROOT FAQ",
+              "url": "https://watchtowr.com/intelligence/nfs2root-linux-nfs-cve-2026-99362-faq/"
+            },
+            {
+              "label": "Cybernews – NFS2ROOT",
+              "url": "https://cybernews.com/security/nfs2root-linux-kernel-vulnerability-exposes-nas-kubernetes/"
+            }
+          ]
+        },
+        {
+          "product": "Linux-kernel via USB (USB2Shell)",
+          "cves": [
+            "CVE-2026-98232"
+          ],
+          "score": "",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie fysiek een speciaal gemaakt USB-toestel in een Linux-machine steekt, kan er zonder login root worden. Kernels vanaf 6.5 zijn kwetsbaar. Er zijn geen aanvallen bekend en er is nog geen officiële score.",
+          "steps": [
+            "Kernel-update van je distributie installeren en herstarten",
+            "Machines zonder nood aan USB-opslag: drivers usb-storage en uas blokkeren",
+            "Servers en kiosk-pc's fysiek afschermen; overweeg USBGuard"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – USB2Shell",
+              "url": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Telefoons, tablets en apps die elke medewerker of zaakvoerder gebruikt.",
+      "items": [
+        {
+          "product": "iPhone met oudere iOS-versie (WhatsApp-waarschuwing)",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Aanvallers besmetten iPhones met een verouderde iOS-versie louter via een bezoek aan een kwaadaardige of gehackte website. WhatsApp meldde op 1/12 dat het gebruikers op kwetsbare versies zal uitloggen en verplichten iOS bij te werken. Welke CVE's het precies zijn, is niet bekendgemaakt.",
+          "steps": [
+            "Alle bedrijfs-iPhones en -iPads bijwerken naar de nieuwste iOS/iPadOS (Instellingen → Algemeen → Software-update)",
+            "Oude toestellen die geen updates meer krijgen, uit dienst nemen",
+            "Automatische updates aanzetten"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – WhatsApp & iOS",
+              "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WordPress, TYPO3, Joomla en PHP-hosting.",
+      "items": [
+        {
+          "product": "WP Rocket (WordPress)",
+          "cves": [
+            "CVE-2026-125812"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Zonder login kan een aanvaller PHP-code op je site zetten en uitvoeren. Sinds 26/11 lopen geautomatiseerde aanvallen. Alleen sites met 'LazyLoad for CSS background images' of 'Host Fonts Locally' aan zijn kwetsbaar (standaard uit).",
+          "steps": [
+            "WP Rocket updaten naar 3.24.2 of nieuwer",
+            "Kan dat niet meteen? Beide opties uitzetten onder WP Rocket → Page Optimization → Media",
+            "Een update verwijdert geen geplaatste backdoors: zoek naar onbekende .php-bestanden en verdachte uitgaande verbindingen",
+            "Iets gevonden? Behandel de site als gehackt"
+          ],
+          "sources": [
+            {
+              "label": "BleepingComputer – WP Rocket",
+              "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/"
+            },
+            {
+              "label": "The Hacker News – WP Rocket",
+              "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+            }
+          ]
+        },
+        {
+          "product": "TYPO3 CMS",
+          "cves": [
+            "CVE-2026-125160",
+            "CVE-2026-119623",
+            "CVE-2026-119622"
+          ],
+          "score": "9.4",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een lek in de formulieren (score 6.3) wordt actief misbruikt en staat sinds 30/11 op de CISA-lijst. Dezelfde update dicht ook een kritiek installer-lek (9.4) waarmee een gewone redacteur beheerder kan worden en code kan uitvoeren; voor dat lek is geen misbruik gemeld.",
+          "steps": [
+            "Updaten naar 14.3.12, 13.4.40 of 12.4.52 (ELTS: 11.5.57 of 10.4.63)",
+            "Geen Apache? Zorg dat de upload-map van formulieren een strikte Content-Security-Policy krijgt (nginx: handmatig instellen)",
+            "Zoek in de webroot naar bestanden die met FIRST_INSTALL beginnen en verwijder ze",
+            "Controleer of er onbekende beheerders zijn bijgekomen"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – HFS & TYPO3",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+            },
+            {
+              "label": "Corgea – TYPO3 installer-keten",
+              "url": "https://corgea.com/research/cve-2026-119623-119622-119621-125159-125160-typo3-installer-rce-chain-november-2026/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "product": "WP Rocket",
+      "fix": "3.24.2",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/"
+    },
+    {
+      "product": "TYPO3 CMS",
+      "fix": "14.3.12 / 13.4.40 / 12.4.52",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+    },
+    {
+      "product": "Linux-kernel (NFS2ROOT)",
+      "fix": "6.12.117 / 6.18.61 / 7.3.2",
+      "url": "https://watchtowr.com/intelligence/nfs2root-linux-nfs-cve-2026-99362-faq/"
+    }
+  ]
+}
