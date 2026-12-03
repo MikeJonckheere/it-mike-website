@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-03",
+  "period": "2/12 ochtend – 3/12 ochtend",
+  "headline": "Drupal en GeoServer onder vuur.",
+  "headline_em": "Chrome en Android: nu updaten.",
+  "summary": "Gemeentesites op Drupal en kaartservers met GeoServer worden actief aangevallen; de patches bestaan al sinds eind november of oktober, dus wie nog niet bijwerkte, moet dat nu doen. Daarnaast verschenen grote updates voor Chrome en Android, en kritieke lekken in HPE Aruba Central en het boekhoud- en CRM-pakket Dolibarr. Voor Dolibarr is nog geen stabiele versie met de oplossing.",
+  "stats": {
+    "critical": 4,
+    "exploited": 2,
+    "fixes": 4
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Netwerk, servers",
+      "title_em": "& bedrijfssoftware.",
+      "sub": "Voor wie netwerkbeheer, GIS-servers of zelfgehoste bedrijfsapplicaties beheert.",
+      "items": [
+        {
+          "product": "GeoServer (kaart- en GIS-server)",
+          "cves": [
+            "CVE-2026-120705",
+            "CVE-2026-129243"
+          ],
+          "score": "8.6",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Zonder login kan een aanvaller bestanden lezen of beheerdersfuncties gebruiken op deze kaartserver, die veel gemeenten en intercommunales inzetten. Sinds 25/11 scannen aanvallers actief naar kwetsbare servers en CISA zette beide lekken op 27/11 op de lijst van misbruikte kwetsbaarheden. Er zijn nog geen bevestigde volledige overnames, maar onderzoekers toonden aan dat het lek in een keten tot code-uitvoering kan leiden.",
+          "steps": [
+            "Updaten naar GeoServer 3.0.2, 2.28.6 of 2.27.7 (patches sinds 19 oktober 2026)",
+            "Nog op 2.27? Die reeks krijgt geen updates meer: plan de overstap naar 2.28 of 3.0",
+            "GeoServer-beheer (/geoserver/web) niet open op het internet laten",
+            "Controleer de logs op onbekende 'stored queries' en ongewone WFS-verzoeken"
+          ],
+          "sources": [
+            {
+              "label": "SecurityWeek – GeoServer onder vuur",
+              "url": "https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/"
+            },
+            {
+              "label": "CISA KEV-catalogus",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "product": "HPE Aruba Networking Central On-Premises",
+          "cves": [
+            "CVE-2026-137285",
+            "CVE-2026-137286",
+            "CVE-2026-137287"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Ingebouwde wachtwoorden laten een aanvaller zonder login via SSH binnen op dit beheerplatform voor Aruba-netwerken, met volledige controle. HPE dichtte in totaal 13 lekken; misbruik is niet bekend.",
+          "steps": [
+            "Versie 2.5.8.12 of ouder → updaten naar 2.5.8.13",
+            "Beheerinterface (web en SSH) alleen bereikbaar maken vanuit een apart beheer-VLAN",
+            "Toegang extra afschermen met firewallregels"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – HPE Central",
+              "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
+            }
+          ]
+        },
+        {
+          "product": "Dolibarr ERP/CRM",
+          "cves": [
+            "CVE-2026-142691"
+          ],
+          "score": "9.2",
+          "severity": "critical",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Als de publieke WebDAV-map aan staat, kan een aanvaller zonder login PHP-code op de server plaatsen en uitvoeren. Versies 8.0.0 t/m 24.0.4 zijn kwetsbaar. De oplossing zit alleen in de ontwikkelversie; een stabiele release is er nog niet. Misbruik is niet gemeld.",
+          "steps": [
+            "Zet de instelling DAV_ALLOW_PUBLIC_DIR (publieke WebDAV-map) uit",
+            "Gebruik je de WebDAV-module niet? Schakel ze volledig uit",
+            "Dolibarr niet rechtstreeks op het internet zetten; gebruik VPN",
+            "Installeer de eerstvolgende stabiele versie na 24.0.4 zodra die verschijnt"
+          ],
+          "sources": [
+            {
+              "label": "NVD – CVE-2026-142691",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142691"
+            },
+            {
+              "label": "TLDR Daily News – Dolibarr",
+              "url": "https://tldrdailynews.com/news/cybersecurity/cybersecurity/dolibarr-patches-critical-webdav-path-traversal-flaw-allowing-unauthenticated-code-execution-ghups867nq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers, telefoons en tablets die elke medewerker of zaakvoerder gebruikt.",
+      "items": [
+        {
+          "product": "Google Chrome 158",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een grote update dicht 229 lekken, waarvan 21 kritiek. Misbruik is niet gemeld. Google gaf in de aankondiging geen afzonderlijke CVE-nummers per lek. Edge en andere browsers op basis van Chromium volgen meestal binnen enkele dagen.",
+          "steps": [
+            "Chrome bijwerken naar 158.0.8127.107/108 (Windows, macOS) of 158.0.8127.107 (Linux)",
+            "Browser volledig afsluiten en herstarten zodat de update actief wordt",
+            "Edge, Brave of Opera? Controleer de komende dagen op een update"
+          ],
+          "sources": [
+            {
+              "label": "SecurityWeek – Chrome 158",
+              "url": "https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/"
+            }
+          ]
+        },
+        {
+          "product": "Android (beveiligingsupdate december)",
+          "cves": [
+            "CVE-2026-59024",
+            "CVE-2026-58897",
+            "CVE-2026-45530"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "De decemberupdate dicht 85 lekken. Via een fout in de videodecoder kan een aanvaller mogelijk code uitvoeren zonder dat de gebruiker iets moet doen. Google noemt dat lek 'hoog', CISA geeft het 9.8. Misbruik is niet gemeld.",
+          "steps": [
+            "Controleer op bedrijfstoestellen: beveiligingspatch 2026-12-01 of later (Instellingen → Over de telefoon)",
+            "Pixel-toestellen: update via Instellingen → Systeem → Software-updates",
+            "Andere merken rollen de update de komende weken uit; toestellen zonder updates uit dienst nemen"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – Android december",
+              "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Drupal, Django en andere websiteplatformen.",
+      "items": [
+        {
+          "product": "Drupal core (installer)",
+          "cves": [
+            "CVE-2026-132165",
+            "CVE-2026-136716"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Via het installatiescript (install.php) kan een aanvaller zonder login een Drupal-site overnemen of herinstalleren. Beide lekken worden actief misbruikt en staan op de CISA-lijst (24/11 en 27/11); het Singaporese CSA waarschuwde op 2/12 opnieuw. Drupal is populair bij overheidssites. Wie al voor het eerste lek updatete, kan nog kwetsbaar zijn voor het tweede.",
+          "steps": [
+            "Updaten naar 11.4.14, 11.3.23 of 10.6.23 en daarna update.php uitvoeren",
+            "Toegang tot /core/install.php blokkeren in de webserver of .htaccess, ook na de update",
+            "Controleer beheerdersaccounts (vooral gebruiker 1) en logs op onbekende wijzigingen",
+            "Drupal 8, 9, 10.5 of 11.0–11.2? Geen patch meer: migreer zo snel mogelijk"
+          ],
+          "sources": [
+            {
+              "label": "CSA Singapore – Drupal",
+              "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-172/"
+            },
+            {
+              "label": "BleepingComputer – Drupal",
+              "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/"
+            }
+          ]
+        },
+        {
+          "product": "Django (GeoDjango, 'Django4Shell')",
+          "cves": [
+            "CVE-2026-124827"
+          ],
+          "score": "8.8",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie een staff-account heeft op een Django-site met kaartfuncties (GeoDjango), kan bestanden op de server plaatsen en mogelijk code uitvoeren. De score verschilt per bron: 8.8 in NVD, 9.0 volgens de onderzoeker. Dezelfde update dicht zes andere lekken, waaronder een SQL-injectie.",
+          "steps": [
+            "Updaten naar Django 6.1.4, 6.0.11 of 5.2.20",
+            "Oudere reeksen (5.1, 5.0, 4.2) zijn niet onderzocht en krijgen geen fix: upgraden",
+            "Beperk het aantal staff-accounts en zet tweestapsverificatie aan voor beheerders"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – Django4Shell",
+              "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+            },
+            {
+              "label": "NVD – CVE-2026-124827",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124827"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "product": "HPE Aruba Networking Central On-Premises",
+      "fix": "2.5.8.13",
+      "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
+    },
+    {
+      "product": "Google Chrome",
+      "fix": "158.0.8127.107 / .108",
+      "url": "https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/"
+    },
+    {
+      "product": "Android",
+      "fix": "patchniveau 2026-12-01",
+      "url": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html"
+    },
+    {
+      "product": "Django",
+      "fix": "6.1.4 / 6.0.11 / 5.2.20",
+      "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+    }
+  ]
+}
