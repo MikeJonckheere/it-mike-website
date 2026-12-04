@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-04",
+  "period": "3/12 ochtend – 4/12 ochtend",
+  "headline": "Back-upplugin van Acronis misbruikt.",
+  "headline_em": "Linux-firewalls en TeamCity: patchen.",
+  "summary": "Aanvallers misbruiken een lek in de Acronis-back-upplugin voor webhostingpanelen cPanel/WHM en Plesk; een definitieve oplossing is er nog niet. Daarnaast verschenen kritieke lekken in de Linux-firewall (IPv6), JetBrains TeamCity en CODESYS-sturingen voor technische installaties. Voor het forumpakket vBulletin is nu een publieke aanvalscode beschikbaar.",
+  "stats": {
+    "critical": 4,
+    "exploited": 1,
+    "fixes": 3
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Servers, build-systemen",
+      "title_em": "& technische installaties.",
+      "sub": "Voor wie Linux-servers, ontwikkelomgevingen of sturingen van gebouwen en pompstations beheert.",
+      "items": [
+        {
+          "product": "Linux-kernel (firewall/conntrack via IPv6)",
+          "cves": [
+            "CVE-2026-139281"
+          ],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Met speciaal opgebouwde IPv6-pakketten kan een aanvaller op afstand en zonder login firewallregels op een Linux-server omzeilen. Dat is vooral gevaarlijk als de firewall op de server zelf de enige bescherming is. Het lek bestaat al sinds 2006; misbruik is niet bekend. De score van 9.1 komt van Red Hat.",
+          "steps": [
+            "Kernel bijwerken: minstens 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 of 7.3.6",
+            "RHEL 8 en AlmaLinux 8: update is beschikbaar. Debian en Ubuntu: stabiele kernels nog niet gepatcht, opvolgen",
+            "Kan je nog niet updaten? Schakel IPv6 uit op servers die het niet nodig hebben (advies van Red Hat)",
+            "Zet een aparte firewall vóór gevoelige diensten, vertrouw niet enkel op de hostfirewall"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – Linux IPv6-lek",
+              "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html"
+            },
+            {
+              "label": "BleepingComputer – Linux-firewall",
+              "url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/"
+            }
+          ]
+        },
+        {
+          "product": "JetBrains TeamCity On-Premises",
+          "cves": [
+            "CVE-2026-136858"
+          ],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Zonder account kan een aanvaller zich voordoen als build-agent en zo builds onderscheppen, wachtwoorden en sleutels stelen of gemanipuleerde software laten publiceren. JetBrains ziet geen misbruik, maar onderzoekers van watchTowr melden al pogingen. De cloudversie is niet getroffen.",
+          "steps": [
+            "Updaten naar TeamCity 2026.1.7, 2026.2.3 of 2026.3",
+            "Kan de server niet herstarten? Installeer de security patch plugin (vanaf versie 2021.2)",
+            "Laat /app/agents in de reverse proxy enkel toe vanaf de IP-adressen van je eigen build-agents",
+            "Na de update: controleer recente builds en vervang gevoelige sleutels bij twijfel"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – TeamCity",
+              "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
+            }
+          ]
+        },
+        {
+          "product": "CODESYS Control (PLC-sturingen)",
+          "cves": [
+            "CVE-2026-127148"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Zonder wachtwoord kan een aanvaller code uitvoeren op sturingen die CODESYS gebruiken, zoals in gebouwbeheer, pompstations of productielijnen. Voor de helft van de 26 getroffen producten is er een patch; de Linux-versies (o.a. WAGO, PLCnext, Raspberry Pi) wachten op versie 4.24.0.0, gepland voor december. Misbruik is niet bekend.",
+          "steps": [
+            "Windows- en RTE-runtimes: updaten naar 3.5.22.50; CODESYS Visualization naar 4.11.0.0",
+            "Linux-gebaseerde runtimes: nog geen patch, volg versie 4.24.0.0 en de firmware van de fabrikant op",
+            "Sturingen nooit rechtstreeks op het internet; afschermen met firewall en een apart netwerk",
+            "Toegang op afstand alleen via VPN met sterke authenticatie; vraag je installateur naar de status"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – CODESYS",
+              "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers, telefoons en kantoorsoftware die elke medewerker gebruikt.",
+      "items": [],
+      "empty_note": "Geen nieuwe kritieke meldingen voor browsers, telefoons of kantoorsoftware. Chrome 158 en de Android-decemberupdate van gisteren nog niet geïnstalleerd? Doe dat nu."
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Webhosting, WooCommerce en forumsoftware.",
+      "items": [
+        {
+          "product": "Acronis Backup-plugin voor cPanel/WHM en Plesk",
+          "cves": [
+            "CVE-2026-87887"
+          ],
+          "score": "7.5",
+          "severity": "high",
+          "exploited": true,
+          "status": "mitigation",
+          "what": "Door een fout in de toegangscontrole kan een aanvaller gevoelige gegevens inkijken via de Acronis-back-upplugin op webhostingservers. Acronis bevestigt beperkte, gerichte aanvallen en CISA zette het lek op 3/12 op de lijst van misbruikte kwetsbaarheden. Een versie met de definitieve oplossing is nog in voorbereiding.",
+          "steps": [
+            "cPanel/WHM: plugin 1.9.4? Keer terug naar build 1.9.3.1031, zoals Acronis tijdelijk adviseert",
+            "Plesk: kwetsbaar vóór build 1.8.12.659; controleer je versie en volg de Acronis-advisory op",
+            "Controleer back-upplannen op onverwachte wijzigingen en op onbekende pre- of post-commando's",
+            "Website bij een hostingpartner? Vraag of hun Acronis-plugin bijgewerkt is"
+          ],
+          "sources": [
+            {
+              "label": "CISA – KEV-toevoeging 3/12",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+            },
+            {
+              "label": "The Hacker News – Acronis",
+              "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html"
+            }
+          ]
+        },
+        {
+          "product": "vBulletin (forumsoftware)",
+          "cves": [
+            "CVE-2026-137330"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Met één verzoek kan een aanvaller zonder account opdrachten uitvoeren op de server en zo de forumdatabase bereiken. Er is nu publieke aanvalscode, wat misbruik waarschijnlijker maakt; bevestigde aanvallen zijn er nog niet. De patch bestaat sinds 19/11, maar de leverancier vermeldde toen niet dat het om dit lek ging.",
+          "steps": [
+            "Installeer Patch Level 1 voor jouw reeks: 6.2.2, 6.2.3 of 6.2.4",
+            "Oudere versies dan 6.2.2: eerst upgraden naar een ondersteunde reeks",
+            "vBulletin Cloud wordt automatisch gepatcht, daar hoef je niets te doen",
+            "Controleer na de update de webserver op onbekende PHP-bestanden"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – vBulletin2Shell",
+              "url": "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html"
+            },
+            {
+              "label": "BleepingComputer – vBulletin",
+              "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/"
+            }
+          ]
+        },
+        {
+          "product": "Extra Product Options & Add-Ons for WooCommerce",
+          "cves": [
+            "CVE-2026-136988"
+          ],
+          "score": "8.1",
+          "severity": "high",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "In deze WooCommerce-plugin kan een aanvaller zonder login bestanden uploaden, maar alleen als ook WooCommerce Bookings of Easy Booking actief is en een boekbaar product een uploadveld heeft. Versies tot en met 7.6.2 zijn kwetsbaar. Wij vonden nog geen versie met de oplossing; controleer de changelog. Misbruik is niet gemeld.",
+          "steps": [
+            "Controleer of je webshop deze plugin (versie 7.6.2 of ouder) samen met een boekingsplugin gebruikt",
+            "Zo ja: verwijder uploadvelden bij boekbare producten of schakel de plugin tijdelijk uit",
+            "WooCommerce Bookings of Easy Booking niet nodig? Deactiveer ze",
+            "Update zodra een versie na 7.6.2 verschijnt"
+          ],
+          "sources": [
+            {
+              "label": "OffSeq – CVE-2026-136988",
+              "url": "https://radar.offseq.com/threat/cve-2026-136988-cwe-434-unrestricted-upload-of-file-with-dangerous-type-in-themecomplete-extra-product-46ff6839531bc62d"
+            },
+            {
+              "label": "NVD – CVE-2026-136988",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136988"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "product": "JetBrains TeamCity",
+      "fix": "2026.1.7 / 2026.2.3 / 2026.3",
+      "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
+    },
+    {
+      "product": "CODESYS Control (Windows/RTE)",
+      "fix": "3.5.22.50",
+      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html"
+    },
+    {
+      "product": "Linux-kernel (RHEL 8 / AlmaLinux 8)",
+      "fix": "kernel-update voor CVE-2026-139281",
+      "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html"
+    }
+  ]
+}

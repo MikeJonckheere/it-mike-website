@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CVE-briefing 04/12/2026 – 4 kritiek, 1 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Aanvallers misbruiken een lek in de Acronis-back-upplugin voor webhostingpanelen cPanel/WHM en Plesk; een definitieve oplossing is er nog niet. Daarnaast verschenen kritieke lekken in de Linux-firewall (IPv6), JetBrains TeamCity en CODESYS-sturingen voor technische installaties. Voor het forumpakket"/>
+<meta name="author" content="Mike Jonckheere — IT-Mike"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://it-mike.be/cve/2026-12-04/"/>
+<link rel="icon" type="image/png" href="/media/Favicon.png"/>
+<link rel="apple-touch-icon" href="/media/Favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://it-mike.be/cve/2026-12-04/"/>
+<meta property="og:title" content="CVE-briefing 04/12/2026 – 4 kritiek, 1 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Aanvallers misbruiken een lek in de Acronis-back-upplugin voor webhostingpanelen cPanel/WHM en Plesk; een definitieve oplossing is er nog niet. Daarnaast verschenen kritieke lekken in de Linux-firewall (IPv6), JetBrains TeamCity en CODESYS-sturingen voor technische installaties. Voor het forumpakket"/>
+<meta property="og:locale" content="nl_BE"/>
+<meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 04/12/2026", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "nl-BE", "description": "Aanvallers misbruiken een lek in de Acronis-back-upplugin voor webhostingpanelen cPanel/WHM en Plesk; een definitieve oplossing is er nog niet. Daarnaast verschenen kritieke lekken in de Linux-firewall (IPv6), JetBrains TeamCity en CODESYS-sturingen voor technische installaties. Voor het forumpakket", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/2026-12-04/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="stylesheet" href="/cve/cve.css"/>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Sluit menu">×</button>
+  <a href="/#diensten" class="mobile-link"><span>01</span>Diensten</a>
+  <a href="/#werkwijze" class="mobile-link"><span>02</span>Werkwijze</a>
+  <a href="/#over" class="mobile-link"><span>03</span>Over Mike</a>
+  <a href="#contact" class="mobile-link"><span>04</span>Contact</a>
+  <a href="tel:+32496797671" class="mobile-call">04 96 79 76 71</a>
+</div>
+
+<nav id="navbar" class="nav scrolled">
+  <a href="/" class="nav-brand" aria-label="IT-Mike home">
+    <img src="/media/Dog mark.png" alt="" class="nav-dog"/>
+    <span class="nav-name">MIKE JONCKHEERE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#diensten"><span class="nav-num">01</span>Diensten</a></li>
+    <li><a href="/#werkwijze"><span class="nav-num">02</span>Werkwijze</a></li>
+    <li><a href="/#over"><span class="nav-num">03</span>Over Mike</a></li>
+    <li><a href="#contact"><span class="nav-num">04</span>Contact</a></li>
+  </ul>
+  <a href="tel:+32496797671" class="nav-cta"><span class="nav-cta-dot"></span>04 96 79 76 71</a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+
+<section class="section cve-hero">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · vrijdag 4 december 2026</div>
+    <h1 class="section-title">Back-upplugin van Acronis misbruikt. <em>Linux-firewalls en TeamCity: patchen.</em></h1>
+    <p class="section-sub">Aanvallers misbruiken een lek in de Acronis-back-upplugin voor webhostingpanelen cPanel/WHM en Plesk; een definitieve oplossing is er nog niet. Daarnaast verschenen kritieke lekken in de Linux-firewall (IPv6), JetBrains TeamCity en CODESYS-sturingen voor technische installaties. Voor het forumpakket vBulletin is nu een publieke aanvalscode beschikbaar.</p>
+    <div class="cve-meta"><span>Periode <strong>3/12 ochtend – 4/12 ochtend</strong></span><span>Bijgewerkt <strong>04/12/2026</strong></span><a href="#archief">Archief →</a></div>
+  </div>
+  <div class="cve-stats">
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">4</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">1</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">3</div><div class="cve-stat-label">Nieuwe fixes</div></div>
+  </div>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">3</span></a><a href="#algemeen">Algemeen <span class="cve-count">0</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">3</span></a></nav>
+</section>
+
+<section class="section cve-group reveal" id="systeembeheer">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
+    <h2 class="section-title">Servers, build-systemen <em>&amp; technische installaties.</em></h2>
+    <p class="section-sub">Voor wie Linux-servers, ontwikkelomgevingen of sturingen van gebouwen en pompstations beheert.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.1</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Linux-kernel (firewall/conntrack via IPv6)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139281" target="_blank" rel="noopener">CVE-2026-139281</a></div>
+      <p class="cve-what">Met speciaal opgebouwde IPv6-pakketten kan een aanvaller op afstand en zonder login firewallregels op een Linux-server omzeilen. Dat is vooral gevaarlijk als de firewall op de server zelf de enige bescherming is. Het lek bestaat al sinds 2006; misbruik is niet bekend. De score van 9.1 komt van Red Hat.</p>
+      <ul class="cve-steps"><li>Kernel bijwerken: minstens 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 of 7.3.6</li><li>RHEL 8 en AlmaLinux 8: update is beschikbaar. Debian en Ubuntu: stabiele kernels nog niet gepatcht, opvolgen</li><li>Kan je nog niet updaten? Schakel IPv6 uit op servers die het niet nodig hebben (advies van Red Hat)</li><li>Zet een aparte firewall vóór gevoelige diensten, vertrouw niet enkel op de hostfirewall</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank" rel="noopener">The Hacker News – Linux IPv6-lek <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" target="_blank" rel="noopener">BleepingComputer – Linux-firewall <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.1</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">JetBrains TeamCity On-Premises</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener">CVE-2026-136858</a></div>
+      <p class="cve-what">Zonder account kan een aanvaller zich voordoen als build-agent en zo builds onderscheppen, wachtwoorden en sleutels stelen of gemanipuleerde software laten publiceren. JetBrains ziet geen misbruik, maar onderzoekers van watchTowr melden al pogingen. De cloudversie is niet getroffen.</p>
+      <ul class="cve-steps"><li>Updaten naar TeamCity 2026.1.7, 2026.2.3 of 2026.3</li><li>Kan de server niet herstarten? Installeer de security patch plugin (vanaf versie 2021.2)</li><li>Laat /app/agents in de reverse proxy enkel toe vanaf de IP-adressen van je eigen build-agents</li><li>Na de update: controleer recente builds en vervang gevoelige sleutels bij twijfel</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener">The Hacker News – TeamCity <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">CODESYS Control (PLC-sturingen)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127148" target="_blank" rel="noopener">CVE-2026-127148</a></div>
+      <p class="cve-what">Zonder wachtwoord kan een aanvaller code uitvoeren op sturingen die CODESYS gebruiken, zoals in gebouwbeheer, pompstations of productielijnen. Voor de helft van de 26 getroffen producten is er een patch; de Linux-versies (o.a. WAGO, PLCnext, Raspberry Pi) wachten op versie 4.24.0.0, gepland voor december. Misbruik is niet bekend.</p>
+      <ul class="cve-steps"><li>Windows- en RTE-runtimes: updaten naar 3.5.22.50; CODESYS Visualization naar 4.11.0.0</li><li>Linux-gebaseerde runtimes: nog geen patch, volg versie 4.24.0.0 en de firmware van de fabrikant op</li><li>Sturingen nooit rechtstreeks op het internet; afschermen met firewall en een apart netwerk</li><li>Toegang op afstand alleen via VPN met sterke authenticatie; vraag je installateur naar de status</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" target="_blank" rel="noopener">The Hacker News – CODESYS <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="algemeen">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 02</span>Algemeen</div>
+    <h2 class="section-title">Voor <em>iedereen.</em></h2>
+    <p class="section-sub">Browsers, telefoons en kantoorsoftware die elke medewerker gebruikt.</p>
+  </div>
+  
+  <p class="cve-empty">Geen nieuwe kritieke meldingen voor browsers, telefoons of kantoorsoftware. Chrome 158 en de Android-decemberupdate van gisteren nog niet geïnstalleerd? Doe dat nu.</p>
+</section>
+<section class="section cve-group reveal" id="cameras">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 03</span>Camera&#x27;s &amp; toegang</div>
+    <h2 class="section-title">Camera&#x27;s &amp; <em>toegangscontrole.</em></h2>
+    <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
+  </div>
+  
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen.</p>
+</section>
+<section class="section cve-group reveal" id="websites">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 04</span>Websites &amp; webshops</div>
+    <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
+    <p class="section-sub">Webhosting, WooCommerce en forumsoftware.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
+        <div class="cve-score"><div class="cve-score-num">7.5</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Acronis Backup-plugin voor cPanel/WHM en Plesk</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887" target="_blank" rel="noopener">CVE-2026-87887</a></div>
+      <p class="cve-what">Door een fout in de toegangscontrole kan een aanvaller gevoelige gegevens inkijken via de Acronis-back-upplugin op webhostingservers. Acronis bevestigt beperkte, gerichte aanvallen en CISA zette het lek op 3/12 op de lijst van misbruikte kwetsbaarheden. Een versie met de definitieve oplossing is nog in voorbereiding.</p>
+      <ul class="cve-steps"><li>cPanel/WHM: plugin 1.9.4? Keer terug naar build 1.9.3.1031, zoals Acronis tijdelijk adviseert</li><li>Plesk: kwetsbaar vóór build 1.8.12.659; controleer je versie en volg de Acronis-advisory op</li><li>Controleer back-upplannen op onverwachte wijzigingen en op onbekende pre- of post-commando&#x27;s</li><li>Website bij een hostingpartner? Vraag of hun Acronis-plugin bijgewerkt is</li></ul>
+      <div class="cve-sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener">CISA – KEV-toevoeging 3/12 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" target="_blank" rel="noopener">The Hacker News – Acronis <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">vBulletin (forumsoftware)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330" target="_blank" rel="noopener">CVE-2026-137330</a></div>
+      <p class="cve-what">Met één verzoek kan een aanvaller zonder account opdrachten uitvoeren op de server en zo de forumdatabase bereiken. Er is nu publieke aanvalscode, wat misbruik waarschijnlijker maakt; bevestigde aanvallen zijn er nog niet. De patch bestaat sinds 19/11, maar de leverancier vermeldde toen niet dat het om dit lek ging.</p>
+      <ul class="cve-steps"><li>Installeer Patch Level 1 voor jouw reeks: 6.2.2, 6.2.3 of 6.2.4</li><li>Oudere versies dan 6.2.2: eerst upgraden naar een ondersteunde reeks</li><li>vBulletin Cloud wordt automatisch gepatcht, daar hoef je niets te doen</li><li>Controleer na de update de webserver op onbekende PHP-bestanden</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank" rel="noopener">The Hacker News – vBulletin2Shell <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" target="_blank" rel="noopener">BleepingComputer – vBulletin <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
+        <div class="cve-score"><div class="cve-score-num">8.1</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Extra Product Options &amp; Add-Ons for WooCommerce</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136988" target="_blank" rel="noopener">CVE-2026-136988</a></div>
+      <p class="cve-what">In deze WooCommerce-plugin kan een aanvaller zonder login bestanden uploaden, maar alleen als ook WooCommerce Bookings of Easy Booking actief is en een boekbaar product een uploadveld heeft. Versies tot en met 7.6.2 zijn kwetsbaar. Wij vonden nog geen versie met de oplossing; controleer de changelog. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Controleer of je webshop deze plugin (versie 7.6.2 of ouder) samen met een boekingsplugin gebruikt</li><li>Zo ja: verwijder uploadvelden bij boekbare producten of schakel de plugin tijdelijk uit</li><li>WooCommerce Bookings of Easy Booking niet nodig? Deactiveer ze</li><li>Update zodra een versie na 7.6.2 verschijnt</li></ul>
+      <div class="cve-sources"><a href="https://radar.offseq.com/threat/cve-2026-136988-cwe-434-unrestricted-upload-of-file-with-dangerous-type-in-themecomplete-extra-product-46ff6839531bc62d" target="_blank" rel="noopener">OffSeq – CVE-2026-136988 <span aria-hidden="true">↗</span></a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136988" target="_blank" rel="noopener">NVD – CVE-2026-136988 <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+
+<section class="section cve-fixed reveal" id="opgelost">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ FIX</span>Opgelost</div>
+    <h2 class="section-title">Nieuwe <em>patches.</em></h2>
+    <p class="section-sub">Updates die sinds de vorige briefing verschenen.</p>
+  </div>
+  <div class="cve-fixed-list">
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">JetBrains TeamCity</span>
+      <span class="cve-fixed-ver">2026.1.7 / 2026.2.3 / 2026.3</span>
+      <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">CODESYS Control (Windows/RTE)</span>
+      <span class="cve-fixed-ver">3.5.22.50</span>
+      <a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Linux-kernel (RHEL 8 / AlmaLinux 8)</span>
+      <span class="cve-fixed-ver">kernel-update voor CVE-2026-139281</span>
+      <a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div></div>
+</section>
+
+<section class="section reveal" id="archief">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
+    <h2 class="section-title">Eerder <em>gemeld.</em></h2>
+  </div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-04/" aria-current="page">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+</section>
+
+<section class="section wb-contact reveal" id="contact">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ CONTACT</span>Hulp nodig?</div>
+    <h2 class="section-title">Geen tijd om <em>te patchen?</em></h2>
+    <p class="section-sub">Ik volg dit dagelijks op voor kmo's en lokale besturen in West-Vlaanderen. Bel of mail, dan bekijken we samen wat er bij u moet gebeuren.</p>
+  </div>
+  <div class="wb-contact-actions">
+    <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2004/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+  </div>
+</section>
+
+<p class="cve-disclaimer">Deze briefing wordt automatisch samengesteld uit publieke bronnen (CCB, CISA, NVD, advisories van leveranciers en vakpers), met een link naar elke bron. Ze is informatief en zonder garantie: controleer versienummers en stappen altijd bij de leverancier voordat u updates uitrolt.</p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-brand">
+      <img src="/media/Dog mark.png" alt="IT-Mike" class="footer-dog"/>
+      <span class="footer-name">MIKE JONCKHEERE</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 IT-Mike — Mike Jonckheere — Ardooie</span>
+      <span class="footer-sep">·</span>
+      <a href="https://mjon.be">→ MJON.be</a>
+    </div>
+  </div>
+  <div class="footer-areas">
+    <span>Actief in:</span>
+    <a href="/ardooie/">Ardooie</a> ·
+    <a href="/lichtervelde/">Lichtervelde</a> ·
+    <a href="/pittem/">Pittem</a> ·
+    <a href="/izegem/">Izegem</a> ·
+    <a href="/roeselare/">Roeselare</a>
+    <span>· en de ruime regio</span>
+  </div>
+  <div class="footer-bar">
+    <address class="footer-address">
+      <strong>IT-Mike</strong> · Mike Jonckheere · Ardooie, 8850 West-Vlaanderen · België ·
+      <a href="tel:+32496797671">+32 496 79 76 71</a> ·
+      <a href="mailto:mike@it-mike.be">mike@it-mike.be</a>
+    </address>
+    <span>🔒 Geen cookies · GDPR-conform via Cloudflare Web Analytics · BTW BE0780.671.242</span>
+  </div>
+</footer>
+
+<script>
+var mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('navBurger').addEventListener('click', function() { mobileMenu.classList.add('open'); });
+document.getElementById('mobileClose').addEventListener('click', function() { mobileMenu.classList.remove('open'); });
+document.querySelectorAll('.mobile-link').forEach(function(l) { l.addEventListener('click', function() { mobileMenu.classList.remove('open'); }); });
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+}
+</script>
+</body>
+</html>
