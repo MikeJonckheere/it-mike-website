@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-07",
+  "period": "4/12 ochtend – 7/12 ochtend",
+  "headline": "Veeam- en Azure-lekken actief misbruikt.",
+  "headline_em": "Zimbra-webmail wacht nog op een patch.",
+  "summary": "Aanvallers misbruiken twee kritieke lekken in de Veeam Service Provider Console, waarvoor al sinds augustus een patch bestaat. Ook een lek in Microsoft Azure API Management (Classic) en twee lekken in PingIDM worden misbruikt; voor Azure moet je zelf je geheimen vervangen. Voor Zimbra-webmail is er publieke aanvalscode voor lekken die nog niet gepatcht zijn.",
+  "stats": {
+    "critical": 7,
+    "exploited": 4,
+    "fixes": 2
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Back-up, cloud",
+      "title_em": "& servers.",
+      "sub": "Voor wie back-ups, cloudomgevingen, mailservers, NAS-toestellen of webapplicaties beheert.",
+      "items": [
+        {
+          "product": "Veeam Service Provider Console",
+          "cves": [
+            "CVE-2026-58073",
+            "CVE-2026-58072"
+          ],
+          "score": "9.5",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Via deze beheerconsole, die IT-partners gebruiken om back-ups van klanten te beheren, kan een aanvaller zonder login de inloggegevens van beheerde systemen stelen of bestanden op de server schrijven. Het Canadese Cyber Centre meldt dat beide lekken nu misbruikt worden; hoe en met welk succes is niet bekend. De patch bestaat sinds augustus.",
+          "steps": [
+            "Updaten naar Veeam Service Provider Console 9.3.0.35057 (versie 9.2.1.33875 en ouder is kwetsbaar)",
+            "Maak de console niet rechtstreeks bereikbaar vanaf het internet",
+            "Na de update: vervang wachtwoorden van beheerde agents en controleer de server op onbekende bestanden",
+            "Back-ups via een IT-partner? Vraag of hun console bijgewerkt is"
+          ],
+          "sources": [
+            {
+              "label": "Veeam – KB4893",
+              "url": "https://www.veeam.com/kb4893"
+            },
+            {
+              "label": "The Hacker News – Veeam en OpenEMR",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+            }
+          ]
+        },
+        {
+          "product": "Microsoft Azure API Management (Classic)",
+          "cves": [
+            "CVE-2026-139934"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Zonder login konden aanvallers beheeracties uitvoeren op Azure API Management in de Classic-uitvoering, inclusief het uitlezen van geheimen. Microsoft loste het op 19/11 aan zijn kant op, maar dat maakt al gelekte sleutels niet ongeldig. In Noorwegen werd het lek gebruikt tegen energiebedrijven; CISA zette het op 4/12 op de lijst van misbruikte lekken.",
+          "steps": [
+            "Controleer of je APIM in de Classic-uitvoering gebruikt (v2 en Consumption zijn niet getroffen)",
+            "Vervang alle geheimen en sleutels die in APIM bewaard worden",
+            "Vervang ook de geheimen in Azure Key Vault waar APIM naar verwijst",
+            "Kijk de logs na van systemen die met die sleutels bereikbaar zijn"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – PingIDM en Azure APIM",
+              "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+            },
+            {
+              "label": "CISA – KEV-catalogus",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "product": "Ping Identity PingIDM (vroeger ForgeRock IDM)",
+          "cves": [
+            "CVE-2026-80325",
+            "CVE-2026-80326"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "In dit systeem voor gebruikersbeheer kan een gebruiker met een gewoon account scripts uitvoeren op de server of toegangsregels omzeilen. CISA zette beide op 4/12 op de lijst van misbruikte lekken. De scores verschillen per bron (9.3 volgens The Hacker News, 9.9 en 8.8 volgens NVD) en ook de vermelde patchversies lopen uiteen.",
+          "steps": [
+            "Controleer advisory PingIDM-SECADV202607 bij Ping Identity voor jouw versie",
+            "Updaten naar een gepatchte release, bv. 8.1.1, 8.0.2, 7.5.3, 7.4.3 of 7.3.3 (volgens SecurityOnline; andere bronnen noemen 8.1.2, 8.0.3 en 7.5.4)",
+            "Controleer gebruikersrechten en beheerobjecten op onverwachte wijzigingen"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – PingIDM en Azure APIM",
+              "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+            },
+            {
+              "label": "SecurityOnline – CVE-2026-80325",
+              "url": "https://securityonline.info/cve-watchtower/cve-2026-80325/"
+            }
+          ]
+        },
+        {
+          "product": "Zimbra Collaboration (webmail)",
+          "cves": [
+            "CVE-2026-93648",
+            "CVE-2026-137843",
+            "CVE-2026-93627",
+            "CVE-2026-93628",
+            "CVE-2026-93629"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": false,
+          "status": "nopatch",
+          "what": "Met een vervalste agenda-uitnodiging kan een aanvaller code laten lopen in de webmail van een gebruiker en daarna een verborgen toegangsrecht ('loginAs') aanmaken dat een wachtwoordreset overleeft. Vijf van de negen lekken die Rapid7 publiceerde zijn nog niet opgelost; de nieuwe versie 10.1.22 herstelt alleen proxyproblemen. Er is publieke aanvalscode, maar misbruik is nog niet gemeld.",
+          "steps": [
+            "Update minstens naar 10.1.22 (10.1.21 herstelt al drie van de vier XSS-lekken)",
+            "Controleer per mailbox de rechten op 'loginAs'-toekenningen en verwijder wat je niet bewust gaf",
+            "Vermoed je een inbraak? Een wachtwoordreset alleen volstaat niet: verwijder ook de toegangsrechten",
+            "Volg de volgende Rapid7-publicaties (9/12 en 16/12) en Zimbra-patches op"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – Zimbra",
+              "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html"
+            }
+          ]
+        },
+        {
+          "product": "Synology Central Management System (DSM)",
+          "cves": [
+            "CVE-2026-18919",
+            "CVE-2026-19214",
+            "CVE-2026-19215",
+            "CVE-2026-19216",
+            "CVE-2026-13660"
+          ],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Het pakket waarmee je meerdere Synology-NAS'en centraal beheert, bevat vier SQL-injectielekken met score 9.9 en nog vier andere lekken. Synology zelf beoordeelt de advisory als 'Important'. Misbruik is niet bekend.",
+          "steps": [
+            "DSM 7.2, 7.3 en 7.4: Central Management System updaten naar 3.2.1-1259 of later",
+            "DSM 7.1: updaten naar 3.1.2-1025; DSM 6.2: updaten naar 2.1.5-0744",
+            "Gebruik je het pakket niet? Verwijder het via Package Center",
+            "NAS-beheer nooit rechtstreeks open zetten naar het internet"
+          ],
+          "sources": [
+            {
+              "label": "Synology – SA-26:24",
+              "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_24"
+            }
+          ]
+        },
+        {
+          "product": "OpenEMR (patiëntendossier)",
+          "cves": [
+            "CVE-2026-24849",
+            "CVE-2026-32238",
+            "CVE-2026-124450",
+            "CVE-2026-124469",
+            "CVE-2026-124490"
+          ],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Aanvallers misbruiken acht lekken in dit open-source pakket voor elektronische patiëntendossiers om databasewachtwoorden te stelen en webshells en backdoors te installeren. VulnCheck zag meer dan 1.000 aanvallen sinds 9/11. Welke lekken precies gebruikt werden, is niet gemeld.",
+          "steps": [
+            "Updaten naar OpenEMR 8.5.0",
+            "Kan je niet meteen updaten? Haal de toepassing van het internet",
+            "Controleer publiek bereikbare installaties op webshells en onbekende SSH-sleutels"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – Veeam en OpenEMR",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+            }
+          ]
+        },
+        {
+          "product": "Apache Submarine",
+          "cves": [
+            "CVE-2026-129817"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "nopatch",
+          "what": "In dit platform voor machine learning kan een aanvaller de toegangscontrole van de API omzeilen. Alle versies zijn kwetsbaar en er komt geen patch, omdat het project sinds juli 2024 stopgezet is. Misbruik is niet gemeld.",
+          "steps": [
+            "Beperk de toegang tot vertrouwde gebruikers; nooit publiek bereikbaar",
+            "Controleer de API-logs op verdachte activiteit",
+            "Plan een overstap naar een onderhouden alternatief zoals Kubeflow of MLflow"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – Apache Submarine",
+              "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers, telefoons en kantoorsoftware die elke medewerker gebruikt.",
+      "items": [],
+      "empty_note": "Geen nieuwe kritieke meldingen voor browsers, telefoons of kantoorsoftware sinds vrijdag."
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Webhosting, WordPress en WooCommerce.",
+      "items": [],
+      "empty_note": "Geen nieuwe kritieke meldingen. Acronis-back-upplugin (misbruikt): hotfixbuilds zijn beschikbaar, 1.9.3.1031 voor cPanel/WHM en 1.8.12-659 voor Plesk. Nog niet geïnstalleerd? Doe dat nu."
+    }
+  ],
+  "fixed": [
+    {
+      "product": "Synology Central Management System",
+      "fix": "3.2.1-1259 / 3.1.2-1025 / 2.1.5-0744",
+      "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_24"
+    },
+    {
+      "product": "Zimbra Collaboration (enkel proxy-lekken)",
+      "fix": "10.1.22",
+      "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html"
+    }
+  ]
+}
