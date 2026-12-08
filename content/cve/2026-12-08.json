@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-08",
+  "period": "7/12 ochtend – 8/12 ochtend",
+  "headline": "Exchange-zero-day actief misbruikt, nog zonder patch.",
+  "headline_em": "TeamViewer dicht een lek met maximumscore.",
+  "summary": "Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCorp (Terraform, Vault) gestolen en zijn er twee kritieke WordPress-plugins bijgewerkt.",
+  "stats": {
+    "critical": 4,
+    "exploited": 1,
+    "fixes": 2
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Mail, beheer",
+      "title_em": "& servers.",
+      "sub": "Voor wie mailservers, software voor hulp op afstand of cloudinfrastructuur beheert.",
+      "items": [
+        {
+          "product": "Microsoft Exchange Server (Outlook Web Access)",
+          "cves": [
+            "CVE-2026-145693"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": true,
+          "status": "mitigation",
+          "what": "Met een vervalste e-mail kan een aanvaller code laten lopen in de webmail (OWA) van wie het bericht opent, en zo mail lezen of versturen in naam van die gebruiker. Microsoft bevestigt misbruik en CISA zette het lek op 7/12 op de lijst van misbruikte lekken. Er is nog geen patch en geen datum; Exchange Online is niet getroffen, Exchange 2016 en 2019 krijgen geen oplossing meer.",
+          "steps": [
+            "Controleer of de tijdelijke beveiliging actief is: Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked, of draai de Exchange Health Checker",
+            "Exchange SE met de update van juni 2026 of later: de Emergency Mitigation Service past de beveiliging automatisch toe; heb je ze eerder geblokkeerd of verwijderd, zet ze dan zelf terug",
+            "Geen automatische dienst (oudere build, geen internet)? Pas ze manueel toe met EOMT: .\\EOMT.ps1 -CVE \"CVE-2026-42897\" (dezelfde beveiliging als bij het lek van mei)",
+            "Laat OWA niet gebruiken in Internet Explorer of de IE-modus van Edge: daar beschermt de maatregel niet",
+            "Nog op Exchange 2016 of 2019? Plan de overstap naar Exchange SE of Exchange Online en beperk OWA intussen tot VPN"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – Exchange-zero-day",
+              "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+            },
+            {
+              "label": "BleepingComputer – Exchange-zero-day",
+              "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+            },
+            {
+              "label": "CISA – KEV-catalogus",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "product": "TeamViewer Remote, Tensor en ONE",
+          "cves": [
+            "CVE-2026-125690"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een keten van lekken in de TeamViewer-clients laat een aanvaller zonder login en zonder actie van de gebruiker code uitvoeren op het toestel. TeamViewer ziet geen misbruik en houdt de technische details nog achter. Tot je bijwerkt, aanvaarden kwetsbare toestellen alleen nog verbindingen van partners die eerder al verbonden; dat vervangt de update niet.",
+          "steps": [
+            "Windows, macOS en Linux (Full Client, Host, QuickSupport, Portable): updaten naar 15.84.7",
+            "Android QuickSupport 15.84.325, Android Host 15.84.326, iOS QuickSupport 15.84.419",
+            "Oudere reeksen: 15.64.12 (Windows 7/8), 14.7.48883, of 13.2 volgens bulletin TV-2026-1017",
+            "Zet automatische updates aan en controleer per toestel de geïnstalleerde versie, ook losse QuickSupport-kopieën",
+            "Kan je niet meteen updaten? Stop de TeamViewer-toepassing en -dienst tot de update erop staat"
+          ],
+          "sources": [
+            {
+              "label": "TeamViewer – TV-2026-1017",
+              "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+            },
+            {
+              "label": "BleepingComputer – TeamViewer",
+              "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+            }
+          ]
+        },
+        {
+          "product": "HashiCorp Terraform, Vault en Packer (gestolen ondertekeningssleutels)",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Geen lek in de software zelf, maar een inbraak: via twee overgenomen botaccounts op GitHub stalen aanvallers op 5/12 onder meer de sleutels waarmee HashiCorp zijn releases ondertekent. Volgens Aikido Security zijn er geen kwaadaardige versies verspreid, maar een nieuwe release met geldige handtekening is niet meer automatisch te vertrouwen. HashiCorp heeft nog niet officieel gereageerd.",
+          "steps": [
+            "Zet je huidige versies van Terraform, de AWS-, Azure- en Google-providers, Vault en Packer vast",
+            "Schakel automatische upgrades tijdelijk uit en bewaar je Terraform-lockbestanden",
+            "Installeer geen nieuwe releases tot HashiCorp bevestigt dat de sleutels vervangen zijn"
+          ],
+          "sources": [
+            {
+              "label": "BleepingComputer – HashiCorp",
+              "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers, telefoons en kantoorsoftware die elke medewerker gebruikt.",
+      "items": [],
+      "empty_note": "Geen nieuwe kritieke meldingen voor browsers, telefoons of kantoorsoftware. Microsoft Patch Tuesday valt vandaag (8/12) in de loop van de avond; die updates komen in de briefing van morgen."
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Webhosting, WordPress en WooCommerce.",
+      "items": [
+        {
+          "product": "Essential Widgets (WordPress-plugin)",
+          "cves": [
+            "CVE-2026-142685"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een bezoeker zonder account kan via deze plugin een beheerdersaccount overnemen en zo de hele website. Versie 3.2.1 en ouder is kwetsbaar. Misbruik is nog niet gemeld.",
+          "steps": [
+            "Updaten naar Essential Widgets 3.2.2 of later",
+            "Gebruik je de plugin niet? Verwijder hem",
+            "Controleer de lijst met beheerders op onbekende accounts"
+          ],
+          "sources": [
+            {
+              "label": "Patchstack – Essential Widgets",
+              "url": "https://patchstack.com/database/wordpress/plugin/essential-widgets/vulnerability/wordpress-essential-widgets-plugin-3-2-1-unauthenticated-privilege-escalation-vulnerability"
+            },
+            {
+              "label": "SecurityOnline – CVE-2026-142685",
+              "url": "https://securityonline.info/cve-watchtower/cve-2026-142685/"
+            }
+          ]
+        },
+        {
+          "product": "Database for Contact Form 7, WPforms, Elementor forms (WordPress-plugin)",
+          "cves": [
+            "CVE-2026-115867"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via een formulierinzending kan een aanvaller zonder login willekeurige bestanden op de webserver zetten, wat kan leiden tot volledige overname. De plugin heeft meer dan 60.000 installaties; het is het tweede kritieke lek in minder dan vier maanden. Versie 1.5.5 en ouder is kwetsbaar volgens OpenCVE, maar bronnen spreken elkaar tegen over de versie met de oplossing.",
+          "steps": [
+            "Update naar de nieuwste versie en controleer dat je hoger dan 1.5.5 zit (de changelog van 1.5.6 vermeldt de oplossing)",
+            "Kijk de uploadmap van de site na op onbekende PHP-bestanden",
+            "Bewaar je formulierinzendingen al elders? Overweeg de plugin te verwijderen"
+          ],
+          "sources": [
+            {
+              "label": "OpenCVE – CVE-2026-115867",
+              "url": "https://app.opencve.io/cve/CVE-2026-115867"
+            },
+            {
+              "label": "Dr. Web – Database for Contact Form 7",
+              "url": "https://www.drweb.de/database-contact-form-7-sicherheitsluecke-upload/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "product": "TeamViewer (Remote, Tensor, ONE)",
+      "fix": "15.84.7 (desktop) / zie TV-2026-1017 voor mobiel en oudere reeksen",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+    },
+    {
+      "product": "Essential Widgets (WordPress)",
+      "fix": "3.2.2",
+      "url": "https://patchstack.com/database/wordpress/plugin/essential-widgets/vulnerability/wordpress-essential-widgets-plugin-3-2-1-unauthenticated-privilege-escalation-vulnerability"
+    }
+  ]
+}

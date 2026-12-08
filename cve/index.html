@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CVE-briefing 07/12/2026 – 7 kritiek, 4 actief misbruikt | IT-Mike</title>
-<meta name="description" content="Aanvallers misbruiken twee kritieke lekken in de Veeam Service Provider Console, waarvoor al sinds augustus een patch bestaat. Ook een lek in Microsoft Azure API Management (Classic) en twee lekken in PingIDM worden misbruikt; voor Azure moet je zelf je geheimen vervangen. Voor Zimbra-webmail is er "/>
+<title>CVE-briefing 08/12/2026 – 4 kritiek, 1 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCor"/>
 <meta name="author" content="Mike Jonckheere — IT-Mike"/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://it-mike.be/cve/"/>
@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="/media/Favicon.png"/>
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://it-mike.be/cve/"/>
-<meta property="og:title" content="CVE-briefing 07/12/2026 – 7 kritiek, 4 actief misbruikt | IT-Mike"/>
-<meta property="og:description" content="Aanvallers misbruiken twee kritieke lekken in de Veeam Service Provider Console, waarvoor al sinds augustus een patch bestaat. Ook een lek in Microsoft Azure API Management (Classic) en twee lekken in PingIDM worden misbruikt; voor Azure moet je zelf je geheimen vervangen. Voor Zimbra-webmail is er "/>
+<meta property="og:title" content="CVE-briefing 08/12/2026 – 4 kritiek, 1 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCor"/>
 <meta property="og:locale" content="nl_BE"/>
 <meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 07/12/2026", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "nl-BE", "description": "Aanvallers misbruiken twee kritieke lekken in de Veeam Service Provider Console, waarvoor al sinds augustus een patch bestaat. Ook een lek in Microsoft Azure API Management (Classic) en twee lekken in PingIDM worden misbruikt; voor Azure moet je zelf je geheimen vervangen. Voor Zimbra-webmail is er ", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 08/12/2026", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "nl-BE", "description": "Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCor", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -53,102 +53,58 @@
 
 <section class="section cve-hero">
   <div class="section-head">
-    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · maandag 7 december 2026</div>
-    <h1 class="section-title">Veeam- en Azure-lekken actief misbruikt. <em>Zimbra-webmail wacht nog op een patch.</em></h1>
-    <p class="section-sub">Aanvallers misbruiken twee kritieke lekken in de Veeam Service Provider Console, waarvoor al sinds augustus een patch bestaat. Ook een lek in Microsoft Azure API Management (Classic) en twee lekken in PingIDM worden misbruikt; voor Azure moet je zelf je geheimen vervangen. Voor Zimbra-webmail is er publieke aanvalscode voor lekken die nog niet gepatcht zijn.</p>
-    <div class="cve-meta"><span>Periode <strong>4/12 ochtend – 7/12 ochtend</strong></span><span>Bijgewerkt <strong>07/12/2026</strong></span><a href="#archief">Archief →</a></div>
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · dinsdag 8 december 2026</div>
+    <h1 class="section-title">Exchange-zero-day actief misbruikt, nog zonder patch. <em>TeamViewer dicht een lek met maximumscore.</em></h1>
+    <p class="section-sub">Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCorp (Terraform, Vault) gestolen en zijn er twee kritieke WordPress-plugins bijgewerkt.</p>
+    <div class="cve-meta"><span>Periode <strong>7/12 ochtend – 8/12 ochtend</strong></span><span>Bijgewerkt <strong>08/12/2026</strong></span><a href="#archief">Archief →</a></div>
   </div>
   <div class="cve-stats">
-    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">7</div><div class="cve-stat-label">Kritiek</div></div>
-    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">4</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">4</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">1</div><div class="cve-stat-label">Actief misbruikt</div></div>
     <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">2</div><div class="cve-stat-label">Nieuwe fixes</div></div>
   </div>
-  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">7</span></a><a href="#algemeen">Algemeen <span class="cve-count">0</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">0</span></a></nav>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">3</span></a><a href="#algemeen">Algemeen <span class="cve-count">0</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">2</span></a></nav>
 </section>
 
 <section class="section cve-group reveal" id="systeembeheer">
   <div class="section-head">
     <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
-    <h2 class="section-title">Back-up, cloud <em>&amp; servers.</em></h2>
-    <p class="section-sub">Voor wie back-ups, cloudomgevingen, mailservers, NAS-toestellen of webapplicaties beheert.</p>
+    <h2 class="section-title">Mail, beheer <em>&amp; servers.</em></h2>
+    <p class="section-sub">Voor wie mailservers, software voor hulp op afstand of cloudinfrastructuur beheert.</p>
   </div>
   <div class="cve-grid">
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.5</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Veeam Service Provider Console</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener">CVE-2026-58073</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58072" target="_blank" rel="noopener">CVE-2026-58072</a></div>
-      <p class="cve-what">Via deze beheerconsole, die IT-partners gebruiken om back-ups van klanten te beheren, kan een aanvaller zonder login de inloggegevens van beheerde systemen stelen of bestanden op de server schrijven. Het Canadese Cyber Centre meldt dat beide lekken nu misbruikt worden; hoe en met welk succes is niet bekend. De patch bestaat sinds augustus.</p>
-      <ul class="cve-steps"><li>Updaten naar Veeam Service Provider Console 9.3.0.35057 (versie 9.2.1.33875 en ouder is kwetsbaar)</li><li>Maak de console niet rechtstreeks bereikbaar vanaf het internet</li><li>Na de update: vervang wachtwoorden van beheerde agents en controleer de server op onbekende bestanden</li><li>Back-ups via een IT-partner? Vraag of hun console bijgewerkt is</li></ul>
-      <div class="cve-sources"><a href="https://www.veeam.com/kb4893" target="_blank" rel="noopener">Veeam – KB4893 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener">The Hacker News – Veeam en OpenEMR <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Microsoft Azure API Management (Classic)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934" target="_blank" rel="noopener">CVE-2026-139934</a></div>
-      <p class="cve-what">Zonder login konden aanvallers beheeracties uitvoeren op Azure API Management in de Classic-uitvoering, inclusief het uitlezen van geheimen. Microsoft loste het op 19/11 aan zijn kant op, maar dat maakt al gelekte sleutels niet ongeldig. In Noorwegen werd het lek gebruikt tegen energiebedrijven; CISA zette het op 4/12 op de lijst van misbruikte lekken.</p>
-      <ul class="cve-steps"><li>Controleer of je APIM in de Classic-uitvoering gebruikt (v2 en Consumption zijn niet getroffen)</li><li>Vervang alle geheimen en sleutels die in APIM bewaard worden</li><li>Vervang ook de geheimen in Azure Key Vault waar APIM naar verwijst</li><li>Kijk de logs na van systemen die met die sleutels bereikbaar zijn</li></ul>
-      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener">The Hacker News – PingIDM en Azure APIM <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-catalogus <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
         <div class="cve-score"><div class="cve-score-num">9.3</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Ping Identity PingIDM (vroeger ForgeRock IDM)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325" target="_blank" rel="noopener">CVE-2026-80325</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80326" target="_blank" rel="noopener">CVE-2026-80326</a></div>
-      <p class="cve-what">In dit systeem voor gebruikersbeheer kan een gebruiker met een gewoon account scripts uitvoeren op de server of toegangsregels omzeilen. CISA zette beide op 4/12 op de lijst van misbruikte lekken. De scores verschillen per bron (9.3 volgens The Hacker News, 9.9 en 8.8 volgens NVD) en ook de vermelde patchversies lopen uiteen.</p>
-      <ul class="cve-steps"><li>Controleer advisory PingIDM-SECADV202607 bij Ping Identity voor jouw versie</li><li>Updaten naar een gepatchte release, bv. 8.1.1, 8.0.2, 7.5.3, 7.4.3 of 7.3.3 (volgens SecurityOnline; andere bronnen noemen 8.1.2, 8.0.3 en 7.5.4)</li><li>Controleer gebruikersrechten en beheerobjecten op onverwachte wijzigingen</li></ul>
-      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener">The Hacker News – PingIDM en Azure APIM <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/cve-watchtower/cve-2026-80325/" target="_blank" rel="noopener">SecurityOnline – CVE-2026-80325 <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--critical">Geen patch</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.3</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Zimbra Collaboration (webmail)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93648" target="_blank" rel="noopener">CVE-2026-93648</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137843" target="_blank" rel="noopener">CVE-2026-137843</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93627" target="_blank" rel="noopener">CVE-2026-93627</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93628" target="_blank" rel="noopener">CVE-2026-93628</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93629" target="_blank" rel="noopener">CVE-2026-93629</a></div>
-      <p class="cve-what">Met een vervalste agenda-uitnodiging kan een aanvaller code laten lopen in de webmail van een gebruiker en daarna een verborgen toegangsrecht (&#x27;loginAs&#x27;) aanmaken dat een wachtwoordreset overleeft. Vijf van de negen lekken die Rapid7 publiceerde zijn nog niet opgelost; de nieuwe versie 10.1.22 herstelt alleen proxyproblemen. Er is publieke aanvalscode, maar misbruik is nog niet gemeld.</p>
-      <ul class="cve-steps"><li>Update minstens naar 10.1.22 (10.1.21 herstelt al drie van de vier XSS-lekken)</li><li>Controleer per mailbox de rechten op &#x27;loginAs&#x27;-toekenningen en verwijder wat je niet bewust gaf</li><li>Vermoed je een inbraak? Een wachtwoordreset alleen volstaat niet: verwijder ook de toegangsrechten</li><li>Volg de volgende Rapid7-publicaties (9/12 en 16/12) en Zimbra-patches op</li></ul>
-      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html" target="_blank" rel="noopener">The Hacker News – Zimbra <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Microsoft Exchange Server (Outlook Web Access)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener">CVE-2026-145693</a></div>
+      <p class="cve-what">Met een vervalste e-mail kan een aanvaller code laten lopen in de webmail (OWA) van wie het bericht opent, en zo mail lezen of versturen in naam van die gebruiker. Microsoft bevestigt misbruik en CISA zette het lek op 7/12 op de lijst van misbruikte lekken. Er is nog geen patch en geen datum; Exchange Online is niet getroffen, Exchange 2016 en 2019 krijgen geen oplossing meer.</p>
+      <ul class="cve-steps"><li>Controleer of de tijdelijke beveiliging actief is: Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked, of draai de Exchange Health Checker</li><li>Exchange SE met de update van juni 2026 of later: de Emergency Mitigation Service past de beveiliging automatisch toe; heb je ze eerder geblokkeerd of verwijderd, zet ze dan zelf terug</li><li>Geen automatische dienst (oudere build, geen internet)? Pas ze manueel toe met EOMT: .\EOMT.ps1 -CVE &quot;CVE-2026-42897&quot; (dezelfde beveiliging als bij het lek van mei)</li><li>Laat OWA niet gebruiken in Internet Explorer of de IE-modus van Edge: daar beschermt de maatregel niet</li><li>Nog op Exchange 2016 of 2019? Plan de overstap naar Exchange SE of Exchange Online en beperk OWA intussen tot VPN</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" target="_blank" rel="noopener">The Hacker News – Exchange-zero-day <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer – Exchange-zero-day <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-catalogus <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.9</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Synology Central Management System (DSM)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-18919" target="_blank" rel="noopener">CVE-2026-18919</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19214" target="_blank" rel="noopener">CVE-2026-19214</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19215" target="_blank" rel="noopener">CVE-2026-19215</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19216" target="_blank" rel="noopener">CVE-2026-19216</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13660" target="_blank" rel="noopener">CVE-2026-13660</a></div>
-      <p class="cve-what">Het pakket waarmee je meerdere Synology-NAS&#x27;en centraal beheert, bevat vier SQL-injectielekken met score 9.9 en nog vier andere lekken. Synology zelf beoordeelt de advisory als &#x27;Important&#x27;. Misbruik is niet bekend.</p>
-      <ul class="cve-steps"><li>DSM 7.2, 7.3 en 7.4: Central Management System updaten naar 3.2.1-1259 of later</li><li>DSM 7.1: updaten naar 3.1.2-1025; DSM 6.2: updaten naar 2.1.5-0744</li><li>Gebruik je het pakket niet? Verwijder het via Package Center</li><li>NAS-beheer nooit rechtstreeks open zetten naar het internet</li></ul>
-      <div class="cve-sources"><a href="https://www.synology.com/en-global/security/advisory/Synology_SA_26_24" target="_blank" rel="noopener">Synology – SA-26:24 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">TeamViewer Remote, Tensor en ONE</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125690" target="_blank" rel="noopener">CVE-2026-125690</a></div>
+      <p class="cve-what">Een keten van lekken in de TeamViewer-clients laat een aanvaller zonder login en zonder actie van de gebruiker code uitvoeren op het toestel. TeamViewer ziet geen misbruik en houdt de technische details nog achter. Tot je bijwerkt, aanvaarden kwetsbare toestellen alleen nog verbindingen van partners die eerder al verbonden; dat vervangt de update niet.</p>
+      <ul class="cve-steps"><li>Windows, macOS en Linux (Full Client, Host, QuickSupport, Portable): updaten naar 15.84.7</li><li>Android QuickSupport 15.84.325, Android Host 15.84.326, iOS QuickSupport 15.84.419</li><li>Oudere reeksen: 15.64.12 (Windows 7/8), 14.7.48883, of 13.2 volgens bulletin TV-2026-1017</li><li>Zet automatische updates aan en controleer per toestel de geïnstalleerde versie, ook losse QuickSupport-kopieën</li><li>Kan je niet meteen updaten? Stop de TeamViewer-toepassing en -dienst tot de update erop staat</li></ul>
+      <div class="cve-sources"><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener">TeamViewer – TV-2026-1017 <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" target="_blank" rel="noopener">BleepingComputer – TeamViewer <span aria-hidden="true">↗</span></a></div>
     </article>
-    <article class="cve-card cve-card--critical">
+    <article class="cve-card cve-card--high">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.9</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
+        
       </div>
-      <h3 class="cve-title">OpenEMR (patiëntendossier)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24849" target="_blank" rel="noopener">CVE-2026-24849</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32238" target="_blank" rel="noopener">CVE-2026-32238</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124450" target="_blank" rel="noopener">CVE-2026-124450</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124469" target="_blank" rel="noopener">CVE-2026-124469</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124490" target="_blank" rel="noopener">CVE-2026-124490</a></div>
-      <p class="cve-what">Aanvallers misbruiken acht lekken in dit open-source pakket voor elektronische patiëntendossiers om databasewachtwoorden te stelen en webshells en backdoors te installeren. VulnCheck zag meer dan 1.000 aanvallen sinds 9/11. Welke lekken precies gebruikt werden, is niet gemeld.</p>
-      <ul class="cve-steps"><li>Updaten naar OpenEMR 8.5.0</li><li>Kan je niet meteen updaten? Haal de toepassing van het internet</li><li>Controleer publiek bereikbare installaties op webshells en onbekende SSH-sleutels</li></ul>
-      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener">The Hacker News – Veeam en OpenEMR <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--critical">Geen patch</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Apache Submarine</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129817" target="_blank" rel="noopener">CVE-2026-129817</a></div>
-      <p class="cve-what">In dit platform voor machine learning kan een aanvaller de toegangscontrole van de API omzeilen. Alle versies zijn kwetsbaar en er komt geen patch, omdat het project sinds juli 2024 stopgezet is. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Beperk de toegang tot vertrouwde gebruikers; nooit publiek bereikbaar</li><li>Controleer de API-logs op verdachte activiteit</li><li>Plan een overstap naar een onderhouden alternatief zoals Kubeflow of MLflow</li></ul>
-      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html" target="_blank" rel="noopener">The Hacker News – Apache Submarine <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">HashiCorp Terraform, Vault en Packer (gestolen ondertekeningssleutels)</h3>
+      
+      <p class="cve-what">Geen lek in de software zelf, maar een inbraak: via twee overgenomen botaccounts op GitHub stalen aanvallers op 5/12 onder meer de sleutels waarmee HashiCorp zijn releases ondertekent. Volgens Aikido Security zijn er geen kwaadaardige versies verspreid, maar een nieuwe release met geldige handtekening is niet meer automatisch te vertrouwen. HashiCorp heeft nog niet officieel gereageerd.</p>
+      <ul class="cve-steps"><li>Zet je huidige versies van Terraform, de AWS-, Azure- en Google-providers, Vault en Packer vast</li><li>Schakel automatische upgrades tijdelijk uit en bewaar je Terraform-lockbestanden</li><li>Installeer geen nieuwe releases tot HashiCorp bevestigt dat de sleutels vervangen zijn</li></ul>
+      <div class="cve-sources"><a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" target="_blank" rel="noopener">BleepingComputer – HashiCorp <span aria-hidden="true">↗</span></a></div>
     </article></div>
   
 </section>
@@ -159,7 +115,7 @@
     <p class="section-sub">Browsers, telefoons en kantoorsoftware die elke medewerker gebruikt.</p>
   </div>
   
-  <p class="cve-empty">Geen nieuwe kritieke meldingen voor browsers, telefoons of kantoorsoftware sinds vrijdag.</p>
+  <p class="cve-empty">Geen nieuwe kritieke meldingen voor browsers, telefoons of kantoorsoftware. Microsoft Patch Tuesday valt vandaag (8/12) in de loop van de avond; die updates komen in de briefing van morgen.</p>
 </section>
 <section class="section cve-group reveal" id="cameras">
   <div class="section-head">
@@ -176,8 +132,30 @@
     <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
     <p class="section-sub">Webhosting, WordPress en WooCommerce.</p>
   </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Essential Widgets (WordPress-plugin)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142685" target="_blank" rel="noopener">CVE-2026-142685</a></div>
+      <p class="cve-what">Een bezoeker zonder account kan via deze plugin een beheerdersaccount overnemen en zo de hele website. Versie 3.2.1 en ouder is kwetsbaar. Misbruik is nog niet gemeld.</p>
+      <ul class="cve-steps"><li>Updaten naar Essential Widgets 3.2.2 of later</li><li>Gebruik je de plugin niet? Verwijder hem</li><li>Controleer de lijst met beheerders op onbekende accounts</li></ul>
+      <div class="cve-sources"><a href="https://patchstack.com/database/wordpress/plugin/essential-widgets/vulnerability/wordpress-essential-widgets-plugin-3-2-1-unauthenticated-privilege-escalation-vulnerability" target="_blank" rel="noopener">Patchstack – Essential Widgets <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/cve-watchtower/cve-2026-142685/" target="_blank" rel="noopener">SecurityOnline – CVE-2026-142685 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Database for Contact Form 7, WPforms, Elementor forms (WordPress-plugin)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115867" target="_blank" rel="noopener">CVE-2026-115867</a></div>
+      <p class="cve-what">Via een formulierinzending kan een aanvaller zonder login willekeurige bestanden op de webserver zetten, wat kan leiden tot volledige overname. De plugin heeft meer dan 60.000 installaties; het is het tweede kritieke lek in minder dan vier maanden. Versie 1.5.5 en ouder is kwetsbaar volgens OpenCVE, maar bronnen spreken elkaar tegen over de versie met de oplossing.</p>
+      <ul class="cve-steps"><li>Update naar de nieuwste versie en controleer dat je hoger dan 1.5.5 zit (de changelog van 1.5.6 vermeldt de oplossing)</li><li>Kijk de uploadmap van de site na op onbekende PHP-bestanden</li><li>Bewaar je formulierinzendingen al elders? Overweeg de plugin te verwijderen</li></ul>
+      <div class="cve-sources"><a href="https://app.opencve.io/cve/CVE-2026-115867" target="_blank" rel="noopener">OpenCVE – CVE-2026-115867 <span aria-hidden="true">↗</span></a><a href="https://www.drweb.de/database-contact-form-7-sicherheitsluecke-upload/" target="_blank" rel="noopener">Dr. Web – Database for Contact Form 7 <span aria-hidden="true">↗</span></a></div>
+    </article></div>
   
-  <p class="cve-empty">Geen nieuwe kritieke meldingen. Acronis-back-upplugin (misbruikt): hotfixbuilds zijn beschikbaar, 1.9.3.1031 voor cPanel/WHM en 1.8.12-659 voor Plesk. Nog niet geïnstalleerd? Doe dat nu.</p>
 </section>
 
 <section class="section cve-fixed reveal" id="opgelost">
@@ -188,14 +166,14 @@
   </div>
   <div class="cve-fixed-list">
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Synology Central Management System</span>
-      <span class="cve-fixed-ver">3.2.1-1259 / 3.1.2-1025 / 2.1.5-0744</span>
-      <a href="https://www.synology.com/en-global/security/advisory/Synology_SA_26_24" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">TeamViewer (Remote, Tensor, ONE)</span>
+      <span class="cve-fixed-ver">15.84.7 (desktop) / zie TV-2026-1017 voor mobiel en oudere reeksen</span>
+      <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Zimbra Collaboration (enkel proxy-lekken)</span>
-      <span class="cve-fixed-ver">10.1.22</span>
-      <a href="https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Essential Widgets (WordPress)</span>
+      <span class="cve-fixed-ver">3.2.2</span>
+      <a href="https://patchstack.com/database/wordpress/plugin/essential-widgets/vulnerability/wordpress-essential-widgets-plugin-3-2-1-unauthenticated-privilege-escalation-vulnerability" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div></div>
 </section>
 
@@ -204,7 +182,7 @@
     <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
     <h2 class="section-title">Eerder <em>gemeld.</em></h2>
   </div>
-  <div class="cve-archive-list"><a href="/cve/2026-12-07/" aria-current="page">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-08/" aria-current="page">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
 </section>
 
 <section class="section wb-contact reveal" id="contact">
@@ -215,7 +193,7 @@
   </div>
   <div class="wb-contact-actions">
     <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
-    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2007/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2008/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
   </div>
 </section>
 

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CVE-briefing 08/12/2026 – 4 kritiek, 1 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCor"/>
+<meta name="author" content="Mike Jonckheere — IT-Mike"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://it-mike.be/cve/2026-12-08/"/>
+<link rel="icon" type="image/png" href="/media/Favicon.png"/>
+<link rel="apple-touch-icon" href="/media/Favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://it-mike.be/cve/2026-12-08/"/>
+<meta property="og:title" content="CVE-briefing 08/12/2026 – 4 kritiek, 1 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCor"/>
+<meta property="og:locale" content="nl_BE"/>
+<meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 08/12/2026", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "nl-BE", "description": "Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCor", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/2026-12-08/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="stylesheet" href="/cve/cve.css"/>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Sluit menu">×</button>
+  <a href="/#diensten" class="mobile-link"><span>01</span>Diensten</a>
+  <a href="/#werkwijze" class="mobile-link"><span>02</span>Werkwijze</a>
+  <a href="/#over" class="mobile-link"><span>03</span>Over Mike</a>
+  <a href="#contact" class="mobile-link"><span>04</span>Contact</a>
+  <a href="tel:+32496797671" class="mobile-call">04 96 79 76 71</a>
+</div>
+
+<nav id="navbar" class="nav scrolled">
+  <a href="/" class="nav-brand" aria-label="IT-Mike home">
+    <img src="/media/Dog mark.png" alt="" class="nav-dog"/>
+    <span class="nav-name">MIKE JONCKHEERE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#diensten"><span class="nav-num">01</span>Diensten</a></li>
+    <li><a href="/#werkwijze"><span class="nav-num">02</span>Werkwijze</a></li>
+    <li><a href="/#over"><span class="nav-num">03</span>Over Mike</a></li>
+    <li><a href="#contact"><span class="nav-num">04</span>Contact</a></li>
+  </ul>
+  <a href="tel:+32496797671" class="nav-cta"><span class="nav-cta-dot"></span>04 96 79 76 71</a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+
+<section class="section cve-hero">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · dinsdag 8 december 2026</div>
+    <h1 class="section-title">Exchange-zero-day actief misbruikt, nog zonder patch. <em>TeamViewer dicht een lek met maximumscore.</em></h1>
+    <p class="section-sub">Aanvallers misbruiken een nieuw lek in de webmail (OWA) van Exchange Server on-premises; Microsoft heeft nog geen patch, alleen een tijdelijke beveiliging. TeamViewer bracht updates uit voor een lekkenketen met score 10.0, zonder bekend misbruik. Daarnaast zijn de ondertekeningssleutels van HashiCorp (Terraform, Vault) gestolen en zijn er twee kritieke WordPress-plugins bijgewerkt.</p>
+    <div class="cve-meta"><span>Periode <strong>7/12 ochtend – 8/12 ochtend</strong></span><span>Bijgewerkt <strong>08/12/2026</strong></span><a href="#archief">Archief →</a></div>
+  </div>
+  <div class="cve-stats">
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">4</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">1</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">2</div><div class="cve-stat-label">Nieuwe fixes</div></div>
+  </div>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">3</span></a><a href="#algemeen">Algemeen <span class="cve-count">0</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">2</span></a></nav>
+</section>
+
+<section class="section cve-group reveal" id="systeembeheer">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
+    <h2 class="section-title">Mail, beheer <em>&amp; servers.</em></h2>
+    <p class="section-sub">Voor wie mailservers, software voor hulp op afstand of cloudinfrastructuur beheert.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.3</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Microsoft Exchange Server (Outlook Web Access)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener">CVE-2026-145693</a></div>
+      <p class="cve-what">Met een vervalste e-mail kan een aanvaller code laten lopen in de webmail (OWA) van wie het bericht opent, en zo mail lezen of versturen in naam van die gebruiker. Microsoft bevestigt misbruik en CISA zette het lek op 7/12 op de lijst van misbruikte lekken. Er is nog geen patch en geen datum; Exchange Online is niet getroffen, Exchange 2016 en 2019 krijgen geen oplossing meer.</p>
+      <ul class="cve-steps"><li>Controleer of de tijdelijke beveiliging actief is: Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked, of draai de Exchange Health Checker</li><li>Exchange SE met de update van juni 2026 of later: de Emergency Mitigation Service past de beveiliging automatisch toe; heb je ze eerder geblokkeerd of verwijderd, zet ze dan zelf terug</li><li>Geen automatische dienst (oudere build, geen internet)? Pas ze manueel toe met EOMT: .\EOMT.ps1 -CVE &quot;CVE-2026-42897&quot; (dezelfde beveiliging als bij het lek van mei)</li><li>Laat OWA niet gebruiken in Internet Explorer of de IE-modus van Edge: daar beschermt de maatregel niet</li><li>Nog op Exchange 2016 of 2019? Plan de overstap naar Exchange SE of Exchange Online en beperk OWA intussen tot VPN</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" target="_blank" rel="noopener">The Hacker News – Exchange-zero-day <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer – Exchange-zero-day <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-catalogus <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">TeamViewer Remote, Tensor en ONE</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125690" target="_blank" rel="noopener">CVE-2026-125690</a></div>
+      <p class="cve-what">Een keten van lekken in de TeamViewer-clients laat een aanvaller zonder login en zonder actie van de gebruiker code uitvoeren op het toestel. TeamViewer ziet geen misbruik en houdt de technische details nog achter. Tot je bijwerkt, aanvaarden kwetsbare toestellen alleen nog verbindingen van partners die eerder al verbonden; dat vervangt de update niet.</p>
+      <ul class="cve-steps"><li>Windows, macOS en Linux (Full Client, Host, QuickSupport, Portable): updaten naar 15.84.7</li><li>Android QuickSupport 15.84.325, Android Host 15.84.326, iOS QuickSupport 15.84.419</li><li>Oudere reeksen: 15.64.12 (Windows 7/8), 14.7.48883, of 13.2 volgens bulletin TV-2026-1017</li><li>Zet automatische updates aan en controleer per toestel de geïnstalleerde versie, ook losse QuickSupport-kopieën</li><li>Kan je niet meteen updaten? Stop de TeamViewer-toepassing en -dienst tot de update erop staat</li></ul>
+      <div class="cve-sources"><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener">TeamViewer – TV-2026-1017 <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" target="_blank" rel="noopener">BleepingComputer – TeamViewer <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
+        
+      </div>
+      <h3 class="cve-title">HashiCorp Terraform, Vault en Packer (gestolen ondertekeningssleutels)</h3>
+      
+      <p class="cve-what">Geen lek in de software zelf, maar een inbraak: via twee overgenomen botaccounts op GitHub stalen aanvallers op 5/12 onder meer de sleutels waarmee HashiCorp zijn releases ondertekent. Volgens Aikido Security zijn er geen kwaadaardige versies verspreid, maar een nieuwe release met geldige handtekening is niet meer automatisch te vertrouwen. HashiCorp heeft nog niet officieel gereageerd.</p>
+      <ul class="cve-steps"><li>Zet je huidige versies van Terraform, de AWS-, Azure- en Google-providers, Vault en Packer vast</li><li>Schakel automatische upgrades tijdelijk uit en bewaar je Terraform-lockbestanden</li><li>Installeer geen nieuwe releases tot HashiCorp bevestigt dat de sleutels vervangen zijn</li></ul>
+      <div class="cve-sources"><a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" target="_blank" rel="noopener">BleepingComputer – HashiCorp <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="algemeen">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 02</span>Algemeen</div>
+    <h2 class="section-title">Voor <em>iedereen.</em></h2>
+    <p class="section-sub">Browsers, telefoons en kantoorsoftware die elke medewerker gebruikt.</p>
+  </div>
+  
+  <p class="cve-empty">Geen nieuwe kritieke meldingen voor browsers, telefoons of kantoorsoftware. Microsoft Patch Tuesday valt vandaag (8/12) in de loop van de avond; die updates komen in de briefing van morgen.</p>
+</section>
+<section class="section cve-group reveal" id="cameras">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 03</span>Camera&#x27;s &amp; toegang</div>
+    <h2 class="section-title">Camera&#x27;s &amp; <em>toegangscontrole.</em></h2>
+    <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
+  </div>
+  
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen.</p>
+</section>
+<section class="section cve-group reveal" id="websites">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 04</span>Websites &amp; webshops</div>
+    <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
+    <p class="section-sub">Webhosting, WordPress en WooCommerce.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Essential Widgets (WordPress-plugin)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142685" target="_blank" rel="noopener">CVE-2026-142685</a></div>
+      <p class="cve-what">Een bezoeker zonder account kan via deze plugin een beheerdersaccount overnemen en zo de hele website. Versie 3.2.1 en ouder is kwetsbaar. Misbruik is nog niet gemeld.</p>
+      <ul class="cve-steps"><li>Updaten naar Essential Widgets 3.2.2 of later</li><li>Gebruik je de plugin niet? Verwijder hem</li><li>Controleer de lijst met beheerders op onbekende accounts</li></ul>
+      <div class="cve-sources"><a href="https://patchstack.com/database/wordpress/plugin/essential-widgets/vulnerability/wordpress-essential-widgets-plugin-3-2-1-unauthenticated-privilege-escalation-vulnerability" target="_blank" rel="noopener">Patchstack – Essential Widgets <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/cve-watchtower/cve-2026-142685/" target="_blank" rel="noopener">SecurityOnline – CVE-2026-142685 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Database for Contact Form 7, WPforms, Elementor forms (WordPress-plugin)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115867" target="_blank" rel="noopener">CVE-2026-115867</a></div>
+      <p class="cve-what">Via een formulierinzending kan een aanvaller zonder login willekeurige bestanden op de webserver zetten, wat kan leiden tot volledige overname. De plugin heeft meer dan 60.000 installaties; het is het tweede kritieke lek in minder dan vier maanden. Versie 1.5.5 en ouder is kwetsbaar volgens OpenCVE, maar bronnen spreken elkaar tegen over de versie met de oplossing.</p>
+      <ul class="cve-steps"><li>Update naar de nieuwste versie en controleer dat je hoger dan 1.5.5 zit (de changelog van 1.5.6 vermeldt de oplossing)</li><li>Kijk de uploadmap van de site na op onbekende PHP-bestanden</li><li>Bewaar je formulierinzendingen al elders? Overweeg de plugin te verwijderen</li></ul>
+      <div class="cve-sources"><a href="https://app.opencve.io/cve/CVE-2026-115867" target="_blank" rel="noopener">OpenCVE – CVE-2026-115867 <span aria-hidden="true">↗</span></a><a href="https://www.drweb.de/database-contact-form-7-sicherheitsluecke-upload/" target="_blank" rel="noopener">Dr. Web – Database for Contact Form 7 <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+
+<section class="section cve-fixed reveal" id="opgelost">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ FIX</span>Opgelost</div>
+    <h2 class="section-title">Nieuwe <em>patches.</em></h2>
+    <p class="section-sub">Updates die sinds de vorige briefing verschenen.</p>
+  </div>
+  <div class="cve-fixed-list">
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">TeamViewer (Remote, Tensor, ONE)</span>
+      <span class="cve-fixed-ver">15.84.7 (desktop) / zie TV-2026-1017 voor mobiel en oudere reeksen</span>
+      <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Essential Widgets (WordPress)</span>
+      <span class="cve-fixed-ver">3.2.2</span>
+      <a href="https://patchstack.com/database/wordpress/plugin/essential-widgets/vulnerability/wordpress-essential-widgets-plugin-3-2-1-unauthenticated-privilege-escalation-vulnerability" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div></div>
+</section>
+
+<section class="section reveal" id="archief">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
+    <h2 class="section-title">Eerder <em>gemeld.</em></h2>
+  </div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-08/" aria-current="page">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+</section>
+
+<section class="section wb-contact reveal" id="contact">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ CONTACT</span>Hulp nodig?</div>
+    <h2 class="section-title">Geen tijd om <em>te patchen?</em></h2>
+    <p class="section-sub">Ik volg dit dagelijks op voor kmo's en lokale besturen in West-Vlaanderen. Bel of mail, dan bekijken we samen wat er bij u moet gebeuren.</p>
+  </div>
+  <div class="wb-contact-actions">
+    <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2008/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+  </div>
+</section>
+
+<p class="cve-disclaimer">Deze briefing wordt automatisch samengesteld uit publieke bronnen (CCB, CISA, NVD, advisories van leveranciers en vakpers), met een link naar elke bron. Ze is informatief en zonder garantie: controleer versienummers en stappen altijd bij de leverancier voordat u updates uitrolt.</p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-brand">
+      <img src="/media/Dog mark.png" alt="IT-Mike" class="footer-dog"/>
+      <span class="footer-name">MIKE JONCKHEERE</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 IT-Mike — Mike Jonckheere — Ardooie</span>
+      <span class="footer-sep">·</span>
+      <a href="https://mjon.be">→ MJON.be</a>
+    </div>
+  </div>
+  <div class="footer-areas">
+    <span>Actief in:</span>
+    <a href="/ardooie/">Ardooie</a> ·
+    <a href="/lichtervelde/">Lichtervelde</a> ·
+    <a href="/pittem/">Pittem</a> ·
+    <a href="/izegem/">Izegem</a> ·
+    <a href="/roeselare/">Roeselare</a>
+    <span>· en de ruime regio</span>
+  </div>
+  <div class="footer-bar">
+    <address class="footer-address">
+      <strong>IT-Mike</strong> · Mike Jonckheere · Ardooie, 8850 West-Vlaanderen · België ·
+      <a href="tel:+32496797671">+32 496 79 76 71</a> ·
+      <a href="mailto:mike@it-mike.be">mike@it-mike.be</a>
+    </address>
+    <span>🔒 Geen cookies · GDPR-conform via Cloudflare Web Analytics · BTW BE0780.671.242</span>
+  </div>
+</footer>
+
+<script>
+var mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('navBurger').addEventListener('click', function() { mobileMenu.classList.add('open'); });
+document.getElementById('mobileClose').addEventListener('click', function() { mobileMenu.classList.remove('open'); });
+document.querySelectorAll('.mobile-link').forEach(function(l) { l.addEventListener('click', function() { mobileMenu.classList.remove('open'); }); });
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+}
+</script>
+</body>
+</html>
