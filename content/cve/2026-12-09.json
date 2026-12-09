@@ -1,0 +1,381 @@
+{
+  "date": "2026-12-09",
+  "period": "8/12 ochtend – 9/12 ochtend",
+  "headline": "Patch Tuesday dicht ruim 1.300 lekken,",
+  "headline_em": "maar het misbruikte Exchange-lek blijft open.",
+  "summary": "Microsofts maandelijkse updates van 8/12 dichten onder meer kritieke lekken in Kerberos (domeincontrollers), SharePoint, .NET en Windows; voor het actief misbruikte webmail-lek in Exchange zit er nog geen patch bij. Ook Ivanti, SAP en Adobe (ColdFusion) brachten updates uit voor lekken met score 9.8 tot 10.0. Voor twee D-Link-camera's ligt een aanvalscode openbaar zonder patch.",
+  "stats": {
+    "critical": 9,
+    "exploited": 1,
+    "fixes": 7
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Servers, mail",
+      "title_em": "& beheertools.",
+      "sub": "Voor wie Windows-servers, Exchange, SharePoint of bedrijfssoftware beheert.",
+      "items": [
+        {
+          "product": "Windows Server (Kerberos, OLE) en .NET Framework op IIS",
+          "cves": [
+            "CVE-2026-132566",
+            "CVE-2026-135353",
+            "CVE-2026-142748"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Het lek in Kerberos laat een aanvaller zonder login en zonder actie van een gebruiker code uitvoeren op Windows-servers, met domeincontrollers als belangrijkste doelwit. Een tweede lek treft websites op IIS die draaien op het klassieke .NET Framework: één verzoek kan volstaan om de server over te nemen (.NET 5 en hoger is niet getroffen). Misbruik is nog niet gemeld, maar Microsoft acht het waarschijnlijk.",
+          "steps": [
+            "Installeer de cumulatieve update van december 2026 (8/12) op alle Windows Servers (2016 tot 2025), domeincontrollers eerst",
+            "Webservers met IIS en ASP.NET op .NET Framework: ook de .NET Framework-update van 8/12 installeren en de server herstarten",
+            "Controleer na de update dat aanmelden en replicatie tussen domeincontrollers normaal werken",
+            "Zorg dat domeincontrollers en interne servers niet rechtstreeks vanaf het internet bereikbaar zijn"
+          ],
+          "sources": [
+            {
+              "label": "Zero Day Initiative – december 2026",
+              "url": "https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review"
+            },
+            {
+              "label": "Tenable – Patch Tuesday december 2026",
+              "url": "https://tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693"
+            },
+            {
+              "label": "JetPatch – Patch Tuesday december 2026",
+              "url": "https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/"
+            }
+          ]
+        },
+        {
+          "product": "Microsoft Exchange Server (Outlook Web Access)",
+          "cves": [
+            "CVE-2026-145693",
+            "CVE-2026-132569"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": true,
+          "status": "mitigation",
+          "what": "Nieuw sinds gisteren: Patch Tuesday bevat nog géén oplossing voor het actief misbruikte webmail-lek (CVE-2026-145693); Microsoft belooft een update voor Exchange SE zonder datum. Wel is er een patch voor een ander Exchange-lek (CVE-2026-132569, score 8.1) waarmee code kan worden uitgevoerd. Eén bron meldt dat de zero-day wel gepatcht is, maar Microsofts eigen updategids en de meeste bronnen spreken dat tegen.",
+          "steps": [
+            "Installeer de Exchange SE-beveiligingsupdate van december 2026 voor CVE-2026-132569",
+            "Houd de tijdelijke beveiliging voor de zero-day actief: controleer met Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked",
+            "Laat OWA niet gebruiken in Internet Explorer of de IE-modus van Edge: daar beschermt de maatregel niet",
+            "Exchange 2016 of 2019: krijgt geen oplossing meer; beperk OWA tot VPN en plan de overstap"
+          ],
+          "sources": [
+            {
+              "label": "Microsoft – CVE-2026-145693",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+            },
+            {
+              "label": "BleepingComputer – CISA-deadline Exchange",
+              "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/"
+            },
+            {
+              "label": "Zero Day Initiative – december 2026",
+              "url": "https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review"
+            }
+          ]
+        },
+        {
+          "product": "Microsoft SharePoint Server",
+          "cves": [
+            "CVE-2026-130196",
+            "CVE-2026-136562"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Twee lekken laten een aanvaller zonder login code uitvoeren op een eigen SharePoint-server. SharePoint werd de voorbije jaren al vaak aangevallen kort na zo'n patch. SharePoint Online (Microsoft 365) wordt door Microsoft zelf bijgewerkt.",
+          "steps": [
+            "Installeer de SharePoint-updates van december 2026 (voor SharePoint Server Subscription Edition: KB5002953)",
+            "Draai daarna de SharePoint Products Configuration Wizard op elke server",
+            "Staat SharePoint open op het internet? Beperk de toegang tot VPN tot de update erop staat"
+          ],
+          "sources": [
+            {
+              "label": "Tenable – Patch Tuesday december 2026",
+              "url": "https://tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693"
+            },
+            {
+              "label": "JetPatch – Patch Tuesday december 2026",
+              "url": "https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/"
+            }
+          ]
+        },
+        {
+          "product": "Microsoft Entra Connect (synchronisatie met Microsoft 365)",
+          "cves": [
+            "CVE-2026-20961"
+          ],
+          "score": "7.2",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie schrijfrechten heeft op gesynchroniseerde accounts in de lokale Active Directory, kan via dit lek ('syncjacking') beheerder worden van de volledige Microsoft 365-omgeving. De details waren al publiek vóór de patch; misbruik is niet gemeld.",
+          "steps": [
+            "Werk Entra Connect Sync bij naar de versie uit de december-update (controleer of automatische upgrade aanstaat)",
+            "Kijk na wie schrijfrechten heeft op gesynchroniseerde gebruikers en groepen in Active Directory",
+            "Controleer in Entra de lijst met globale beheerders op onbekende accounts"
+          ],
+          "sources": [
+            {
+              "label": "BleepingComputer – Patch Tuesday december 2026",
+              "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/"
+            },
+            {
+              "label": "Tenable – Patch Tuesday december 2026",
+              "url": "https://tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693"
+            }
+          ]
+        },
+        {
+          "product": "Ivanti IT Service Management (on-premises)",
+          "cves": [
+            "CVE-2026-126124",
+            "CVE-2026-126125",
+            "CVE-2026-126126",
+            "CVE-2026-126127"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een aanvaller zonder login kan code uitvoeren op de server van deze helpdesksoftware; drie extra lekken laten ingelogde gebruikers de database manipuleren. Cloudklanten zijn al automatisch bijgewerkt. Ivanti kent geen misbruik.",
+          "steps": [
+            "On-premises: installeer de Security Patch van november 2026 voor je release (2025.3, 2025.4, 2026.1 of 2026.2)",
+            "Controleer dat de patch echt geïnstalleerd is: het releasenummer alleen zegt niet genoeg",
+            "Cloudversie: geen actie nodig (bijgewerkt naar 2026.3.1.3)"
+          ],
+          "sources": [
+            {
+              "label": "Ivanti – Patch Tuesday december 2026",
+              "url": "https://www.ivanti.com/blog/december-2026-patch-tuesday"
+            },
+            {
+              "label": "Cryptika – Ivanti ITSM en VTM",
+              "url": "https://www.cryptika.com/ivanti-patches-critical-vulnerabilities-in-itsm-and-virtual-traffic-manager/"
+            }
+          ]
+        },
+        {
+          "product": "Ivanti Virtual Traffic Manager",
+          "cves": [
+            "CVE-2026-141275",
+            "CVE-2026-142393"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een aanvaller zonder login kan de beheerdersaanmelding omzeilen en de loadbalancer volledig overnemen. Versie 22.9R6 en ouder is kwetsbaar. Misbruik is niet gemeld.",
+          "steps": [
+            "Updaten naar Virtual Traffic Manager 22.9R7",
+            "Beperk de beheerinterface tot vertrouwde IP-adressen of een apart intern netwerk",
+            "Controleer de beheerdersaccounts op onbekende gebruikers"
+          ],
+          "sources": [
+            {
+              "label": "Cryptika – Ivanti ITSM en VTM",
+              "url": "https://www.cryptika.com/ivanti-patches-critical-vulnerabilities-in-itsm-and-virtual-traffic-manager/"
+            },
+            {
+              "label": "Ivanti – Patch Tuesday december 2026",
+              "url": "https://www.ivanti.com/blog/december-2026-patch-tuesday"
+            }
+          ]
+        },
+        {
+          "product": "SAP (Commerce Cloud, BTP Kyma en andere)",
+          "cves": [
+            "CVE-2026-120171",
+            "CVE-2026-120164",
+            "CVE-2026-109795"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "SAP dichtte op zijn maandelijkse patchdag acht kritieke lekken, waarvan twee met maximumscore in Commerce Cloud (yForms) en de API-gateway van BTP Kyma. Bronnen geven verschillende totalen (32 tot 38 notes). Misbruik is niet gemeld.",
+          "steps": [
+            "Laat je SAP-partner de security notes van december 2026 nakijken, met voorrang 3847861 en 3850693",
+            "Plan ook de notes voor SAP HANA (3846764) en Web Dispatcher (3809953) in"
+          ],
+          "sources": [
+            {
+              "label": "SecurityWeek – SAP december 2026",
+              "url": "https://www.securityweek.com/sap-patches-critical-flaws-on-december-2026-patch-day/"
+            },
+            {
+              "label": "SAP – Security Patch Day december 2026",
+              "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers, telefoons en kantoorsoftware die elke medewerker gebruikt.",
+      "items": [
+        {
+          "product": "Windows 10/11 en Microsoft Office (Patch Tuesday december)",
+          "cves": [
+            "CVE-2026-135353",
+            "CVE-2026-141666",
+            "CVE-2026-130134",
+            "CVE-2026-135312"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "De maandelijkse updates dichten kritieke lekken in Windows (OLE, beeldverwerking) en Visio waarmee een aanvaller code kan uitvoeren, vaak via een bestand of document. Een lek in Verteller laat wie fysiek aan een vergrendeld toestel zit het aanmeldscherm omzeilen; de details daarvan staan al online.",
+          "steps": [
+            "Installeer de Windows-update van 8/12 via Windows Update of je beheertool en herstart de toestellen",
+            "Windows 10 met verlengde ondersteuning (ESU): KB5134642",
+            "Werk Microsoft 365 Apps en Office bij, ook Visio",
+            "Windows 11 23H2 krijgt geen updates meer: zet die toestellen over naar een recentere versie"
+          ],
+          "sources": [
+            {
+              "label": "Zero Day Initiative – december 2026",
+              "url": "https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review"
+            },
+            {
+              "label": "BleepingComputer – Windows 10 KB5134642",
+              "url": "https://bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update"
+            },
+            {
+              "label": "BleepingComputer – Patch Tuesday december 2026",
+              "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [
+        {
+          "product": "D-Link IP-camera's DCS-6501LH en DCS-931L",
+          "cves": [
+            "CVE-2026-145894",
+            "CVE-2026-145892",
+            "CVE-2026-146730",
+            "CVE-2026-146732"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "nopatch",
+          "what": "Via het netwerk kan een aanvaller zonder login deze camera's overnemen; voor de DCS-6501LH (firmware 3.03.02) ligt aanvalscode openbaar. Er is nog geen patch. De DCS-931L is niet meer ondersteund en krijgt nooit een oplossing. Misbruik is nog niet bevestigd; de scores verschillen per bron (9.3 tot 10.0).",
+          "steps": [
+            "Haal deze camera's van het internet: sluit doorgezette poorten in je router en zet mydlink-toegang op afstand uit",
+            "Plaats ze in een apart netwerk (VLAN) zonder toegang tot je andere toestellen",
+            "Vervang de DCS-931L door een ondersteund model",
+            "DCS-6501LH: volg de D-Link-supportpagina op voor nieuwe firmware"
+          ],
+          "sources": [
+            {
+              "label": "TLDR Daily News – D-Link DCS-6501LH",
+              "url": "https://tldrdailynews.com/news/cybersecurity/cybersecurity/d-link-dcs-6501lh-camera-flaw-cve-2026-145894-rated-critical-with-public-exploit-xhdsxqvyxt"
+            },
+            {
+              "label": "OffSeq – D-Link DCS-931L",
+              "url": "https://radar.offseq.com/threat/a-security-vulnerability-has-been-detected-in-d-link-dcs-931l-11203-cve-2026-146730-e2601674387b6f83"
+            },
+            {
+              "label": "CVE Brief – 8 december 2026",
+              "url": "https://cvebrief.com/archive/2026/12/08/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Webhosting, WordPress en WooCommerce.",
+      "items": [
+        {
+          "product": "Adobe ColdFusion",
+          "cves": [],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Adobe dicht 19 lekken in deze webserver-software, het ergste met maximumscore. ColdFusion staat vaak rechtstreeks op het internet en wordt historisch snel aangevallen zodra details bekend raken. Misbruik is nog niet gemeld; de afzonderlijke CVE-nummers hebben we nog niet kunnen controleren.",
+          "steps": [
+            "Installeer de ColdFusion-update uit bulletin APSB26-192 (8/12) voor ColdFusion 2025 en 2023",
+            "Volg de lockdown-gids van Adobe en schakel ongebruikte beheerpagina's af",
+            "Draait een oude website nog op ColdFusion zonder onderhoud? Vraag je webbouwer om de versie na te kijken"
+          ],
+          "sources": [
+            {
+              "label": "Zero Day Initiative – december 2026",
+              "url": "https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review"
+            },
+            {
+              "label": "Ivanti – Patch Tuesday december 2026",
+              "url": "https://www.ivanti.com/blog/december-2026-patch-tuesday"
+            }
+          ]
+        }
+      ],
+      "empty_note": "WordPress en WooCommerce: geen nieuwe kritieke meldingen met bevestigde patch."
+    }
+  ],
+  "fixed": [
+    {
+      "product": "Windows, Windows Server, .NET Framework en Office",
+      "fix": "Patch Tuesday 8/12/2026 (Windows 10 ESU: KB5134642)",
+      "url": "https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review"
+    },
+    {
+      "product": "Microsoft SharePoint Server",
+      "fix": "December-update (Subscription Edition: KB5002953)",
+      "url": "https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/"
+    },
+    {
+      "product": "Microsoft Entra Connect",
+      "fix": "December-update voor CVE-2026-20961",
+      "url": "https://tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693"
+    },
+    {
+      "product": "Ivanti IT Service Management",
+      "fix": "Security Patch november 2026 (cloud: 2026.3.1.3)",
+      "url": "https://www.cryptika.com/ivanti-patches-critical-vulnerabilities-in-itsm-and-virtual-traffic-manager/"
+    },
+    {
+      "product": "Ivanti Virtual Traffic Manager",
+      "fix": "22.9R7",
+      "url": "https://www.cryptika.com/ivanti-patches-critical-vulnerabilities-in-itsm-and-virtual-traffic-manager/"
+    },
+    {
+      "product": "SAP",
+      "fix": "Security notes december 2026",
+      "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html"
+    },
+    {
+      "product": "Adobe ColdFusion 2025 en 2023",
+      "fix": "APSB26-192",
+      "url": "https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review"
+    }
+  ]
+}
