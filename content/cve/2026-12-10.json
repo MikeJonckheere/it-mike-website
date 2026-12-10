@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-10",
+  "period": "9/12 ochtend – 10/12 ochtend",
+  "headline": "Vijf lekken in bedrijfsapparatuur worden al misbruikt,",
+  "headline_em": "waaronder FortiManager en het IIS-lek van dinsdag.",
+  "summary": "Fortinet meldt dat aanvallers een kritiek lek in FortiManager misbruiken. Het IIS-lek uit Patch Tuesday (NemesIIS) wordt nu ook aangevallen, net als nieuwe lekken in Cisco-mailgateways, F5 BIG-IP en de Linux-kernel. Voor het misbruikte Exchange-webmaillek van vorige week is er nog altijd geen patch: houd de tijdelijke beveiliging actief.",
+  "stats": {
+    "critical": 5,
+    "exploited": 6,
+    "fixes": 6
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Firewalls, servers",
+      "title_em": "& netwerkbeheer.",
+      "sub": "Voor wie Fortinet, Windows-servers, mailgateways, loadbalancers of Linux beheert.",
+      "items": [
+        {
+          "product": "Fortinet FortiManager en FortiAnalyzer (ook Cloud)",
+          "cves": [
+            "CVE-2026-147577",
+            "CVE-2026-149137"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Via de beheerpagina kan een aanvaller zonder login commando's uitvoeren op het toestel waarmee je je FortiGate-firewalls beheert; Fortinet ziet dit lek (CVE-2026-147577, score 9.6) al misbruikt worden op FortiManager. Een tweede lek (CVE-2026-149137, score 9.8) laat hetzelfde toe via de clusterdienst, maar daarvan is nog geen misbruik bekend.",
+          "steps": [
+            "Update FortiManager/FortiAnalyzer 8.0 naar 8.0.3 en 7.6 naar 7.6.9 of hoger",
+            "Versie 7.4 of 7.2: update naar minstens 7.4.12 of 7.2.13 (voor het tweede lek)",
+            "Kun je niet meteen updaten? Laat de beheerpagina (poort 443) alleen toe vanaf vaste IP-adressen van beheerders, voor álle beheeraccounts",
+            "Zoek naar het bestand /tmp/a_auth_keys.bak met 'diagnose system filesystem list tmp' en verbindingen van de IP-adressen uit de advisory"
+          ],
+          "sources": [
+            {
+              "label": "Fortinet – FG-IR-26-290 (misbruikt)",
+              "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+            },
+            {
+              "label": "Fortinet – FG-IR-26-295",
+              "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-295"
+            }
+          ]
+        },
+        {
+          "product": "Microsoft .NET Framework op IIS-webservers (NemesIIS)",
+          "cves": [
+            "CVE-2026-142748"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw sinds gisteren: het lek in klassiek ASP.NET dat we gisteren meldden, wordt nu actief misbruikt (CISA bevestigt dit) en de aanvalscode staat publiek online. Eén verzoek naar de webserver volstaat om die over te nemen; ASP.NET Core en .NET 5 en hoger zijn niet getroffen.",
+          "steps": [
+            "Installeer vandaag de .NET Framework-update van 8/12 (3.5 en 4.6.2 tot 4.8.1) op elke server met IIS en ASP.NET, en herstart",
+            "Controleer dat de .NET-onderdelen echt geïnstalleerd zijn, niet alleen de Windows-update",
+            "Werk ook externe toepassingen op klassiek ASP.NET bij (vraag je leverancier)",
+            "Kijk de IIS-logs na op vreemde verzoeken sinds 8/12"
+          ],
+          "sources": [
+            {
+              "label": "CISA – KEV-toevoegingen 9/12",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "The Hacker News – NemesIIS",
+              "url": "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html"
+            },
+            {
+              "label": "Microsoft – CVE-2026-142748",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+            }
+          ]
+        },
+        {
+          "product": "Cisco Secure Email Gateway (on-premises)",
+          "cves": [
+            "CVE-2026-131530"
+          ],
+          "score": "6.5",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Eén gewone e-mail met speciale headers kan volstaan om als beheerder (root) commando's uit te voeren op de mailgateway. Cisco ziet actief misbruik. De score is maar 6.5, maar Cisco noemt de impact zelf kritiek omdat meerdere zwakheden gecombineerd worden.",
+          "steps": [
+            "Controleer dat de Anti-Spam-engine op versie 3.13.3-118 of hoger staat (update zonder herstart)",
+            "Er is geen tijdelijke oplossing: update meteen",
+            "Cloudversie (Secure Email Cloud Gateway): Cisco heeft dit al opgelost"
+          ],
+          "sources": [
+            {
+              "label": "Cisco – cisco-sa-esa-code-inj-8zUTerfW",
+              "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+            },
+            {
+              "label": "CISA – KEV-toevoegingen 9/12",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "product": "F5 BIG-IP APM (VPN en toegangsbeheer)",
+          "cves": [
+            "CVE-2026-145717"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Is BIG-IP APM ingeschakeld met een VDI-profiel (externe werkplekken), dan kan een aanvaller zonder login code uitvoeren op het toestel. F5 bevestigt misbruik. De exacte getroffen versies verschillen tussen bronnen; volg de tabel in de F5-advisory.",
+          "steps": [
+            "Installeer de hotfix uit F5-artikel K000163963 voor je versie (17.1.x of 21.1.x)",
+            "Kun je niet meteen patchen? Schakel VDI-profielen uit of beperk de toegang tot vertrouwde IP-adressen; F5-support levert ook een iRule als tijdelijke maatregel",
+            "Andere BIG-IP-modules, BIG-IQ en F5 Distributed Cloud zijn volgens F5 niet getroffen"
+          ],
+          "sources": [
+            {
+              "label": "F5 – K000163963",
+              "url": "https://my.f5.com/manage/s/article/K000163963"
+            },
+            {
+              "label": "CISA – KEV-toevoegingen 9/12",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "product": "Linux-kernel (BPF reuseport)",
+          "cves": [
+            "CVE-2026-52910"
+          ],
+          "score": "",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Wie al toegang heeft tot een Linux-systeem (bv. een gewone gebruiker of een gehackte webtoepassing) kan via dit lek volledige beheerrechten krijgen. CISA meldt actief misbruik; een officiële score is nog niet bekend.",
+          "steps": [
+            "Installeer de kernel-update van je distributie (Ubuntu, Debian, Red Hat, …) zodra die beschikbaar is en herstart",
+            "Denk ook aan NAS-toestellen, firewalls en appliances op Linux: volg de updates van de fabrikant op",
+            "Beperk wie shell-toegang heeft tot je servers"
+          ],
+          "sources": [
+            {
+              "label": "CISA – KEV-toevoegingen 9/12",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "Linux-kernel – stable-fix",
+              "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers, telefoons en apps die elke medewerker gebruikt.",
+      "items": [
+        {
+          "product": "Google Chrome 159",
+          "cves": [],
+          "score": "",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Chrome 159 dicht 273 lekken, waarvan zes kritieke geheugenfouten in de grafische en audio-onderdelen; een kwaadaardige website kan daar misbruik van maken. Misbruik is niet gemeld. De afzonderlijke CVE-nummers hebben we nog niet bij Google zelf kunnen controleren.",
+          "steps": [
+            "Werk Chrome bij naar 159.0.8154.58/.59 (Windows, Mac) of 159.0.8154.58 (Linux) en herstart de browser",
+            "Edge en andere browsers op basis van Chromium: installeer hun update zodra die verschijnt",
+            "Controleer in je beheertool dat automatische updates op alle toestellen werken"
+          ],
+          "sources": [
+            {
+              "label": "SecurityWeek – Chrome en Firefox",
+              "url": "https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/"
+            },
+            {
+              "label": "Chrome Unboxed – Chrome 159",
+              "url": "https://chromeunboxed.com/chrome-159-stable-rolls-out-to-desktop-and-android-with-273-security-fixes/"
+            }
+          ]
+        },
+        {
+          "product": "Mozilla Firefox en Thunderbird",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Firefox 162 dicht 114 lekken, waarvan 61 met hoge ernst; ook Thunderbird krijgt een grote update. Misbruik is niet gemeld.",
+          "steps": [
+            "Werk Firefox bij naar 162, of ESR naar 153.9 of 115.47",
+            "Werk Thunderbird bij naar 162 of 153.9"
+          ],
+          "sources": [
+            {
+              "label": "SecurityWeek – Chrome en Firefox",
+              "url": "https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/"
+            }
+          ]
+        },
+        {
+          "product": "WhatsApp en WhatsApp Business voor Android",
+          "cves": [
+            "CVE-2026-23871"
+          ],
+          "score": "3.5",
+          "severity": "medium",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een vervalst advertentiebericht kon het IP-adres (en dus de ruwe locatie) van de ontvanger verraden; oplichters gebruikten dit om hun berichten geloofwaardiger te maken. CISA bevestigt misbruik. Chats en accounts zelf zijn niet blootgesteld.",
+          "steps": [
+            "Werk WhatsApp en WhatsApp Business op Android bij naar 2.26.17.4 of hoger",
+            "Waarschuw medewerkers voor WhatsApp-berichten van onbekenden die om geld of gegevens vragen"
+          ],
+          "sources": [
+            {
+              "label": "WhatsApp – security advisories 2026",
+              "url": "https://www.whatsapp.com/security/advisories/2026"
+            },
+            {
+              "label": "SecurityWeek – WhatsApp-lek",
+              "url": "https://www.securityweek.com/whatsapp-fixes-flaw-uncovered-while-disrupting-scam-campaign/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen. De D-Link-camera's DCS-6501LH en DCS-931L van gisteren hebben nog steeds geen patch: houd ze van het internet."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Webhosting, WordPress en WooCommerce.",
+      "items": [],
+      "empty_note": "WordPress en WooCommerce: geen nieuwe kritieke meldingen met bevestigde patch. Draait je website op IIS met ASP.NET? Zie NemesIIS bij Systeembeheer."
+    }
+  ],
+  "fixed": [
+    {
+      "product": "Fortinet FortiManager en FortiAnalyzer",
+      "fix": "8.0.3 en 7.6.9 (ook 7.4.12 en 7.2.13 voor CVE-2026-149137)",
+      "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+    },
+    {
+      "product": "Cisco Secure Email Gateway",
+      "fix": "Anti-Spam-engine 3.13.3-118",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    },
+    {
+      "product": "F5 BIG-IP APM",
+      "fix": "Hotfixes volgens K000163963",
+      "url": "https://my.f5.com/manage/s/article/K000163963"
+    },
+    {
+      "product": "Google Chrome",
+      "fix": "159.0.8154.58/.59",
+      "url": "https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/"
+    },
+    {
+      "product": "Mozilla Firefox en Thunderbird",
+      "fix": "Firefox 162, ESR 153.9 en 115.47; Thunderbird 162 en 153.9",
+      "url": "https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/"
+    },
+    {
+      "product": "WhatsApp voor Android",
+      "fix": "2.26.17.4",
+      "url": "https://www.whatsapp.com/security/advisories/2026"
+    }
+  ]
+}

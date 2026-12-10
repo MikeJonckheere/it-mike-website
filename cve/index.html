@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CVE-briefing 09/12/2026 – 9 kritiek, 1 actief misbruikt | IT-Mike</title>
-<meta name="description" content="Microsofts maandelijkse updates van 8/12 dichten onder meer kritieke lekken in Kerberos (domeincontrollers), SharePoint, .NET en Windows; voor het actief misbruikte webmail-lek in Exchange zit er nog geen patch bij. Ook Ivanti, SAP en Adobe (ColdFusion) brachten updates uit voor lekken met score 9.8"/>
+<title>CVE-briefing 10/12/2026 – 5 kritiek, 6 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Fortinet meldt dat aanvallers een kritiek lek in FortiManager misbruiken. Het IIS-lek uit Patch Tuesday (NemesIIS) wordt nu ook aangevallen, net als nieuwe lekken in Cisco-mailgateways, F5 BIG-IP en de Linux-kernel. Voor het misbruikte Exchange-webmaillek van vorige week is er nog altijd geen patch:"/>
 <meta name="author" content="Mike Jonckheere — IT-Mike"/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://it-mike.be/cve/"/>
@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="/media/Favicon.png"/>
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://it-mike.be/cve/"/>
-<meta property="og:title" content="CVE-briefing 09/12/2026 – 9 kritiek, 1 actief misbruikt | IT-Mike"/>
-<meta property="og:description" content="Microsofts maandelijkse updates van 8/12 dichten onder meer kritieke lekken in Kerberos (domeincontrollers), SharePoint, .NET en Windows; voor het actief misbruikte webmail-lek in Exchange zit er nog geen patch bij. Ook Ivanti, SAP en Adobe (ColdFusion) brachten updates uit voor lekken met score 9.8"/>
+<meta property="og:title" content="CVE-briefing 10/12/2026 – 5 kritiek, 6 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Fortinet meldt dat aanvallers een kritiek lek in FortiManager misbruiken. Het IIS-lek uit Patch Tuesday (NemesIIS) wordt nu ook aangevallen, net als nieuwe lekken in Cisco-mailgateways, F5 BIG-IP en de Linux-kernel. Voor het misbruikte Exchange-webmaillek van vorige week is er nog altijd geen patch:"/>
 <meta property="og:locale" content="nl_BE"/>
 <meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 09/12/2026", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "nl-BE", "description": "Microsofts maandelijkse updates van 8/12 dichten onder meer kritieke lekken in Kerberos (domeincontrollers), SharePoint, .NET en Windows; voor het actief misbruikte webmail-lek in Exchange zit er nog geen patch bij. Ook Ivanti, SAP en Adobe (ColdFusion) brachten updates uit voor lekken met score 9.8", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 10/12/2026", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "nl-BE", "description": "Fortinet meldt dat aanvallers een kritiek lek in FortiManager misbruiken. Het IIS-lek uit Patch Tuesday (NemesIIS) wordt nu ook aangevallen, net als nieuwe lekken in Cisco-mailgateways, F5 BIG-IP en de Linux-kernel. Voor het misbruikte Exchange-webmaillek van vorige week is er nog altijd geen patch:", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -53,102 +53,80 @@
 
 <section class="section cve-hero">
   <div class="section-head">
-    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · woensdag 9 december 2026</div>
-    <h1 class="section-title">Patch Tuesday dicht ruim 1.300 lekken, <em>maar het misbruikte Exchange-lek blijft open.</em></h1>
-    <p class="section-sub">Microsofts maandelijkse updates van 8/12 dichten onder meer kritieke lekken in Kerberos (domeincontrollers), SharePoint, .NET en Windows; voor het actief misbruikte webmail-lek in Exchange zit er nog geen patch bij. Ook Ivanti, SAP en Adobe (ColdFusion) brachten updates uit voor lekken met score 9.8 tot 10.0. Voor twee D-Link-camera&#x27;s ligt een aanvalscode openbaar zonder patch.</p>
-    <div class="cve-meta"><span>Periode <strong>8/12 ochtend – 9/12 ochtend</strong></span><span>Bijgewerkt <strong>09/12/2026</strong></span><a href="#archief">Archief →</a></div>
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · donderdag 10 december 2026</div>
+    <h1 class="section-title">Vijf lekken in bedrijfsapparatuur worden al misbruikt, <em>waaronder FortiManager en het IIS-lek van dinsdag.</em></h1>
+    <p class="section-sub">Fortinet meldt dat aanvallers een kritiek lek in FortiManager misbruiken. Het IIS-lek uit Patch Tuesday (NemesIIS) wordt nu ook aangevallen, net als nieuwe lekken in Cisco-mailgateways, F5 BIG-IP en de Linux-kernel. Voor het misbruikte Exchange-webmaillek van vorige week is er nog altijd geen patch: houd de tijdelijke beveiliging actief.</p>
+    <div class="cve-meta"><span>Periode <strong>9/12 ochtend – 10/12 ochtend</strong></span><span>Bijgewerkt <strong>10/12/2026</strong></span><a href="#archief">Archief →</a></div>
   </div>
   <div class="cve-stats">
-    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">9</div><div class="cve-stat-label">Kritiek</div></div>
-    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">1</div><div class="cve-stat-label">Actief misbruikt</div></div>
-    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">7</div><div class="cve-stat-label">Nieuwe fixes</div></div>
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">5</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">6</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">6</div><div class="cve-stat-label">Nieuwe fixes</div></div>
   </div>
-  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">7</span></a><a href="#algemeen">Algemeen <span class="cve-count">1</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">1</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">1</span></a></nav>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">5</span></a><a href="#algemeen">Algemeen <span class="cve-count">3</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">0</span></a></nav>
 </section>
 
 <section class="section cve-group reveal" id="systeembeheer">
   <div class="section-head">
     <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
-    <h2 class="section-title">Servers, mail <em>&amp; beheertools.</em></h2>
-    <p class="section-sub">Voor wie Windows-servers, Exchange, SharePoint of bedrijfssoftware beheert.</p>
+    <h2 class="section-title">Firewalls, servers <em>&amp; netwerkbeheer.</em></h2>
+    <p class="section-sub">Voor wie Fortinet, Windows-servers, mailgateways, loadbalancers of Linux beheert.</p>
   </div>
   <div class="cve-grid">
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
         <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Windows Server (Kerberos, OLE) en .NET Framework op IIS</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132566" target="_blank" rel="noopener">CVE-2026-132566</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135353" target="_blank" rel="noopener">CVE-2026-135353</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener">CVE-2026-142748</a></div>
-      <p class="cve-what">Het lek in Kerberos laat een aanvaller zonder login en zonder actie van een gebruiker code uitvoeren op Windows-servers, met domeincontrollers als belangrijkste doelwit. Een tweede lek treft websites op IIS die draaien op het klassieke .NET Framework: één verzoek kan volstaan om de server over te nemen (.NET 5 en hoger is niet getroffen). Misbruik is nog niet gemeld, maar Microsoft acht het waarschijnlijk.</p>
-      <ul class="cve-steps"><li>Installeer de cumulatieve update van december 2026 (8/12) op alle Windows Servers (2016 tot 2025), domeincontrollers eerst</li><li>Webservers met IIS en ASP.NET op .NET Framework: ook de .NET Framework-update van 8/12 installeren en de server herstarten</li><li>Controleer na de update dat aanmelden en replicatie tussen domeincontrollers normaal werken</li><li>Zorg dat domeincontrollers en interne servers niet rechtstreeks vanaf het internet bereikbaar zijn</li></ul>
-      <div class="cve-sources"><a href="https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review" target="_blank" rel="noopener">Zero Day Initiative – december 2026 <span aria-hidden="true">↗</span></a><a href="https://tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693" target="_blank" rel="noopener">Tenable – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a><a href="https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/" target="_blank" rel="noopener">JetPatch – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Fortinet FortiManager en FortiAnalyzer (ook Cloud)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147577" target="_blank" rel="noopener">CVE-2026-147577</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149137" target="_blank" rel="noopener">CVE-2026-149137</a></div>
+      <p class="cve-what">Via de beheerpagina kan een aanvaller zonder login commando&#x27;s uitvoeren op het toestel waarmee je je FortiGate-firewalls beheert; Fortinet ziet dit lek (CVE-2026-147577, score 9.6) al misbruikt worden op FortiManager. Een tweede lek (CVE-2026-149137, score 9.8) laat hetzelfde toe via de clusterdienst, maar daarvan is nog geen misbruik bekend.</p>
+      <ul class="cve-steps"><li>Update FortiManager/FortiAnalyzer 8.0 naar 8.0.3 en 7.6 naar 7.6.9 of hoger</li><li>Versie 7.4 of 7.2: update naar minstens 7.4.12 of 7.2.13 (voor het tweede lek)</li><li>Kun je niet meteen updaten? Laat de beheerpagina (poort 443) alleen toe vanaf vaste IP-adressen van beheerders, voor álle beheeraccounts</li><li>Zoek naar het bestand /tmp/a_auth_keys.bak met &#x27;diagnose system filesystem list tmp&#x27; en verbindingen van de IP-adressen uit de advisory</li></ul>
+      <div class="cve-sources"><a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-290" target="_blank" rel="noopener">Fortinet – FG-IR-26-290 (misbruikt) <span aria-hidden="true">↗</span></a><a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-295" target="_blank" rel="noopener">Fortinet – FG-IR-26-295 <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.3</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Microsoft Exchange Server (Outlook Web Access)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145693" target="_blank" rel="noopener">CVE-2026-145693</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132569" target="_blank" rel="noopener">CVE-2026-132569</a></div>
-      <p class="cve-what">Nieuw sinds gisteren: Patch Tuesday bevat nog géén oplossing voor het actief misbruikte webmail-lek (CVE-2026-145693); Microsoft belooft een update voor Exchange SE zonder datum. Wel is er een patch voor een ander Exchange-lek (CVE-2026-132569, score 8.1) waarmee code kan worden uitgevoerd. Eén bron meldt dat de zero-day wel gepatcht is, maar Microsofts eigen updategids en de meeste bronnen spreken dat tegen.</p>
-      <ul class="cve-steps"><li>Installeer de Exchange SE-beveiligingsupdate van december 2026 voor CVE-2026-132569</li><li>Houd de tijdelijke beveiliging voor de zero-day actief: controleer met Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</li><li>Laat OWA niet gebruiken in Internet Explorer of de IE-modus van Edge: daar beschermt de maatregel niet</li><li>Exchange 2016 of 2019: krijgt geen oplossing meer; beperk OWA tot VPN en plan de overstap</li></ul>
-      <div class="cve-sources"><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693" target="_blank" rel="noopener">Microsoft – CVE-2026-145693 <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/" target="_blank" rel="noopener">BleepingComputer – CISA-deadline Exchange <span aria-hidden="true">↗</span></a><a href="https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review" target="_blank" rel="noopener">Zero Day Initiative – december 2026 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Microsoft .NET Framework op IIS-webservers (NemesIIS)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener">CVE-2026-142748</a></div>
+      <p class="cve-what">Nieuw sinds gisteren: het lek in klassiek ASP.NET dat we gisteren meldden, wordt nu actief misbruikt (CISA bevestigt dit) en de aanvalscode staat publiek online. Eén verzoek naar de webserver volstaat om die over te nemen; ASP.NET Core en .NET 5 en hoger zijn niet getroffen.</p>
+      <ul class="cve-steps"><li>Installeer vandaag de .NET Framework-update van 8/12 (3.5 en 4.6.2 tot 4.8.1) op elke server met IIS en ASP.NET, en herstart</li><li>Controleer dat de .NET-onderdelen echt geïnstalleerd zijn, niet alleen de Windows-update</li><li>Werk ook externe toepassingen op klassiek ASP.NET bij (vraag je leverancier)</li><li>Kijk de IIS-logs na op vreemde verzoeken sinds 8/12</li></ul>
+      <div class="cve-sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-toevoegingen 9/12 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html" target="_blank" rel="noopener">The Hacker News – NemesIIS <span aria-hidden="true">↗</span></a><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" target="_blank" rel="noopener">Microsoft – CVE-2026-142748 <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">6.5</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Cisco Secure Email Gateway (on-premises)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530" target="_blank" rel="noopener">CVE-2026-131530</a></div>
+      <p class="cve-what">Eén gewone e-mail met speciale headers kan volstaan om als beheerder (root) commando&#x27;s uit te voeren op de mailgateway. Cisco ziet actief misbruik. De score is maar 6.5, maar Cisco noemt de impact zelf kritiek omdat meerdere zwakheden gecombineerd worden.</p>
+      <ul class="cve-steps"><li>Controleer dat de Anti-Spam-engine op versie 3.13.3-118 of hoger staat (update zonder herstart)</li><li>Er is geen tijdelijke oplossing: update meteen</li><li>Cloudversie (Secure Email Cloud Gateway): Cisco heeft dit al opgelost</li></ul>
+      <div class="cve-sources"><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW" target="_blank" rel="noopener">Cisco – cisco-sa-esa-code-inj-8zUTerfW <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-toevoegingen 9/12 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
         <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Microsoft SharePoint Server</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130196" target="_blank" rel="noopener">CVE-2026-130196</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136562" target="_blank" rel="noopener">CVE-2026-136562</a></div>
-      <p class="cve-what">Twee lekken laten een aanvaller zonder login code uitvoeren op een eigen SharePoint-server. SharePoint werd de voorbije jaren al vaak aangevallen kort na zo&#x27;n patch. SharePoint Online (Microsoft 365) wordt door Microsoft zelf bijgewerkt.</p>
-      <ul class="cve-steps"><li>Installeer de SharePoint-updates van december 2026 (voor SharePoint Server Subscription Edition: KB5002953)</li><li>Draai daarna de SharePoint Products Configuration Wizard op elke server</li><li>Staat SharePoint open op het internet? Beperk de toegang tot VPN tot de update erop staat</li></ul>
-      <div class="cve-sources"><a href="https://tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693" target="_blank" rel="noopener">Tenable – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a><a href="https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/" target="_blank" rel="noopener">JetPatch – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">F5 BIG-IP APM (VPN en toegangsbeheer)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717" target="_blank" rel="noopener">CVE-2026-145717</a></div>
+      <p class="cve-what">Is BIG-IP APM ingeschakeld met een VDI-profiel (externe werkplekken), dan kan een aanvaller zonder login code uitvoeren op het toestel. F5 bevestigt misbruik. De exacte getroffen versies verschillen tussen bronnen; volg de tabel in de F5-advisory.</p>
+      <ul class="cve-steps"><li>Installeer de hotfix uit F5-artikel K000163963 voor je versie (17.1.x of 21.1.x)</li><li>Kun je niet meteen patchen? Schakel VDI-profielen uit of beperk de toegang tot vertrouwde IP-adressen; F5-support levert ook een iRule als tijdelijke maatregel</li><li>Andere BIG-IP-modules, BIG-IQ en F5 Distributed Cloud zijn volgens F5 niet getroffen</li></ul>
+      <div class="cve-sources"><a href="https://my.f5.com/manage/s/article/K000163963" target="_blank" rel="noopener">F5 – K000163963 <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-toevoegingen 9/12 <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--high">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">7.2</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        
       </div>
-      <h3 class="cve-title">Microsoft Entra Connect (synchronisatie met Microsoft 365)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20961" target="_blank" rel="noopener">CVE-2026-20961</a></div>
-      <p class="cve-what">Wie schrijfrechten heeft op gesynchroniseerde accounts in de lokale Active Directory, kan via dit lek (&#x27;syncjacking&#x27;) beheerder worden van de volledige Microsoft 365-omgeving. De details waren al publiek vóór de patch; misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Werk Entra Connect Sync bij naar de versie uit de december-update (controleer of automatische upgrade aanstaat)</li><li>Kijk na wie schrijfrechten heeft op gesynchroniseerde gebruikers en groepen in Active Directory</li><li>Controleer in Entra de lijst met globale beheerders op onbekende accounts</li></ul>
-      <div class="cve-sources"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener">BleepingComputer – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a><a href="https://tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693" target="_blank" rel="noopener">Tenable – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Ivanti IT Service Management (on-premises)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126124" target="_blank" rel="noopener">CVE-2026-126124</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126125" target="_blank" rel="noopener">CVE-2026-126125</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126126" target="_blank" rel="noopener">CVE-2026-126126</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126127" target="_blank" rel="noopener">CVE-2026-126127</a></div>
-      <p class="cve-what">Een aanvaller zonder login kan code uitvoeren op de server van deze helpdesksoftware; drie extra lekken laten ingelogde gebruikers de database manipuleren. Cloudklanten zijn al automatisch bijgewerkt. Ivanti kent geen misbruik.</p>
-      <ul class="cve-steps"><li>On-premises: installeer de Security Patch van november 2026 voor je release (2025.3, 2025.4, 2026.1 of 2026.2)</li><li>Controleer dat de patch echt geïnstalleerd is: het releasenummer alleen zegt niet genoeg</li><li>Cloudversie: geen actie nodig (bijgewerkt naar 2026.3.1.3)</li></ul>
-      <div class="cve-sources"><a href="https://www.ivanti.com/blog/december-2026-patch-tuesday" target="_blank" rel="noopener">Ivanti – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a><a href="https://www.cryptika.com/ivanti-patches-critical-vulnerabilities-in-itsm-and-virtual-traffic-manager/" target="_blank" rel="noopener">Cryptika – Ivanti ITSM en VTM <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Ivanti Virtual Traffic Manager</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141275" target="_blank" rel="noopener">CVE-2026-141275</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142393" target="_blank" rel="noopener">CVE-2026-142393</a></div>
-      <p class="cve-what">Een aanvaller zonder login kan de beheerdersaanmelding omzeilen en de loadbalancer volledig overnemen. Versie 22.9R6 en ouder is kwetsbaar. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Updaten naar Virtual Traffic Manager 22.9R7</li><li>Beperk de beheerinterface tot vertrouwde IP-adressen of een apart intern netwerk</li><li>Controleer de beheerdersaccounts op onbekende gebruikers</li></ul>
-      <div class="cve-sources"><a href="https://www.cryptika.com/ivanti-patches-critical-vulnerabilities-in-itsm-and-virtual-traffic-manager/" target="_blank" rel="noopener">Cryptika – Ivanti ITSM en VTM <span aria-hidden="true">↗</span></a><a href="https://www.ivanti.com/blog/december-2026-patch-tuesday" target="_blank" rel="noopener">Ivanti – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">SAP (Commerce Cloud, BTP Kyma en andere)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120171" target="_blank" rel="noopener">CVE-2026-120171</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120164" target="_blank" rel="noopener">CVE-2026-120164</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-109795" target="_blank" rel="noopener">CVE-2026-109795</a></div>
-      <p class="cve-what">SAP dichtte op zijn maandelijkse patchdag acht kritieke lekken, waarvan twee met maximumscore in Commerce Cloud (yForms) en de API-gateway van BTP Kyma. Bronnen geven verschillende totalen (32 tot 38 notes). Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Laat je SAP-partner de security notes van december 2026 nakijken, met voorrang 3847861 en 3850693</li><li>Plan ook de notes voor SAP HANA (3846764) en Web Dispatcher (3809953) in</li></ul>
-      <div class="cve-sources"><a href="https://www.securityweek.com/sap-patches-critical-flaws-on-december-2026-patch-day/" target="_blank" rel="noopener">SecurityWeek – SAP december 2026 <span aria-hidden="true">↗</span></a><a href="https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html" target="_blank" rel="noopener">SAP – Security Patch Day december 2026 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Linux-kernel (BPF reuseport)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910" target="_blank" rel="noopener">CVE-2026-52910</a></div>
+      <p class="cve-what">Wie al toegang heeft tot een Linux-systeem (bv. een gewone gebruiker of een gehackte webtoepassing) kan via dit lek volledige beheerrechten krijgen. CISA meldt actief misbruik; een officiële score is nog niet bekend.</p>
+      <ul class="cve-steps"><li>Installeer de kernel-update van je distributie (Ubuntu, Debian, Red Hat, …) zodra die beschikbaar is en herstart</li><li>Denk ook aan NAS-toestellen, firewalls en appliances op Linux: volg de updates van de fabrikant op</li><li>Beperk wie shell-toegang heeft tot je servers</li></ul>
+      <div class="cve-sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-toevoegingen 9/12 <span aria-hidden="true">↗</span></a><a href="https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb" target="_blank" rel="noopener">Linux-kernel – stable-fix <span aria-hidden="true">↗</span></a></div>
     </article></div>
   
 </section>
@@ -156,19 +134,41 @@
   <div class="section-head">
     <div class="section-tag"><span class="tag-num">§ 02</span>Algemeen</div>
     <h2 class="section-title">Voor <em>iedereen.</em></h2>
-    <p class="section-sub">Browsers, telefoons en kantoorsoftware die elke medewerker gebruikt.</p>
+    <p class="section-sub">Browsers, telefoons en apps die elke medewerker gebruikt.</p>
   </div>
   <div class="cve-grid">
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+        
       </div>
-      <h3 class="cve-title">Windows 10/11 en Microsoft Office (Patch Tuesday december)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135353" target="_blank" rel="noopener">CVE-2026-135353</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141666" target="_blank" rel="noopener">CVE-2026-141666</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130134" target="_blank" rel="noopener">CVE-2026-130134</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135312" target="_blank" rel="noopener">CVE-2026-135312</a></div>
-      <p class="cve-what">De maandelijkse updates dichten kritieke lekken in Windows (OLE, beeldverwerking) en Visio waarmee een aanvaller code kan uitvoeren, vaak via een bestand of document. Een lek in Verteller laat wie fysiek aan een vergrendeld toestel zit het aanmeldscherm omzeilen; de details daarvan staan al online.</p>
-      <ul class="cve-steps"><li>Installeer de Windows-update van 8/12 via Windows Update of je beheertool en herstart de toestellen</li><li>Windows 10 met verlengde ondersteuning (ESU): KB5134642</li><li>Werk Microsoft 365 Apps en Office bij, ook Visio</li><li>Windows 11 23H2 krijgt geen updates meer: zet die toestellen over naar een recentere versie</li></ul>
-      <div class="cve-sources"><a href="https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review" target="_blank" rel="noopener">Zero Day Initiative – december 2026 <span aria-hidden="true">↗</span></a><a href="https://bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update" target="_blank" rel="noopener">BleepingComputer – Windows 10 KB5134642 <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener">BleepingComputer – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Google Chrome 159</h3>
+      
+      <p class="cve-what">Chrome 159 dicht 273 lekken, waarvan zes kritieke geheugenfouten in de grafische en audio-onderdelen; een kwaadaardige website kan daar misbruik van maken. Misbruik is niet gemeld. De afzonderlijke CVE-nummers hebben we nog niet bij Google zelf kunnen controleren.</p>
+      <ul class="cve-steps"><li>Werk Chrome bij naar 159.0.8154.58/.59 (Windows, Mac) of 159.0.8154.58 (Linux) en herstart de browser</li><li>Edge en andere browsers op basis van Chromium: installeer hun update zodra die verschijnt</li><li>Controleer in je beheertool dat automatische updates op alle toestellen werken</li></ul>
+      <div class="cve-sources"><a href="https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/" target="_blank" rel="noopener">SecurityWeek – Chrome en Firefox <span aria-hidden="true">↗</span></a><a href="https://chromeunboxed.com/chrome-159-stable-rolls-out-to-desktop-and-android-with-273-security-fixes/" target="_blank" rel="noopener">Chrome Unboxed – Chrome 159 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        
+      </div>
+      <h3 class="cve-title">Mozilla Firefox en Thunderbird</h3>
+      
+      <p class="cve-what">Firefox 162 dicht 114 lekken, waarvan 61 met hoge ernst; ook Thunderbird krijgt een grote update. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Werk Firefox bij naar 162, of ESR naar 153.9 of 115.47</li><li>Werk Thunderbird bij naar 162 of 153.9</li></ul>
+      <div class="cve-sources"><a href="https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/" target="_blank" rel="noopener">SecurityWeek – Chrome en Firefox <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--medium">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--medium">Gemiddeld</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">3.5</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">WhatsApp en WhatsApp Business voor Android</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23871" target="_blank" rel="noopener">CVE-2026-23871</a></div>
+      <p class="cve-what">Een vervalst advertentiebericht kon het IP-adres (en dus de ruwe locatie) van de ontvanger verraden; oplichters gebruikten dit om hun berichten geloofwaardiger te maken. CISA bevestigt misbruik. Chats en accounts zelf zijn niet blootgesteld.</p>
+      <ul class="cve-steps"><li>Werk WhatsApp en WhatsApp Business op Android bij naar 2.26.17.4 of hoger</li><li>Waarschuw medewerkers voor WhatsApp-berichten van onbekenden die om geld of gegevens vragen</li></ul>
+      <div class="cve-sources"><a href="https://www.whatsapp.com/security/advisories/2026" target="_blank" rel="noopener">WhatsApp – security advisories 2026 <span aria-hidden="true">↗</span></a><a href="https://www.securityweek.com/whatsapp-fixes-flaw-uncovered-while-disrupting-scam-campaign/" target="_blank" rel="noopener">SecurityWeek – WhatsApp-lek <span aria-hidden="true">↗</span></a></div>
     </article></div>
   
 </section>
@@ -178,19 +178,8 @@
     <h2 class="section-title">Camera&#x27;s &amp; <em>toegangscontrole.</em></h2>
     <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
   </div>
-  <div class="cve-grid">
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--critical">Geen patch</span></div>
-        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">D-Link IP-camera&#x27;s DCS-6501LH en DCS-931L</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145894" target="_blank" rel="noopener">CVE-2026-145894</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145892" target="_blank" rel="noopener">CVE-2026-145892</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146730" target="_blank" rel="noopener">CVE-2026-146730</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146732" target="_blank" rel="noopener">CVE-2026-146732</a></div>
-      <p class="cve-what">Via het netwerk kan een aanvaller zonder login deze camera&#x27;s overnemen; voor de DCS-6501LH (firmware 3.03.02) ligt aanvalscode openbaar. Er is nog geen patch. De DCS-931L is niet meer ondersteund en krijgt nooit een oplossing. Misbruik is nog niet bevestigd; de scores verschillen per bron (9.3 tot 10.0).</p>
-      <ul class="cve-steps"><li>Haal deze camera&#x27;s van het internet: sluit doorgezette poorten in je router en zet mydlink-toegang op afstand uit</li><li>Plaats ze in een apart netwerk (VLAN) zonder toegang tot je andere toestellen</li><li>Vervang de DCS-931L door een ondersteund model</li><li>DCS-6501LH: volg de D-Link-supportpagina op voor nieuwe firmware</li></ul>
-      <div class="cve-sources"><a href="https://tldrdailynews.com/news/cybersecurity/cybersecurity/d-link-dcs-6501lh-camera-flaw-cve-2026-145894-rated-critical-with-public-exploit-xhdsxqvyxt" target="_blank" rel="noopener">TLDR Daily News – D-Link DCS-6501LH <span aria-hidden="true">↗</span></a><a href="https://radar.offseq.com/threat/a-security-vulnerability-has-been-detected-in-d-link-dcs-931l-11203-cve-2026-146730-e2601674387b6f83" target="_blank" rel="noopener">OffSeq – D-Link DCS-931L <span aria-hidden="true">↗</span></a><a href="https://cvebrief.com/archive/2026/12/08/" target="_blank" rel="noopener">CVE Brief – 8 december 2026 <span aria-hidden="true">↗</span></a></div>
-    </article></div>
   
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen. De D-Link-camera&#x27;s DCS-6501LH en DCS-931L van gisteren hebben nog steeds geen patch: houd ze van het internet.</p>
 </section>
 <section class="section cve-group reveal" id="websites">
   <div class="section-head">
@@ -198,19 +187,8 @@
     <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
     <p class="section-sub">Webhosting, WordPress en WooCommerce.</p>
   </div>
-  <div class="cve-grid">
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Adobe ColdFusion</h3>
-      
-      <p class="cve-what">Adobe dicht 19 lekken in deze webserver-software, het ergste met maximumscore. ColdFusion staat vaak rechtstreeks op het internet en wordt historisch snel aangevallen zodra details bekend raken. Misbruik is nog niet gemeld; de afzonderlijke CVE-nummers hebben we nog niet kunnen controleren.</p>
-      <ul class="cve-steps"><li>Installeer de ColdFusion-update uit bulletin APSB26-192 (8/12) voor ColdFusion 2025 en 2023</li><li>Volg de lockdown-gids van Adobe en schakel ongebruikte beheerpagina&#x27;s af</li><li>Draait een oude website nog op ColdFusion zonder onderhoud? Vraag je webbouwer om de versie na te kijken</li></ul>
-      <div class="cve-sources"><a href="https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review" target="_blank" rel="noopener">Zero Day Initiative – december 2026 <span aria-hidden="true">↗</span></a><a href="https://www.ivanti.com/blog/december-2026-patch-tuesday" target="_blank" rel="noopener">Ivanti – Patch Tuesday december 2026 <span aria-hidden="true">↗</span></a></div>
-    </article></div>
-  <p class="cve-empty">WordPress en WooCommerce: geen nieuwe kritieke meldingen met bevestigde patch.</p>
+  
+  <p class="cve-empty">WordPress en WooCommerce: geen nieuwe kritieke meldingen met bevestigde patch. Draait je website op IIS met ASP.NET? Zie NemesIIS bij Systeembeheer.</p>
 </section>
 
 <section class="section cve-fixed reveal" id="opgelost">
@@ -221,39 +199,34 @@
   </div>
   <div class="cve-fixed-list">
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Windows, Windows Server, .NET Framework en Office</span>
-      <span class="cve-fixed-ver">Patch Tuesday 8/12/2026 (Windows 10 ESU: KB5134642)</span>
-      <a href="https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Fortinet FortiManager en FortiAnalyzer</span>
+      <span class="cve-fixed-ver">8.0.3 en 7.6.9 (ook 7.4.12 en 7.2.13 voor CVE-2026-149137)</span>
+      <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-290" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Microsoft SharePoint Server</span>
-      <span class="cve-fixed-ver">December-update (Subscription Edition: KB5002953)</span>
-      <a href="https://jetpatch.com/blog/patch-management/microsoft-december-2026-patch-tuesday/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Cisco Secure Email Gateway</span>
+      <span class="cve-fixed-ver">Anti-Spam-engine 3.13.3-118</span>
+      <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Microsoft Entra Connect</span>
-      <span class="cve-fixed-ver">December-update voor CVE-2026-20961</span>
-      <a href="https://tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">F5 BIG-IP APM</span>
+      <span class="cve-fixed-ver">Hotfixes volgens K000163963</span>
+      <a href="https://my.f5.com/manage/s/article/K000163963" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Ivanti IT Service Management</span>
-      <span class="cve-fixed-ver">Security Patch november 2026 (cloud: 2026.3.1.3)</span>
-      <a href="https://www.cryptika.com/ivanti-patches-critical-vulnerabilities-in-itsm-and-virtual-traffic-manager/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Google Chrome</span>
+      <span class="cve-fixed-ver">159.0.8154.58/.59</span>
+      <a href="https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Ivanti Virtual Traffic Manager</span>
-      <span class="cve-fixed-ver">22.9R7</span>
-      <a href="https://www.cryptika.com/ivanti-patches-critical-vulnerabilities-in-itsm-and-virtual-traffic-manager/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Mozilla Firefox en Thunderbird</span>
+      <span class="cve-fixed-ver">Firefox 162, ESR 153.9 en 115.47; Thunderbird 162 en 153.9</span>
+      <a href="https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">SAP</span>
-      <span class="cve-fixed-ver">Security notes december 2026</span>
-      <a href="https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Adobe ColdFusion 2025 en 2023</span>
-      <span class="cve-fixed-ver">APSB26-192</span>
-      <a href="https://www.zerodayinitiative.com/blog/2026/12/8/the-december-2026-security-update-review" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">WhatsApp voor Android</span>
+      <span class="cve-fixed-ver">2.26.17.4</span>
+      <a href="https://www.whatsapp.com/security/advisories/2026" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div></div>
 </section>
 
@@ -262,7 +235,7 @@
     <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
     <h2 class="section-title">Eerder <em>gemeld.</em></h2>
   </div>
-  <div class="cve-archive-list"><a href="/cve/2026-12-09/" aria-current="page">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-10/" aria-current="page">10/12/2026</a><a href="/cve/2026-12-09/">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
 </section>
 
 <section class="section wb-contact reveal" id="contact">
@@ -273,7 +246,7 @@
   </div>
   <div class="wb-contact-actions">
     <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
-    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2009/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2010/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
   </div>
 </section>
 
