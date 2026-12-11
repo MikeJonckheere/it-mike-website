@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-11",
+  "period": "10/12 ochtend – 11/12 ochtend",
+  "headline": "Microsoft brengt een noodpatch uit voor een tweede IIS-lek,",
+  "headline_em": "en aanvallers proberen Palo Alto-firewalls plat te leggen.",
+  "summary": "Microsoft heeft buiten de gewone cyclus een update uitgebracht voor een nieuw IIS-lek dat al misbruikt wordt (CVE-2026-105519). Dat staat los van NemesIIS, dat ondertussen al duizenden servers trof. Palo Alto meldt aanvallen op firewalls met SAML-login, en Apache dicht een kritiek lek in zijn webserver.",
+  "stats": {
+    "critical": 3,
+    "exploited": 2,
+    "fixes": 4
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Firewalls, servers",
+      "title_em": "& netwerkbeheer.",
+      "sub": "Voor wie Windows-webservers (IIS), Palo Alto-firewalls, Apache, Linux of Ivanti beheert.",
+      "items": [
+        {
+          "product": "Windows en Windows Server met IIS (noodupdate 10/12)",
+          "cves": ["CVE-2026-105519"],
+          "score": "8.1",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een nieuw IIS-lek, los van NemesIIS: zonder login kan een aanvaller beveiligde delen van een webtoepassing bereiken en in het slechtste geval code uitvoeren. Microsoft en CISA bevestigen misbruik; enkel toepassingen met ASP.NET Forms-login en toegangsregels in web.config zijn rechtstreeks getroffen.",
+          "steps": [
+            "Installeer de noodupdate van 10/12 en herstart: o.a. KB5143580 (Server 2025), KB5143584 (Server 2022), KB5143582 (Server 2019), KB5143581 (Server 2016)",
+            "Ook nodig als je de update van 8/12 en de NemesIIS-fix al hebt; de pakketten bevatten Patch Tuesday mee",
+            "Begin bij webservers die bereikbaar zijn vanaf het internet",
+            "Kijk na of er web shells of nieuwe bestanden in je webmappen staan, en vervang de ASP.NET machine keys bij twijfel"
+          ],
+          "sources": [
+            {"label": "Microsoft – klantrichtlijnen CVE-2026-105519", "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"},
+            {"label": "CISA – KEV-toevoegingen 10/12", "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"},
+            {"label": "Beazley Security – overzicht KB-nummers", "url": "https://labs.beazley.security/advisories/BSL-A1263"},
+            {"label": "The Hacker News – noodpatch IIS", "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"}
+          ]
+        },
+        {
+          "product": "Windows HTTP.sys op IIS-webservers (IIS2Bleed)",
+          "cves": ["CVE-2026-145705"],
+          "score": "7.5",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via HTTP/2 of HTTP/3 kan een aanvaller zonder login stukjes geheugen uitlezen, soms ook het bestand web.config met geheime sleutels. Microsoft scoort het 7.5, maar de onderzoekers noemen de volledige aanval kritiek; misbruik is nog niet gemeld. Opgelost in de update van 8/12.",
+          "steps": [
+            "Installeer de Windows-update van december (of de noodupdate van 10/12, die ze bevat) en herstart",
+            "Kun je niet meteen patchen? Schakel HTTP/2 en HTTP/3 uit in HTTP.sys (herstart nodig; breekt o.a. gRPC)",
+            "Was de server onbeschermd online? Vervang de machineKey en wachtwoorden in web.config"
+          ],
+          "sources": [
+            {"label": "CERT-EU – advisory 2026-024", "url": "https://cert.europa.eu/publications/security-advisories/2026-024/"},
+            {"label": "The Hacker News – IIS2Bleed", "url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html"}
+          ]
+        },
+        {
+          "product": "Palo Alto Networks PAN-OS (firewalls en Panorama met SAML-login)",
+          "cves": ["CVE-2026-0342"],
+          "score": "8.3",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Gebruikt je firewall SAML-login (bv. voor GlobalProtect-VPN of de beheerpagina), dan kan een aanvaller zonder login de firewall laten herstarten tot hij in onderhoudsmodus blijft hangen. Palo Alto ziet aanvalspogingen. Cloud NGFW is niet getroffen.",
+          "steps": [
+            "Update naar een versie met de fix, bv. 12.2.4-h5, 11.2.16-h4, 11.1.16-h8 of 10.2.18-h16 (zie de tabel per tak in de advisory)",
+            "Sommige hotfixes verschijnen pas rond 16/12: gebruik tot dan een login zonder SAML waar mogelijk",
+            "Beperk de beheerpagina en de authenticatieportal tot vertrouwde interne IP-adressen",
+            "Met Threat Prevention: activeer Threat ID's 510056, 510059 en 510060"
+          ],
+          "sources": [
+            {"label": "Palo Alto Networks – CVE-2026-0342", "url": "https://security.paloaltonetworks.com/CVE-2026-0342"},
+            {"label": "CISA – KEV-toevoegingen 10/12", "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "Apache HTTP Server (HTTP/2)",
+          "cves": ["CVE-2026-137827", "CVE-2026-130807"],
+          "score": "",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Apache noemt een lek in de HTTP/2-module kritiek: een aanvaller kan het geheugen van de webserver beschadigen en mogelijk code uitvoeren, maar enkel als HTTP/2 aanstaat én de server namen van bezoekers opzoekt (HostnameLookups of 'Require host'). Een tweede lek in mod_ssl vraagt die voorwaarde niet. Misbruik is niet gemeld; een officiële score is er nog niet.",
+          "steps": [
+            "Update Apache naar 2.4.72 (getroffen: 2.4.17 tot 2.4.71)",
+            "Debian 12: pakket 2.4.72-1~deb12u1; volg voor andere distributies de updates op",
+            "Tijdelijk: HTTP/2 uitschakelen haalt het eerste lek weg, maar vervangt de update niet"
+          ],
+          "sources": [
+            {"label": "Apache – kwetsbaarheden httpd 2.4", "url": "https://httpd.apache.org/security/vulnerabilities_24.html"},
+            {"label": "The Hacker News – Apache HTTP/2", "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html"}
+          ]
+        },
+        {
+          "product": "Linux-kernel (netwerk-sockets, 'Use-After-Rebirth')",
+          "cves": ["CVE-2026-143204", "CVE-2026-143466"],
+          "score": "7.8",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Twee nieuwe lekken laten een gewone gebruiker op een Linux-systeem beheerrechten (root) krijgen; er staat aanvalscode online, maar misbruik in de praktijk is niet gemeld. Red Hat schat de impact lager in (enkel crash), dus bronnen spreken elkaar hier tegen.",
+          "steps": [
+            "Installeer de kernel-update van je distributie en herstart; Debian: 6.1.194-1 (Debian 12) of 6.12.121-1 (Debian 13)",
+            "Ubuntu had bij publicatie nog geen gepatchte kernel: volg dat op",
+            "Draai je nog kernel 5.10 of 5.15? Stap over naar een ondersteunde versie",
+            "Geef voorrang aan servers met meerdere gebruikers of containers"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Linux TCP/IP-lekken", "url": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html"}
+          ]
+        },
+        {
+          "product": "Ivanti IT Service Management (on-premises)",
+          "cves": ["CVE-2026-126124"],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Nieuw sinds dinsdag: één dag na de patch zag een beveiligingsbedrijf al een aanvalspoging op een lokval-server (honeypot). Het is nog niet zeker welk lek geviseerd werd en echte inbraken zijn niet bevestigd, maar wacht niet langer met patchen.",
+          "steps": [
+            "Installeer 2026.3.1.3 of de 'Nov 2026 Security Patch' voor 2025.3, 2025.4, 2026.1 en 2026.2",
+            "Controleer de server op onverwachte PowerShell-processen en uitgaande verbindingen"
+          ],
+          "sources": [
+            {"label": "The Hacker News – aanvallen op Ivanti ITSM", "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers, telefoons en apps die elke medewerker gebruikt.",
+      "items": [],
+      "empty_note": "Browsers en telefoons: geen nieuwe kritieke meldingen. Staan Chrome 159 en Firefox 162 van gisteren al overal? Controleer dat even."
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen. Voor de D-Link-camera's DCS-6501LH en DCS-931L van dinsdag vonden we nog geen patch: houd ze van het internet."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WordPress, webhosting en webtoepassingen in Python.",
+      "items": [
+        {
+          "product": "BackWPup (WordPress-back-upplugin)",
+          "cves": ["CVE-2026-119633"],
+          "score": "8.8",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Iemand met een gewoon account op je site (bv. een klantaccount) kan code laten uitvoeren op de server, maar pas wanneer een beheerder daarna een back-up terugzet met de functie 'Migrate URL'. Misbruik is niet gemeld.",
+          "steps": [
+            "Update BackWPup naar 5.7.9 of hoger (getroffen: tot en met 5.7.8)",
+            "Zet geen back-ups terug met 'Migrate URL' tot de update erop staat",
+            "Kijk of je site open registratie toelaat die je niet nodig hebt"
+          ],
+          "sources": [
+            {"label": "Wordfence – BackWPup-advisory", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/23403d9e-d07b-454b-8c03-5fe4f436de75"},
+            {"label": "ThreatInt – CVE-2026-119633", "url": "https://cve.threatint.com/CVE/CVE-2026-119633"}
+          ]
+        },
+        {
+          "product": "orjson (Python-bibliotheek voor JSON)",
+          "cves": ["CVE-2026-111182", "CVE-2026-120506", "CVE-2026-111186", "CVE-2026-111189"],
+          "score": "",
+          "severity": "high",
+          "exploited": false,
+          "status": "nopatch",
+          "what": "Deze veelgebruikte bibliotheek in Python-webtoepassingen heeft meerdere lekken die gegevens kunnen verwarren of lekken, en mogelijk code laten uitvoeren. De ontwikkelaar reageert niet en er is geen patch; misbruik is niet gemeld. De CVE-nummering verschilt tussen bronnen.",
+          "steps": [
+            "Vraag je webbouwer of je toepassingen orjson gebruiken, ook onrechtstreeks (versies 2.0.10 tot 3.13.0)",
+            "Vervang orjson voor onbetrouwbare invoer door de ingebouwde json-module of pydantic_core",
+            "Tijdelijk alternatief: de fork meteorjson van Trail of Bits (fixes beloofd tot 31/05/2027)"
+          ],
+          "sources": [
+            {"label": "CERT/CC – VU#691395", "url": "https://kb.cert.org/vuls/id/691395"},
+            {"label": "The Hacker News – orjson", "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"}
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {"product": "Windows en Windows Server (IIS)", "fix": "Noodupdate 10/12, o.a. KB5143580, KB5143584, KB5143582, KB5143581, KB5143579", "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"},
+    {"product": "Palo Alto PAN-OS", "fix": "Hotfixes o.a. 12.2.4-h5, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16 (sommige rond 16/12)", "url": "https://security.paloaltonetworks.com/CVE-2026-0342"},
+    {"product": "Apache HTTP Server", "fix": "2.4.72", "url": "https://httpd.apache.org/security/vulnerabilities_24.html"},
+    {"product": "Linux-kernel (Debian)", "fix": "6.1.194-1 (Debian 12) en 6.12.121-1 (Debian 13)", "url": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html"}
+  ]
+}
