@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CVE-briefing 11/12/2026 – 3 kritiek, 2 actief misbruikt | IT-Mike</title>
-<meta name="description" content="Microsoft heeft buiten de gewone cyclus een update uitgebracht voor een nieuw IIS-lek dat al misbruikt wordt (CVE-2026-105519). Dat staat los van NemesIIS, dat ondertussen al duizenden servers trof. Palo Alto meldt aanvallen op firewalls met SAML-login, en Apache dicht een kritiek lek in zijn webser"/>
+<title>CVE-briefing 14/12/2026 – 4 kritiek, 2 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Wie een Windows-webserver (IIS) pas laat patchte, moet verder kijken dan de update: aanvallers zoeken na een inbraak met een AI-hulpmiddel naar geheime sleutels die een patch overleven. Citrix brengt fixes uit voor zes kritieke lekken in NetScaler, en een lek in de ontwikkeltool Vite wordt actief mi"/>
 <meta name="author" content="Mike Jonckheere — IT-Mike"/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://it-mike.be/cve/"/>
@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="/media/Favicon.png"/>
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://it-mike.be/cve/"/>
-<meta property="og:title" content="CVE-briefing 11/12/2026 – 3 kritiek, 2 actief misbruikt | IT-Mike"/>
-<meta property="og:description" content="Microsoft heeft buiten de gewone cyclus een update uitgebracht voor een nieuw IIS-lek dat al misbruikt wordt (CVE-2026-105519). Dat staat los van NemesIIS, dat ondertussen al duizenden servers trof. Palo Alto meldt aanvallen op firewalls met SAML-login, en Apache dicht een kritiek lek in zijn webser"/>
+<meta property="og:title" content="CVE-briefing 14/12/2026 – 4 kritiek, 2 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Wie een Windows-webserver (IIS) pas laat patchte, moet verder kijken dan de update: aanvallers zoeken na een inbraak met een AI-hulpmiddel naar geheime sleutels die een patch overleven. Citrix brengt fixes uit voor zes kritieke lekken in NetScaler, en een lek in de ontwikkeltool Vite wordt actief mi"/>
 <meta property="og:locale" content="nl_BE"/>
 <meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 11/12/2026", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "nl-BE", "description": "Microsoft heeft buiten de gewone cyclus een update uitgebracht voor een nieuw IIS-lek dat al misbruikt wordt (CVE-2026-105519). Dat staat los van NemesIIS, dat ondertussen al duizenden servers trof. Palo Alto meldt aanvallen op firewalls met SAML-login, en Apache dicht een kritiek lek in zijn webser", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 14/12/2026", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "nl-BE", "description": "Wie een Windows-webserver (IIS) pas laat patchte, moet verder kijken dan de update: aanvallers zoeken na een inbraak met een AI-hulpmiddel naar geheime sleutels die een patch overleven. Citrix brengt fixes uit voor zes kritieke lekken in NetScaler, en een lek in de ontwikkeltool Vite wordt actief mi", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -53,36 +53,36 @@
 
 <section class="section cve-hero">
   <div class="section-head">
-    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · vrijdag 11 december 2026</div>
-    <h1 class="section-title">Microsoft brengt een noodpatch uit voor een tweede IIS-lek, <em>en aanvallers proberen Palo Alto-firewalls plat te leggen.</em></h1>
-    <p class="section-sub">Microsoft heeft buiten de gewone cyclus een update uitgebracht voor een nieuw IIS-lek dat al misbruikt wordt (CVE-2026-105519). Dat staat los van NemesIIS, dat ondertussen al duizenden servers trof. Palo Alto meldt aanvallen op firewalls met SAML-login, en Apache dicht een kritiek lek in zijn webserver.</p>
-    <div class="cve-meta"><span>Periode <strong>10/12 ochtend – 11/12 ochtend</strong></span><span>Bijgewerkt <strong>11/12/2026</strong></span><a href="#archief">Archief →</a></div>
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · maandag 14 december 2026</div>
+    <h1 class="section-title">Aanvallers zoeken met AI naar sleutels op gehackte IIS-servers, <em>en Citrix dicht zes kritieke NetScaler-lekken.</em></h1>
+    <p class="section-sub">Wie een Windows-webserver (IIS) pas laat patchte, moet verder kijken dan de update: aanvallers zoeken na een inbraak met een AI-hulpmiddel naar geheime sleutels die een patch overleven. Citrix brengt fixes uit voor zes kritieke lekken in NetScaler, en een lek in de ontwikkeltool Vite wordt actief misbruikt.</p>
+    <div class="cve-meta"><span>Periode <strong>11/12 ochtend – 14/12 ochtend</strong></span><span>Bijgewerkt <strong>14/12/2026</strong></span><a href="#archief">Archief →</a></div>
   </div>
   <div class="cve-stats">
-    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">3</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">4</div><div class="cve-stat-label">Kritiek</div></div>
     <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">2</div><div class="cve-stat-label">Actief misbruikt</div></div>
-    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">4</div><div class="cve-stat-label">Nieuwe fixes</div></div>
+    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">2</div><div class="cve-stat-label">Nieuwe fixes</div></div>
   </div>
-  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">6</span></a><a href="#algemeen">Algemeen <span class="cve-count">0</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">2</span></a></nav>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">4</span></a><a href="#algemeen">Algemeen <span class="cve-count">0</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">1</span></a></nav>
 </section>
 
 <section class="section cve-group reveal" id="systeembeheer">
   <div class="section-head">
     <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
     <h2 class="section-title">Firewalls, servers <em>&amp; netwerkbeheer.</em></h2>
-    <p class="section-sub">Voor wie Windows-webservers (IIS), Palo Alto-firewalls, Apache, Linux of Ivanti beheert.</p>
+    <p class="section-sub">Voor wie Windows-webservers (IIS), Citrix NetScaler of SolarWinds Web Help Desk beheert.</p>
   </div>
   <div class="cve-grid">
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">8.1</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Windows en Windows Server met IIS (noodupdate 10/12)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener">CVE-2026-105519</a></div>
-      <p class="cve-what">Een nieuw IIS-lek, los van NemesIIS: zonder login kan een aanvaller beveiligde delen van een webtoepassing bereiken en in het slechtste geval code uitvoeren. Microsoft en CISA bevestigen misbruik; enkel toepassingen met ASP.NET Forms-login en toegangsregels in web.config zijn rechtstreeks getroffen.</p>
-      <ul class="cve-steps"><li>Installeer de noodupdate van 10/12 en herstart: o.a. KB5143580 (Server 2025), KB5143584 (Server 2022), KB5143582 (Server 2019), KB5143581 (Server 2016)</li><li>Ook nodig als je de update van 8/12 en de NemesIIS-fix al hebt; de pakketten bevatten Patch Tuesday mee</li><li>Begin bij webservers die bereikbaar zijn vanaf het internet</li><li>Kijk na of er web shells of nieuwe bestanden in je webmappen staan, en vervang de ASP.NET machine keys bij twijfel</li></ul>
-      <div class="cve-sources"><a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" target="_blank" rel="noopener">Microsoft – klantrichtlijnen CVE-2026-105519 <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-toevoegingen 10/12 <span aria-hidden="true">↗</span></a><a href="https://labs.beazley.security/advisories/BSL-A1263" target="_blank" rel="noopener">Beazley Security – overzicht KB-nummers <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" target="_blank" rel="noopener">The Hacker News – noodpatch IIS <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Windows-webservers met IIS en ASP.NET (NemesIIS en noodupdate 10/12)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener">CVE-2026-142748</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener">CVE-2026-105519</a></div>
+      <p class="cve-what">Nieuw sinds vorige week: na een inbraak via NemesIIS laten aanvallers een AI-aanvalsframework (ARTEX) automatisch zoeken naar machine keys en wachtwoorden. Die blijven bruikbaar ook nadat je patcht. Huntress telt al zo&#x27;n 3.374 getroffen servers; nieuwe inbraken nemen wel sterk af.</p>
+      <ul class="cve-steps"><li>Installeer de .NET Framework-update van 8/12 én de Windows-noodupdate van 10/12, en herstart de server (IIS herstarten volstaat niet)</li><li>Zoek naar web shells, vreemde processen onder w3wp.exe, verborgen beheerdersaccounts en onbekende geplande taken</li><li>Vermoed je een inbraak? Vervang de ASP.NET machine keys en wijzig databasewachtwoorden en andere geheimen uit web.config</li><li>Windows Server 2012/2012 R2 krijgt geen update: haal zulke websites van het internet</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" target="_blank" rel="noopener">The Hacker News – NemesIIS en ARTEX <span aria-hidden="true">↗</span></a><a href="https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/" target="_blank" rel="noopener">Unit 42 – NemesIIS (update 12/12) <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--high">
       <div class="cve-card-head">
@@ -91,53 +91,31 @@
       </div>
       <h3 class="cve-title">Windows HTTP.sys op IIS-webservers (IIS2Bleed)</h3>
       <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705" target="_blank" rel="noopener">CVE-2026-145705</a></div>
-      <p class="cve-what">Via HTTP/2 of HTTP/3 kan een aanvaller zonder login stukjes geheugen uitlezen, soms ook het bestand web.config met geheime sleutels. Microsoft scoort het 7.5, maar de onderzoekers noemen de volledige aanval kritiek; misbruik is nog niet gemeld. Opgelost in de update van 8/12.</p>
-      <ul class="cve-steps"><li>Installeer de Windows-update van december (of de noodupdate van 10/12, die ze bevat) en herstart</li><li>Kun je niet meteen patchen? Schakel HTTP/2 en HTTP/3 uit in HTTP.sys (herstart nodig; breekt o.a. gRPC)</li><li>Was de server onbeschermd online? Vervang de machineKey en wachtwoorden in web.config</li></ul>
-      <div class="cve-sources"><a href="https://cert.europa.eu/publications/security-advisories/2026-024/" target="_blank" rel="noopener">CERT-EU – advisory 2026-024 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html" target="_blank" rel="noopener">The Hacker News – IIS2Bleed <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--high">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">8.3</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Palo Alto Networks PAN-OS (firewalls en Panorama met SAML-login)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342" target="_blank" rel="noopener">CVE-2026-0342</a></div>
-      <p class="cve-what">Gebruikt je firewall SAML-login (bv. voor GlobalProtect-VPN of de beheerpagina), dan kan een aanvaller zonder login de firewall laten herstarten tot hij in onderhoudsmodus blijft hangen. Palo Alto ziet aanvalspogingen. Cloud NGFW is niet getroffen.</p>
-      <ul class="cve-steps"><li>Update naar een versie met de fix, bv. 12.2.4-h5, 11.2.16-h4, 11.1.16-h8 of 10.2.18-h16 (zie de tabel per tak in de advisory)</li><li>Sommige hotfixes verschijnen pas rond 16/12: gebruik tot dan een login zonder SAML waar mogelijk</li><li>Beperk de beheerpagina en de authenticatieportal tot vertrouwde interne IP-adressen</li><li>Met Threat Prevention: activeer Threat ID&#x27;s 510056, 510059 en 510060</li></ul>
-      <div class="cve-sources"><a href="https://security.paloaltonetworks.com/CVE-2026-0342" target="_blank" rel="noopener">Palo Alto Networks – CVE-2026-0342 <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – KEV-toevoegingen 10/12 <span aria-hidden="true">↗</span></a></div>
+      <p class="cve-what">Nieuw: er wordt nu actief naar dit lek gescand. Een beveiligingsbedrijf zag 61 pogingen op lokval-servers. Geslaagde aanvallen zijn nog niet bevestigd. Het lek kan geheime sleutels uit web.config lekken.</p>
+      <ul class="cve-steps"><li>Installeer de Windows-update van december (of de noodupdate van 10/12) en herstart; begin bij servers die vanaf het internet bereikbaar zijn</li><li>Kijk na of je web.config een vaste machineKey bevat en verwijder of vervang die waar mogelijk</li><li>Kun je niet meteen patchen? Schakel HTTP/2 en HTTP/3 tijdelijk uit</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html" target="_blank" rel="noopener">The Hacker News – scans op IIS2Bleed <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        
+        <div class="cve-score"><div class="cve-score-num">9.4</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Apache HTTP Server (HTTP/2)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137827" target="_blank" rel="noopener">CVE-2026-137827</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-130807" target="_blank" rel="noopener">CVE-2026-130807</a></div>
-      <p class="cve-what">Apache noemt een lek in de HTTP/2-module kritiek: een aanvaller kan het geheugen van de webserver beschadigen en mogelijk code uitvoeren, maar enkel als HTTP/2 aanstaat én de server namen van bezoekers opzoekt (HostnameLookups of &#x27;Require host&#x27;). Een tweede lek in mod_ssl vraagt die voorwaarde niet. Misbruik is niet gemeld; een officiële score is er nog niet.</p>
-      <ul class="cve-steps"><li>Update Apache naar 2.4.72 (getroffen: 2.4.17 tot 2.4.71)</li><li>Debian 12: pakket 2.4.72-1~deb12u1; volg voor andere distributies de updates op</li><li>Tijdelijk: HTTP/2 uitschakelen haalt het eerste lek weg, maar vervangt de update niet</li></ul>
-      <div class="cve-sources"><a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener">Apache – kwetsbaarheden httpd 2.4 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html" target="_blank" rel="noopener">The Hacker News – Apache HTTP/2 <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--high">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">7.8</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Linux-kernel (netwerk-sockets, &#x27;Use-After-Rebirth&#x27;)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143204" target="_blank" rel="noopener">CVE-2026-143204</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143466" target="_blank" rel="noopener">CVE-2026-143466</a></div>
-      <p class="cve-what">Twee nieuwe lekken laten een gewone gebruiker op een Linux-systeem beheerrechten (root) krijgen; er staat aanvalscode online, maar misbruik in de praktijk is niet gemeld. Red Hat schat de impact lager in (enkel crash), dus bronnen spreken elkaar hier tegen.</p>
-      <ul class="cve-steps"><li>Installeer de kernel-update van je distributie en herstart; Debian: 6.1.194-1 (Debian 12) of 6.12.121-1 (Debian 13)</li><li>Ubuntu had bij publicatie nog geen gepatchte kernel: volg dat op</li><li>Draai je nog kernel 5.10 of 5.15? Stap over naar een ondersteunde versie</li><li>Geef voorrang aan servers met meerdere gebruikers of containers</li></ul>
-      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html" target="_blank" rel="noopener">The Hacker News – Linux TCP/IP-lekken <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Citrix NetScaler ADC, Gateway, SVM en Console</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110" target="_blank" rel="noopener">CVE-2026-141110</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141111" target="_blank" rel="noopener">CVE-2026-141111</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141112" target="_blank" rel="noopener">CVE-2026-141112</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141113" target="_blank" rel="noopener">CVE-2026-141113</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141122" target="_blank" rel="noopener">CVE-2026-141122</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141123" target="_blank" rel="noopener">CVE-2026-141123</a></div>
+      <p class="cve-what">Zes kritieke lekken laten een aanvaller onder bepaalde instellingen (bv. als VPN-gateway) de login omzeilen of mogelijk code uitvoeren. Citrix kent nog geen misbruik, maar NetScalers zijn een geliefd doelwit. Los daarvan meldt Google een verborgen aanvalsprogramma (FLASHHILL) op NetScalers dat zelfs firmware-updates overleeft.</p>
+      <ul class="cve-steps"><li>Update ADC en Gateway naar 14.1-73.64 of 13.1-64.43 (of hoger); SVM idem; FIPS 13.1: 13.1-37.296</li><li>Update NetScaler Console naar 14.1-74.36 of hoger</li><li>Draai de bijgewerkte IoC-scanner van Citrix om FLASHHILL op te sporen</li><li>Maak de beheerinterface enkel bereikbaar vanaf het interne netwerk</li></ul>
+      <div class="cve-sources"><a href="https://support.citrix.com/external/article/CTX697390" target="_blank" rel="noopener">Citrix – CTX697390 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html" target="_blank" rel="noopener">The Hacker News – zes kritieke NetScaler-lekken <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" target="_blank" rel="noopener">The Hacker News – NetScaler-bootkit <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-score"><div class="cve-score-num">9.9</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Ivanti IT Service Management (on-premises)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126124" target="_blank" rel="noopener">CVE-2026-126124</a></div>
-      <p class="cve-what">Nieuw sinds dinsdag: één dag na de patch zag een beveiligingsbedrijf al een aanvalspoging op een lokval-server (honeypot). Het is nog niet zeker welk lek geviseerd werd en echte inbraken zijn niet bevestigd, maar wacht niet langer met patchen.</p>
-      <ul class="cve-steps"><li>Installeer 2026.3.1.3 of de &#x27;Nov 2026 Security Patch&#x27; voor 2025.3, 2025.4, 2026.1 en 2026.2</li><li>Controleer de server op onverwachte PowerShell-processen en uitgaande verbindingen</li></ul>
-      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html" target="_blank" rel="noopener">The Hacker News – aanvallen op Ivanti ITSM <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">SolarWinds Web Help Desk</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-28333" target="_blank" rel="noopener">CVE-2026-28333</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127238" target="_blank" rel="noopener">CVE-2026-127238</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-28334" target="_blank" rel="noopener">CVE-2026-28334</a></div>
+      <p class="cve-what">Wie een gewoon account heeft op je helpdesk, kan code uitvoeren op de server of zichzelf beheerder maken. Misbruik en publieke aanvalscode zijn niet gemeld.</p>
+      <ul class="cve-steps"><li>Update Web Help Desk naar 2026.4 (getroffen: 2026.2.1 en ouder)</li><li>Maak de helpdesk niet rechtstreeks bereikbaar vanaf het internet als dat niet nodig is</li><li>Kijk na welke accounts toegang hebben en verwijder oude of ongebruikte accounts</li></ul>
+      <div class="cve-sources"><a href="https://dailysecurityreview.com/resources/solarwinds-web-help-desk-2026-4-fixes-cvss-9-9-rce-cve-2026-28333/" target="_blank" rel="noopener">Daily Security Review – Web Help Desk 2026.4 <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/solarwinds-whd-2026-4-fixes-cve-2026-28333-rce/" target="_blank" rel="noopener">SecurityOnline – CVE-2026-28333 <span aria-hidden="true">↗</span></a></div>
     </article></div>
   
 </section>
@@ -148,7 +126,7 @@
     <p class="section-sub">Browsers, telefoons en apps die elke medewerker gebruikt.</p>
   </div>
   
-  <p class="cve-empty">Browsers en telefoons: geen nieuwe kritieke meldingen. Staan Chrome 159 en Firefox 162 van gisteren al overal? Controleer dat even.</p>
+  <p class="cve-empty">Browsers en telefoons: geen nieuwe kritieke meldingen. Het Exchange-lek in Outlook Web Access (CVE-2026-145693) heeft nog altijd geen patch: controleer dat de noodmaatregel van Microsoft actief is.</p>
 </section>
 <section class="section cve-group reveal" id="cameras">
   <div class="section-head">
@@ -157,36 +135,25 @@
     <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
   </div>
   
-  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen. Voor de D-Link-camera&#x27;s DCS-6501LH en DCS-931L van dinsdag vonden we nog geen patch: houd ze van het internet.</p>
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen.</p>
 </section>
 <section class="section cve-group reveal" id="websites">
   <div class="section-head">
     <div class="section-tag"><span class="tag-num">§ 04</span>Websites &amp; webshops</div>
     <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
-    <p class="section-sub">WordPress, webhosting en webtoepassingen in Python.</p>
+    <p class="section-sub">Webtoepassingen en de tools van webbouwers.</p>
   </div>
   <div class="cve-grid">
-    <article class="cve-card cve-card--high">
+    <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">8.8</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.1</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">BackWPup (WordPress-back-upplugin)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-119633" target="_blank" rel="noopener">CVE-2026-119633</a></div>
-      <p class="cve-what">Iemand met een gewoon account op je site (bv. een klantaccount) kan code laten uitvoeren op de server, maar pas wanneer een beheerder daarna een back-up terugzet met de functie &#x27;Migrate URL&#x27;. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Update BackWPup naar 5.7.9 of hoger (getroffen: tot en met 5.7.8)</li><li>Zet geen back-ups terug met &#x27;Migrate URL&#x27; tot de update erop staat</li><li>Kijk of je site open registratie toelaat die je niet nodig hebt</li></ul>
-      <div class="cve-sources"><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/23403d9e-d07b-454b-8c03-5fe4f436de75" target="_blank" rel="noopener">Wordfence – BackWPup-advisory <span aria-hidden="true">↗</span></a><a href="https://cve.threatint.com/CVE/CVE-2026-119633" target="_blank" rel="noopener">ThreatInt – CVE-2026-119633 <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--high">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--critical">Geen patch</span></div>
-        
-      </div>
-      <h3 class="cve-title">orjson (Python-bibliotheek voor JSON)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111182" target="_blank" rel="noopener">CVE-2026-111182</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120506" target="_blank" rel="noopener">CVE-2026-120506</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111186" target="_blank" rel="noopener">CVE-2026-111186</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-111189" target="_blank" rel="noopener">CVE-2026-111189</a></div>
-      <p class="cve-what">Deze veelgebruikte bibliotheek in Python-webtoepassingen heeft meerdere lekken die gegevens kunnen verwarren of lekken, en mogelijk code laten uitvoeren. De ontwikkelaar reageert niet en er is geen patch; misbruik is niet gemeld. De CVE-nummering verschilt tussen bronnen.</p>
-      <ul class="cve-steps"><li>Vraag je webbouwer of je toepassingen orjson gebruiken, ook onrechtstreeks (versies 2.0.10 tot 3.13.0)</li><li>Vervang orjson voor onbetrouwbare invoer door de ingebouwde json-module of pydantic_core</li><li>Tijdelijk alternatief: de fork meteorjson van Trail of Bits (fixes beloofd tot 31/05/2027)</li></ul>
-      <div class="cve-sources"><a href="https://kb.cert.org/vuls/id/691395" target="_blank" rel="noopener">CERT/CC – VU#691395 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html" target="_blank" rel="noopener">The Hacker News – orjson <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Vite (ontwikkeltool voor websites, npm)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097" target="_blank" rel="noopener">CVE-2026-140097</a></div>
+      <p class="cve-what">Staat de testserver van Vite open op het netwerk, dan kan iedereen zonder login bestanden lezen en code uitvoeren. Aanvallers doen dat al sinds begin december en stelen sleutels voor cloud- en AI-diensten. De gewone, gepubliceerde website is niet getroffen.</p>
+      <ul class="cve-steps"><li>Vraag je webbouwer of Vite gebruikt wordt, en update naar 8.3.7, 8.2.5, 8.1.7, 7.3.8 of 6.4.6 (vite-plus: 1.5.1)</li><li>Start de testserver niet met --host of server.host op machines die bereikbaar zijn vanaf het internet</li><li>Was een testserver toch bereikbaar? Wijzig alle wachtwoorden, tokens en API-sleutels op die machine</li></ul>
+      <div class="cve-sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener">CISA – KEV-toevoeging 11/12 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" target="_blank" rel="noopener">The Hacker News – misbruik Vite <span aria-hidden="true">↗</span></a></div>
     </article></div>
   
 </section>
@@ -199,24 +166,14 @@
   </div>
   <div class="cve-fixed-list">
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Windows en Windows Server (IIS)</span>
-      <span class="cve-fixed-ver">Noodupdate 10/12, o.a. KB5143580, KB5143584, KB5143582, KB5143581, KB5143579</span>
-      <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Citrix NetScaler ADC, Gateway, SVM en Console</span>
+      <span class="cve-fixed-ver">14.1-73.64, 13.1-64.43, 13.1-37.296 (FIPS/NDcPP), Console 14.1-74.36</span>
+      <a href="https://support.citrix.com/external/article/CTX697390" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Palo Alto PAN-OS</span>
-      <span class="cve-fixed-ver">Hotfixes o.a. 12.2.4-h5, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16 (sommige rond 16/12)</span>
-      <a href="https://security.paloaltonetworks.com/CVE-2026-0342" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Apache HTTP Server</span>
-      <span class="cve-fixed-ver">2.4.72</span>
-      <a href="https://httpd.apache.org/security/vulnerabilities_24.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Linux-kernel (Debian)</span>
-      <span class="cve-fixed-ver">6.1.194-1 (Debian 12) en 6.12.121-1 (Debian 13)</span>
-      <a href="https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">SolarWinds Web Help Desk</span>
+      <span class="cve-fixed-ver">2026.4</span>
+      <a href="https://dailysecurityreview.com/resources/solarwinds-web-help-desk-2026-4-fixes-cvss-9-9-rce-cve-2026-28333/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div></div>
 </section>
 
@@ -225,7 +182,7 @@
     <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
     <h2 class="section-title">Eerder <em>gemeld.</em></h2>
   </div>
-  <div class="cve-archive-list"><a href="/cve/2026-12-11/" aria-current="page">11/12/2026</a><a href="/cve/2026-12-10/">10/12/2026</a><a href="/cve/2026-12-09/">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-14/" aria-current="page">14/12/2026</a><a href="/cve/2026-12-11/">11/12/2026</a><a href="/cve/2026-12-10/">10/12/2026</a><a href="/cve/2026-12-09/">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
 </section>
 
 <section class="section wb-contact reveal" id="contact">
@@ -236,7 +193,7 @@
   </div>
   <div class="wb-contact-actions">
     <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
-    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2011/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2014/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
   </div>
 </section>
 

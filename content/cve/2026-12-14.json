@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-14",
+  "period": "11/12 ochtend – 14/12 ochtend",
+  "headline": "Aanvallers zoeken met AI naar sleutels op gehackte IIS-servers,",
+  "headline_em": "en Citrix dicht zes kritieke NetScaler-lekken.",
+  "summary": "Wie een Windows-webserver (IIS) pas laat patchte, moet verder kijken dan de update: aanvallers zoeken na een inbraak met een AI-hulpmiddel naar geheime sleutels die een patch overleven. Citrix brengt fixes uit voor zes kritieke lekken in NetScaler, en een lek in de ontwikkeltool Vite wordt actief misbruikt.",
+  "stats": {
+    "critical": 4,
+    "exploited": 2,
+    "fixes": 2
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Firewalls, servers",
+      "title_em": "& netwerkbeheer.",
+      "sub": "Voor wie Windows-webservers (IIS), Citrix NetScaler of SolarWinds Web Help Desk beheert.",
+      "items": [
+        {
+          "product": "Windows-webservers met IIS en ASP.NET (NemesIIS en noodupdate 10/12)",
+          "cves": ["CVE-2026-142748", "CVE-2026-105519"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw sinds vorige week: na een inbraak via NemesIIS laten aanvallers een AI-aanvalsframework (ARTEX) automatisch zoeken naar machine keys en wachtwoorden. Die blijven bruikbaar ook nadat je patcht. Huntress telt al zo'n 3.374 getroffen servers; nieuwe inbraken nemen wel sterk af.",
+          "steps": [
+            "Installeer de .NET Framework-update van 8/12 én de Windows-noodupdate van 10/12, en herstart de server (IIS herstarten volstaat niet)",
+            "Zoek naar web shells, vreemde processen onder w3wp.exe, verborgen beheerdersaccounts en onbekende geplande taken",
+            "Vermoed je een inbraak? Vervang de ASP.NET machine keys en wijzig databasewachtwoorden en andere geheimen uit web.config",
+            "Windows Server 2012/2012 R2 krijgt geen update: haal zulke websites van het internet"
+          ],
+          "sources": [
+            {"label": "The Hacker News – NemesIIS en ARTEX", "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"},
+            {"label": "Unit 42 – NemesIIS (update 12/12)", "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"}
+          ]
+        },
+        {
+          "product": "Windows HTTP.sys op IIS-webservers (IIS2Bleed)",
+          "cves": ["CVE-2026-145705"],
+          "score": "7.5",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Nieuw: er wordt nu actief naar dit lek gescand. Een beveiligingsbedrijf zag 61 pogingen op lokval-servers. Geslaagde aanvallen zijn nog niet bevestigd. Het lek kan geheime sleutels uit web.config lekken.",
+          "steps": [
+            "Installeer de Windows-update van december (of de noodupdate van 10/12) en herstart; begin bij servers die vanaf het internet bereikbaar zijn",
+            "Kijk na of je web.config een vaste machineKey bevat en verwijder of vervang die waar mogelijk",
+            "Kun je niet meteen patchen? Schakel HTTP/2 en HTTP/3 tijdelijk uit"
+          ],
+          "sources": [
+            {"label": "The Hacker News – scans op IIS2Bleed", "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"}
+          ]
+        },
+        {
+          "product": "Citrix NetScaler ADC, Gateway, SVM en Console",
+          "cves": ["CVE-2026-141110", "CVE-2026-141111", "CVE-2026-141112", "CVE-2026-141113", "CVE-2026-141122", "CVE-2026-141123"],
+          "score": "9.4",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Zes kritieke lekken laten een aanvaller onder bepaalde instellingen (bv. als VPN-gateway) de login omzeilen of mogelijk code uitvoeren. Citrix kent nog geen misbruik, maar NetScalers zijn een geliefd doelwit. Los daarvan meldt Google een verborgen aanvalsprogramma (FLASHHILL) op NetScalers dat zelfs firmware-updates overleeft.",
+          "steps": [
+            "Update ADC en Gateway naar 14.1-73.64 of 13.1-64.43 (of hoger); SVM idem; FIPS 13.1: 13.1-37.296",
+            "Update NetScaler Console naar 14.1-74.36 of hoger",
+            "Draai de bijgewerkte IoC-scanner van Citrix om FLASHHILL op te sporen",
+            "Maak de beheerinterface enkel bereikbaar vanaf het interne netwerk"
+          ],
+          "sources": [
+            {"label": "Citrix – CTX697390", "url": "https://support.citrix.com/external/article/CTX697390"},
+            {"label": "The Hacker News – zes kritieke NetScaler-lekken", "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"},
+            {"label": "The Hacker News – NetScaler-bootkit", "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"}
+          ]
+        },
+        {
+          "product": "SolarWinds Web Help Desk",
+          "cves": ["CVE-2026-28333", "CVE-2026-127238", "CVE-2026-28334"],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie een gewoon account heeft op je helpdesk, kan code uitvoeren op de server of zichzelf beheerder maken. Misbruik en publieke aanvalscode zijn niet gemeld.",
+          "steps": [
+            "Update Web Help Desk naar 2026.4 (getroffen: 2026.2.1 en ouder)",
+            "Maak de helpdesk niet rechtstreeks bereikbaar vanaf het internet als dat niet nodig is",
+            "Kijk na welke accounts toegang hebben en verwijder oude of ongebruikte accounts"
+          ],
+          "sources": [
+            {"label": "Daily Security Review – Web Help Desk 2026.4", "url": "https://dailysecurityreview.com/resources/solarwinds-web-help-desk-2026-4-fixes-cvss-9-9-rce-cve-2026-28333/"},
+            {"label": "SecurityOnline – CVE-2026-28333", "url": "https://securityonline.info/solarwinds-whd-2026-4-fixes-cve-2026-28333-rce/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers, telefoons en apps die elke medewerker gebruikt.",
+      "items": [],
+      "empty_note": "Browsers en telefoons: geen nieuwe kritieke meldingen. Het Exchange-lek in Outlook Web Access (CVE-2026-145693) heeft nog altijd geen patch: controleer dat de noodmaatregel van Microsoft actief is."
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Webtoepassingen en de tools van webbouwers.",
+      "items": [
+        {
+          "product": "Vite (ontwikkeltool voor websites, npm)",
+          "cves": ["CVE-2026-140097"],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Staat de testserver van Vite open op het netwerk, dan kan iedereen zonder login bestanden lezen en code uitvoeren. Aanvallers doen dat al sinds begin december en stelen sleutels voor cloud- en AI-diensten. De gewone, gepubliceerde website is niet getroffen.",
+          "steps": [
+            "Vraag je webbouwer of Vite gebruikt wordt, en update naar 8.3.7, 8.2.5, 8.1.7, 7.3.8 of 6.4.6 (vite-plus: 1.5.1)",
+            "Start de testserver niet met --host of server.host op machines die bereikbaar zijn vanaf het internet",
+            "Was een testserver toch bereikbaar? Wijzig alle wachtwoorden, tokens en API-sleutels op die machine"
+          ],
+          "sources": [
+            {"label": "CISA – KEV-toevoeging 11/12", "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"},
+            {"label": "The Hacker News – misbruik Vite", "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"}
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {"product": "Citrix NetScaler ADC, Gateway, SVM en Console", "fix": "14.1-73.64, 13.1-64.43, 13.1-37.296 (FIPS/NDcPP), Console 14.1-74.36", "url": "https://support.citrix.com/external/article/CTX697390"},
+    {"product": "SolarWinds Web Help Desk", "fix": "2026.4", "url": "https://dailysecurityreview.com/resources/solarwinds-web-help-desk-2026-4-fixes-cvss-9-9-rce-cve-2026-28333/"}
+  ]
+}
