@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-15",
+  "period": "14/12 ochtend – 15/12 ochtend",
+  "headline": "Ransomwarebendes misbruiken nu ook het IIS-lek,",
+  "headline_em": "en Mitel-telefonie blijft een doelwit.",
+  "summary": "Het ASP.NET-lek NemesIIS wordt nu ook door ransomwarebendes gebruikt: wie Windows-webservers nog niet patchte, loopt groot risico. Daarnaast worden lekken in Mitel MiCollab actief misbruikt, maakten aanvallers via Microsoft 365 vervalste mails die alle controles doorstonden, en planten aanvallers een achterdeur via de webbouwtool Vite.",
+  "stats": {
+    "critical": 4,
+    "exploited": 4,
+    "fixes": 0
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Firewalls, servers",
+      "title_em": "& netwerkbeheer.",
+      "sub": "Voor wie Windows-webservers (IIS), Mitel MiCollab of een eigen telefooncentrale (FusionPBX) beheert.",
+      "items": [
+        {
+          "product": "Windows-webservers met IIS en ASP.NET (NemesIIS)",
+          "cves": ["CVE-2026-142748", "CVE-2026-105519"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw: ook ransomwarebendes (Sorry en Weaxor) misbruiken dit lek nu; CISA bevestigde op 12/12 het gebruik bij ransomware-aanvallen. Volgens Huntress zijn al meer dan 3.300 servers getroffen.",
+          "steps": [
+            "Installeer de .NET Framework-update van 8/12 en de Windows-noodupdate van 10/12, en herstart de server",
+            "Begin bij webservers die vanaf het internet bereikbaar zijn; kun je niet meteen patchen, haal ze dan tijdelijk offline",
+            "Patchen verwijdert geen aanvaller die al binnen is: zoek naar web shells en onbekende accounts, en vervang machine keys en wachtwoorden bij twijfel",
+            "Controleer of je back-ups offline of onveranderbaar bewaard worden"
+          ],
+          "sources": [
+            {"label": "SecurityWeek – NemesIIS en ransomware", "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"}
+          ]
+        },
+        {
+          "product": "Mitel MiCollab en MiVoice Business SVI (telefonie en samenwerking)",
+          "cves": ["CVE-2026-133275", "CVE-2026-133303", "CVE-2026-133311", "CVE-2026-133323", "CVE-2026-133324"],
+          "score": "",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Aanvallers breken via deze lekken in op MiCollab-servers en stelen daar wachtwoorden van het domein. Mitel heeft een patch voor de vijf lekken en een vernieuwd hardeningscript (10/12); bredere updates zijn nog in de maak. Een officiële CVSS-score is niet gepubliceerd.",
+          "steps": [
+            "Installeer de patch van Mitel en het vernieuwde hardeningscript (getroffen: MiCollab 10.3.0.18 en ouder, MiVoice Business SVI R2.1.0.9 en ouder)",
+            "Zorg dat het onderdeel AWV (webconferentie) niet bereikbaar is vanaf het internet op poort 80 en 443",
+            "Zoek naar nieuwe .php- of .sh-bestanden in /home/e-smith/awc/slides/ en naar een onbekend 'chisel'-proces",
+            "Wijzig domeinwachtwoorden van gebruikers die in MiCollab staan als die mogelijk hetzelfde wachtwoord gebruiken"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Mitel MiCollab", "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"}
+          ]
+        },
+        {
+          "product": "FusionPBX (open-source telefooncentrale, faxfunctie)",
+          "cves": ["CVE-2026-151154"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Wie een faxnummer op je centrale belt met een vervalste beller-naam, kan zonder login opdrachten uitvoeren op de server. De ontwikkelaars hebben de fout in de broncode hersteld, maar een nieuwe versie met de fix konden we niet bevestigen. Misbruik is niet gemeld.",
+          "steps": [
+            "Getroffen: FusionPBX 5.6.5 en ouder; vraag je leverancier of de fix (commit 80a8990) al geïnstalleerd is",
+            "Gebruik je geen inkomende fax? Schakel inkomende faxbestemmingen dan uit",
+            "Zorg dat de beheerinterface niet rechtstreeks bereikbaar is vanaf het internet"
+          ],
+          "sources": [
+            {"label": "NVD – CVE-2026-151154", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151154"},
+            {"label": "VulnCheck – advisory", "url": "https://www.vulncheck.com/advisories/fusionpbx-through-5.6.5-os-command-injection-via-caller-id-name-in-hangup-rx-lua"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Mail, browsers en apps die elke medewerker gebruikt.",
+      "items": [
+        {
+          "product": "Microsoft 365 – vervalste mails via Exchange Online (SoftSeal)",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Sinds oktober verstuurden oplichters via gratis Microsoft 365-accounts mails uit naam van meer dan 100 bekende merken, die alle echtheidscontroles (SPF, DMARC) doorstonden. Microsoft heeft dit op 6/12 aan zijn kant hersteld en ziet het als misbruik van een functie, niet als een lek; er is geen CVE.",
+          "steps": [
+            "Als gebruiker hoef je niets te installeren: de fix zit bij Microsoft",
+            "Waarschuw medewerkers: een mail kan echt lijken en toch vals zijn; klik niet op betaal- of loginlinks zonder controle",
+            "Beheerders: kijk in Exchange Online na welke inkomende connectors van het type 'OnPremises' bestaan en verwijder wat je niet nodig hebt"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Microsoft 365-spoofing", "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Webtoepassingen en de tools van webbouwers.",
+      "items": [
+        {
+          "product": "Vite (ontwikkeltool voor websites, npm)",
+          "cves": ["CVE-2026-140097"],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw: aanvallers planten via dit lek een achterdeur op open testservers die sleutels steelt van AI-programmeertools, cloud en Docker, en een eigen SSH-sleutel achterlaat. Lupovis zag 48 getroffen adressen in 20 landen. De gepubliceerde website zelf is niet getroffen.",
+          "steps": [
+            "Laat je webbouwer Vite updaten naar 8.3.7, 8.2.5, 8.1.7, 7.3.8 of 6.4.6 (vite-plus: 1.5.1)",
+            "Start de testserver nooit met --host op een machine die vanaf het internet bereikbaar is",
+            "Was een testserver open? Zet hem uit, verwijder onbekende sleutels uit authorized_keys en vervang alle wachtwoorden, tokens en API-sleutels"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Vite-achterdeur", "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"},
+            {"label": "SecurityWeek – Vite misbruikt", "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/"}
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": []
+}
