@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-16",
+  "period": "15/12 ochtend – 16/12 ochtend",
+  "headline": "vCenter, NetScaler en ONLYOFFICE worden nu actief aangevallen,",
+  "headline_em": "en Apple bracht een grote updateronde uit.",
+  "summary": "CISA bevestigt sinds gisteren misbruik van een kritiek lek in VMware vCenter en in ONLYOFFICE Workspace; voor beide bestaat al weken een patch. Aanvallers misbruiken nu ook het NetScaler-lek waarover we maandag schreven, en een zelfverspreidende worm valt ongepatchte IIS-webservers aan. Apple dichtte 331 lekken in iPhone, iPad en Mac.",
+  "stats": {
+    "critical": 6,
+    "exploited": 4,
+    "fixes": 1
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Firewalls, servers",
+      "title_em": "& netwerkbeheer.",
+      "sub": "Voor wie VMware, Citrix NetScaler, FortiWeb, Windows-webservers (IIS) of een eigen ONLYOFFICE-server beheert.",
+      "items": [
+        {
+          "product": "VMware vCenter Server (Broadcom)",
+          "cves": ["CVE-2026-123903"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw: CISA meldt sinds 15/12 dat dit lek actief misbruikt wordt. Wie de beheerserver van vCenter via het netwerk kan bereiken, raakt binnen zonder wachtwoord. De patch bestaat sinds 24/11 (VMSA-2026-0011) en er is publieke aanvalscode. Details over de aanvallen zijn nog niet officieel gepubliceerd.",
+          "steps": [
+            "Update vCenter 8.0 naar 8.0 U3m; vCenter in VCF/vSphere Foundation naar 9.1.2 of 9.0.2.0300; VCF 5.x naar 5.2.5",
+            "Draai je nog vCenter 7.0? Neem contact op met Broadcom-support, want er is geen gewone update",
+            "Er is geen tijdelijke oplossing: zorg dat vCenter enkel bereikbaar is vanaf een afgeschermd beheernetwerk",
+            "Kijk beheeraccounts en recente aanmeldingen na; vervang bij twijfel de wachtwoorden van vCenter en ESXi"
+          ],
+          "sources": [
+            {"label": "Rapid7 – CVE-2026-123903", "url": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/"},
+            {"label": "CISA – Known Exploited Vulnerabilities", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "Citrix NetScaler SVM, ADC en Gateway",
+          "cves": ["CVE-2026-141110"],
+          "score": "9.4",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw: dit lek uit de briefing van 14/12 wordt nu misbruikt. Volgens Defused Cyber gebruikte een vermoedelijk geautomatiseerde (AI-)aanvaller publieke aanvalscode, en stal zes uur lang configuraties via de beheerinterface van de SVM.",
+          "steps": [
+            "Update ADC, Gateway en SVM naar 14.1-73.64 of 13.1-64.43 (of hoger); FIPS/NDcPP 13.1 naar 13.1-37.296",
+            "Zorg dat de beheerinterface van de SVM niet bereikbaar is vanaf het internet of andere onvertrouwde netwerken",
+            "Was de beheerinterface open? Vervang wachtwoorden en sleutels uit de configuratie en draai de IoC-scanner van Citrix"
+          ],
+          "sources": [
+            {"label": "The Hacker News – NetScaler misbruikt", "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"},
+            {"label": "Citrix – CTX697390", "url": "https://support.citrix.com/external/article/CTX697390"}
+          ]
+        },
+        {
+          "product": "ONLYOFFICE Workspace / Community Server (zelf gehost, Linux)",
+          "cves": ["CVE-2026-142119"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een aanvaller kan zonder login opdrachten uitvoeren op een ONLYOFFICE-server die op Linux draait (ook de officiële Docker-image). CISA meldt sinds 15/12 actief misbruik; de onderzoekers vonden het lek al in oktober tijdens een echte inbraak. De score 9.8 komt van de onderzoekers, niet van ONLYOFFICE zelf.",
+          "steps": [
+            "Update naar ONLYOFFICE Workspace / Community Server 12.9.0 of hoger (Docker: onlyoffice/communityserver:12.9.0.1980 of hoger)",
+            "Was de server vanaf het internet bereikbaar? Zoek naar onbekende bestanden, web shells en uitgaande verbindingen",
+            "Wijzig wachtwoorden en sleutels die in de ONLYOFFICE-configuratie staan"
+          ],
+          "sources": [
+            {"label": "Barricade Cyber – advisory", "url": "https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/"},
+            {"label": "CISA – Known Exploited Vulnerabilities", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "Fortinet FortiWeb (webapplicatie-firewall)",
+          "cves": ["CVE-2026-142383"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via een fout in de beheerinterface kan een aanvaller zonder login handelen als beheerder. Sinds 13/12 staat er aanvalscode online, en op 14/12 paste Fortinet de lijst van getroffen versies aan. Misbruik is nog niet bevestigd.",
+          "steps": [
+            "Update naar FortiWeb 8.0.6, 7.6.10, 7.4.14 of 7.2.13 (of hoger)",
+            "Getroffen: 8.0.2–8.0.5, 7.6.5–7.6.9, 7.4.10–7.4.13 en 7.2.12",
+            "Er is geen tijdelijke oplossing: zorg dat de beheerinterface niet bereikbaar is vanaf het internet"
+          ],
+          "sources": [
+            {"label": "Fortinet – FG-IR-26-280", "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"}
+          ]
+        },
+        {
+          "product": "Windows-webservers met IIS en ASP.NET (NemesIIS-worm)",
+          "cves": ["CVE-2026-142748", "CVE-2026-105519"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw: ESET ontdekte een worm ('NemesIIS Autohunt') die zelf het internet afzoekt naar ongepatchte IIS-servers, ze besmet en verdere malware binnenhaalt. Elke ongepatchte webserver die vanaf het internet bereikbaar is, wordt dus vroeg of laat gevonden.",
+          "steps": [
+            "Installeer de .NET Framework-update van 8/12 en de Windows-noodupdate van 10/12, en herstart de server",
+            "Bewaar de IIS-logbestanden en zoek naar web shells",
+            "Vervang ASP.NET-machine keys en wachtwoorden als je een inbraak vermoedt: aanvallers stelen die om toegang te houden na het patchen"
+          ],
+          "sources": [
+            {"label": "The Hacker News – NemesIIS-worm", "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Telefoons, laptops en apps die elke medewerker gebruikt.",
+      "items": [
+        {
+          "product": "Apple iPhone, iPad en Mac (updates van 15/12)",
+          "cves": ["CVE-2026-132473", "CVE-2026-112579", "CVE-2026-125350"],
+          "score": "",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Apple dichtte 331 lekken, waaronder een lek in OpenSSH op de Mac en een lek via kwaadaardige printers (CUPS). Apple meldt geen misbruik. Let op: volgens onderzoekers lekt iOS 27.3 opnieuw je echte IP-adres als iCloud Private Relay aan staat; daarvoor is nog geen fix.",
+          "steps": [
+            "Update iPhone en iPad naar iOS/iPadOS 27.3 (oudere toestellen: 26.7.4)",
+            "Update Macs naar macOS Golden Gate 27.3, Tahoe 26.7.4 of Sequoia 15.8.4, en Safari naar 27.3",
+            "Gebruik je Private Relay voor privacy? Reken er na de update tijdelijk niet op"
+          ],
+          "sources": [
+            {"label": "SANS ISC – Apple-updates december", "url": "https://isc.sans.edu/diary/33626"},
+            {"label": "SecurityWeek – 347 lekken bij Apple", "url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/"},
+            {"label": "The Hacker News – Private Relay-lek in iOS 27.3", "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WordPress en andere webtoepassingen.",
+      "items": [
+        {
+          "product": "Front End Users (WordPress-plugin)",
+          "cves": ["CVE-2026-83529"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Zonder login kan een aanvaller andere accounts aanpassen, ook die van beheerders, en zo de website overnemen. Sinds 15/12 staat er aanvalscode online. Misbruik is niet bevestigd, en de plugin wordt weinig gebruikt.",
+          "steps": [
+            "Update Front End Users naar 3.2.36 of hoger (getroffen: 3.2.35 en ouder)",
+            "Gebruik je de plugin niet meer? Verwijder hem",
+            "Kijk de lijst van beheerders na en verwijder accounts die je niet kent"
+          ],
+          "sources": [
+            {"label": "Wordfence – Front End Users", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/front-end-only-users/front-end-users-3235-unauthenticated-privilege-escalation-via-arbitrary-user-account-modification-via-user-id-parameter"}
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {"product": "Apple iOS, iPadOS en macOS", "fix": "iOS/iPadOS 27.3 en 26.7.4, macOS Golden Gate 27.3, Tahoe 26.7.4, Sequoia 15.8.4, Safari 27.3", "url": "https://support.apple.com/en-us/100100"}
+  ]
+}

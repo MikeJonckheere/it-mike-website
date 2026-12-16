@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CVE-briefing 16/12/2026 – 6 kritiek, 4 actief misbruikt | IT-Mike</title>
+<meta name="description" content="CISA bevestigt sinds gisteren misbruik van een kritiek lek in VMware vCenter en in ONLYOFFICE Workspace; voor beide bestaat al weken een patch. Aanvallers misbruiken nu ook het NetScaler-lek waarover we maandag schreven, en een zelfverspreidende worm valt ongepatchte IIS-webservers aan. Apple dichtt"/>
+<meta name="author" content="Mike Jonckheere — IT-Mike"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://it-mike.be/cve/2026-12-16/"/>
+<link rel="icon" type="image/png" href="/media/Favicon.png"/>
+<link rel="apple-touch-icon" href="/media/Favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://it-mike.be/cve/2026-12-16/"/>
+<meta property="og:title" content="CVE-briefing 16/12/2026 – 6 kritiek, 4 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="CISA bevestigt sinds gisteren misbruik van een kritiek lek in VMware vCenter en in ONLYOFFICE Workspace; voor beide bestaat al weken een patch. Aanvallers misbruiken nu ook het NetScaler-lek waarover we maandag schreven, en een zelfverspreidende worm valt ongepatchte IIS-webservers aan. Apple dichtt"/>
+<meta property="og:locale" content="nl_BE"/>
+<meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 16/12/2026", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "nl-BE", "description": "CISA bevestigt sinds gisteren misbruik van een kritiek lek in VMware vCenter en in ONLYOFFICE Workspace; voor beide bestaat al weken een patch. Aanvallers misbruiken nu ook het NetScaler-lek waarover we maandag schreven, en een zelfverspreidende worm valt ongepatchte IIS-webservers aan. Apple dichtt", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/2026-12-16/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="stylesheet" href="/cve/cve.css"/>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Sluit menu">×</button>
+  <a href="/#diensten" class="mobile-link"><span>01</span>Diensten</a>
+  <a href="/#werkwijze" class="mobile-link"><span>02</span>Werkwijze</a>
+  <a href="/#over" class="mobile-link"><span>03</span>Over Mike</a>
+  <a href="#contact" class="mobile-link"><span>04</span>Contact</a>
+  <a href="tel:+32496797671" class="mobile-call">04 96 79 76 71</a>
+</div>
+
+<nav id="navbar" class="nav scrolled">
+  <a href="/" class="nav-brand" aria-label="IT-Mike home">
+    <img src="/media/Dog mark.png" alt="" class="nav-dog"/>
+    <span class="nav-name">MIKE JONCKHEERE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#diensten"><span class="nav-num">01</span>Diensten</a></li>
+    <li><a href="/#werkwijze"><span class="nav-num">02</span>Werkwijze</a></li>
+    <li><a href="/#over"><span class="nav-num">03</span>Over Mike</a></li>
+    <li><a href="#contact"><span class="nav-num">04</span>Contact</a></li>
+  </ul>
+  <a href="tel:+32496797671" class="nav-cta"><span class="nav-cta-dot"></span>04 96 79 76 71</a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+
+<section class="section cve-hero">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · woensdag 16 december 2026</div>
+    <h1 class="section-title">vCenter, NetScaler en ONLYOFFICE worden nu actief aangevallen, <em>en Apple bracht een grote updateronde uit.</em></h1>
+    <p class="section-sub">CISA bevestigt sinds gisteren misbruik van een kritiek lek in VMware vCenter en in ONLYOFFICE Workspace; voor beide bestaat al weken een patch. Aanvallers misbruiken nu ook het NetScaler-lek waarover we maandag schreven, en een zelfverspreidende worm valt ongepatchte IIS-webservers aan. Apple dichtte 331 lekken in iPhone, iPad en Mac.</p>
+    <div class="cve-meta"><span>Periode <strong>15/12 ochtend – 16/12 ochtend</strong></span><span>Bijgewerkt <strong>16/12/2026</strong></span><a href="#archief">Archief →</a></div>
+  </div>
+  <div class="cve-stats">
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">6</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">4</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">1</div><div class="cve-stat-label">Nieuwe fixes</div></div>
+  </div>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">5</span></a><a href="#algemeen">Algemeen <span class="cve-count">1</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">1</span></a></nav>
+</section>
+
+<section class="section cve-group reveal" id="systeembeheer">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
+    <h2 class="section-title">Firewalls, servers <em>&amp; netwerkbeheer.</em></h2>
+    <p class="section-sub">Voor wie VMware, Citrix NetScaler, FortiWeb, Windows-webservers (IIS) of een eigen ONLYOFFICE-server beheert.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">VMware vCenter Server (Broadcom)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903" target="_blank" rel="noopener">CVE-2026-123903</a></div>
+      <p class="cve-what">Nieuw: CISA meldt sinds 15/12 dat dit lek actief misbruikt wordt. Wie de beheerserver van vCenter via het netwerk kan bereiken, raakt binnen zonder wachtwoord. De patch bestaat sinds 24/11 (VMSA-2026-0011) en er is publieke aanvalscode. Details over de aanvallen zijn nog niet officieel gepubliceerd.</p>
+      <ul class="cve-steps"><li>Update vCenter 8.0 naar 8.0 U3m; vCenter in VCF/vSphere Foundation naar 9.1.2 of 9.0.2.0300; VCF 5.x naar 5.2.5</li><li>Draai je nog vCenter 7.0? Neem contact op met Broadcom-support, want er is geen gewone update</li><li>Er is geen tijdelijke oplossing: zorg dat vCenter enkel bereikbaar is vanaf een afgeschermd beheernetwerk</li><li>Kijk beheeraccounts en recente aanmeldingen na; vervang bij twijfel de wachtwoorden van vCenter en ESXi</li></ul>
+      <div class="cve-sources"><a href="https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/" target="_blank" rel="noopener">Rapid7 – CVE-2026-123903 <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – Known Exploited Vulnerabilities <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.4</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Citrix NetScaler SVM, ADC en Gateway</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110" target="_blank" rel="noopener">CVE-2026-141110</a></div>
+      <p class="cve-what">Nieuw: dit lek uit de briefing van 14/12 wordt nu misbruikt. Volgens Defused Cyber gebruikte een vermoedelijk geautomatiseerde (AI-)aanvaller publieke aanvalscode, en stal zes uur lang configuraties via de beheerinterface van de SVM.</p>
+      <ul class="cve-steps"><li>Update ADC, Gateway en SVM naar 14.1-73.64 of 13.1-64.43 (of hoger); FIPS/NDcPP 13.1 naar 13.1-37.296</li><li>Zorg dat de beheerinterface van de SVM niet bereikbaar is vanaf het internet of andere onvertrouwde netwerken</li><li>Was de beheerinterface open? Vervang wachtwoorden en sleutels uit de configuratie en draai de IoC-scanner van Citrix</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank" rel="noopener">The Hacker News – NetScaler misbruikt <span aria-hidden="true">↗</span></a><a href="https://support.citrix.com/external/article/CTX697390" target="_blank" rel="noopener">Citrix – CTX697390 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">ONLYOFFICE Workspace / Community Server (zelf gehost, Linux)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142119" target="_blank" rel="noopener">CVE-2026-142119</a></div>
+      <p class="cve-what">Een aanvaller kan zonder login opdrachten uitvoeren op een ONLYOFFICE-server die op Linux draait (ook de officiële Docker-image). CISA meldt sinds 15/12 actief misbruik; de onderzoekers vonden het lek al in oktober tijdens een echte inbraak. De score 9.8 komt van de onderzoekers, niet van ONLYOFFICE zelf.</p>
+      <ul class="cve-steps"><li>Update naar ONLYOFFICE Workspace / Community Server 12.9.0 of hoger (Docker: onlyoffice/communityserver:12.9.0.1980 of hoger)</li><li>Was de server vanaf het internet bereikbaar? Zoek naar onbekende bestanden, web shells en uitgaande verbindingen</li><li>Wijzig wachtwoorden en sleutels die in de ONLYOFFICE-configuratie staan</li></ul>
+      <div class="cve-sources"><a href="https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/" target="_blank" rel="noopener">Barricade Cyber – advisory <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – Known Exploited Vulnerabilities <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Fortinet FortiWeb (webapplicatie-firewall)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383" target="_blank" rel="noopener">CVE-2026-142383</a></div>
+      <p class="cve-what">Via een fout in de beheerinterface kan een aanvaller zonder login handelen als beheerder. Sinds 13/12 staat er aanvalscode online, en op 14/12 paste Fortinet de lijst van getroffen versies aan. Misbruik is nog niet bevestigd.</p>
+      <ul class="cve-steps"><li>Update naar FortiWeb 8.0.6, 7.6.10, 7.4.14 of 7.2.13 (of hoger)</li><li>Getroffen: 8.0.2–8.0.5, 7.6.5–7.6.9, 7.4.10–7.4.13 en 7.2.12</li><li>Er is geen tijdelijke oplossing: zorg dat de beheerinterface niet bereikbaar is vanaf het internet</li></ul>
+      <div class="cve-sources"><a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-280" target="_blank" rel="noopener">Fortinet – FG-IR-26-280 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Windows-webservers met IIS en ASP.NET (NemesIIS-worm)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener">CVE-2026-142748</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener">CVE-2026-105519</a></div>
+      <p class="cve-what">Nieuw: ESET ontdekte een worm (&#x27;NemesIIS Autohunt&#x27;) die zelf het internet afzoekt naar ongepatchte IIS-servers, ze besmet en verdere malware binnenhaalt. Elke ongepatchte webserver die vanaf het internet bereikbaar is, wordt dus vroeg of laat gevonden.</p>
+      <ul class="cve-steps"><li>Installeer de .NET Framework-update van 8/12 en de Windows-noodupdate van 10/12, en herstart de server</li><li>Bewaar de IIS-logbestanden en zoek naar web shells</li><li>Vervang ASP.NET-machine keys en wachtwoorden als je een inbraak vermoedt: aanvallers stelen die om toegang te houden na het patchen</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener">The Hacker News – NemesIIS-worm <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="algemeen">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 02</span>Algemeen</div>
+    <h2 class="section-title">Voor <em>iedereen.</em></h2>
+    <p class="section-sub">Telefoons, laptops en apps die elke medewerker gebruikt.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        
+      </div>
+      <h3 class="cve-title">Apple iPhone, iPad en Mac (updates van 15/12)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132473" target="_blank" rel="noopener">CVE-2026-132473</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112579" target="_blank" rel="noopener">CVE-2026-112579</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125350" target="_blank" rel="noopener">CVE-2026-125350</a></div>
+      <p class="cve-what">Apple dichtte 331 lekken, waaronder een lek in OpenSSH op de Mac en een lek via kwaadaardige printers (CUPS). Apple meldt geen misbruik. Let op: volgens onderzoekers lekt iOS 27.3 opnieuw je echte IP-adres als iCloud Private Relay aan staat; daarvoor is nog geen fix.</p>
+      <ul class="cve-steps"><li>Update iPhone en iPad naar iOS/iPadOS 27.3 (oudere toestellen: 26.7.4)</li><li>Update Macs naar macOS Golden Gate 27.3, Tahoe 26.7.4 of Sequoia 15.8.4, en Safari naar 27.3</li><li>Gebruik je Private Relay voor privacy? Reken er na de update tijdelijk niet op</li></ul>
+      <div class="cve-sources"><a href="https://isc.sans.edu/diary/33626" target="_blank" rel="noopener">SANS ISC – Apple-updates december <span aria-hidden="true">↗</span></a><a href="https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/" target="_blank" rel="noopener">SecurityWeek – 347 lekken bij Apple <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html" target="_blank" rel="noopener">The Hacker News – Private Relay-lek in iOS 27.3 <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="cameras">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 03</span>Camera&#x27;s &amp; toegang</div>
+    <h2 class="section-title">Camera&#x27;s &amp; <em>toegangscontrole.</em></h2>
+    <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
+  </div>
+  
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen.</p>
+</section>
+<section class="section cve-group reveal" id="websites">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 04</span>Websites &amp; webshops</div>
+    <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
+    <p class="section-sub">WordPress en andere webtoepassingen.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Front End Users (WordPress-plugin)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-83529" target="_blank" rel="noopener">CVE-2026-83529</a></div>
+      <p class="cve-what">Zonder login kan een aanvaller andere accounts aanpassen, ook die van beheerders, en zo de website overnemen. Sinds 15/12 staat er aanvalscode online. Misbruik is niet bevestigd, en de plugin wordt weinig gebruikt.</p>
+      <ul class="cve-steps"><li>Update Front End Users naar 3.2.36 of hoger (getroffen: 3.2.35 en ouder)</li><li>Gebruik je de plugin niet meer? Verwijder hem</li><li>Kijk de lijst van beheerders na en verwijder accounts die je niet kent</li></ul>
+      <div class="cve-sources"><a href="https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/front-end-only-users/front-end-users-3235-unauthenticated-privilege-escalation-via-arbitrary-user-account-modification-via-user-id-parameter" target="_blank" rel="noopener">Wordfence – Front End Users <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+
+<section class="section cve-fixed reveal" id="opgelost">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ FIX</span>Opgelost</div>
+    <h2 class="section-title">Nieuwe <em>patches.</em></h2>
+    <p class="section-sub">Updates die sinds de vorige briefing verschenen.</p>
+  </div>
+  <div class="cve-fixed-list">
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Apple iOS, iPadOS en macOS</span>
+      <span class="cve-fixed-ver">iOS/iPadOS 27.3 en 26.7.4, macOS Golden Gate 27.3, Tahoe 26.7.4, Sequoia 15.8.4, Safari 27.3</span>
+      <a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div></div>
+</section>
+
+<section class="section reveal" id="archief">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
+    <h2 class="section-title">Eerder <em>gemeld.</em></h2>
+  </div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-16/" aria-current="page">16/12/2026</a><a href="/cve/2026-12-15/">15/12/2026</a><a href="/cve/2026-12-14/">14/12/2026</a><a href="/cve/2026-12-11/">11/12/2026</a><a href="/cve/2026-12-10/">10/12/2026</a><a href="/cve/2026-12-09/">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+</section>
+
+<section class="section wb-contact reveal" id="contact">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ CONTACT</span>Hulp nodig?</div>
+    <h2 class="section-title">Geen tijd om <em>te patchen?</em></h2>
+    <p class="section-sub">Ik volg dit dagelijks op voor kmo's en lokale besturen in West-Vlaanderen. Bel of mail, dan bekijken we samen wat er bij u moet gebeuren.</p>
+  </div>
+  <div class="wb-contact-actions">
+    <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2016/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+  </div>
+</section>
+
+<p class="cve-disclaimer">Deze briefing wordt automatisch samengesteld uit publieke bronnen (CCB, CISA, NVD, advisories van leveranciers en vakpers), met een link naar elke bron. Ze is informatief en zonder garantie: controleer versienummers en stappen altijd bij de leverancier voordat u updates uitrolt.</p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-brand">
+      <img src="/media/Dog mark.png" alt="IT-Mike" class="footer-dog"/>
+      <span class="footer-name">MIKE JONCKHEERE</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 IT-Mike — Mike Jonckheere — Ardooie</span>
+      <span class="footer-sep">·</span>
+      <a href="https://mjon.be">→ MJON.be</a>
+    </div>
+  </div>
+  <div class="footer-areas">
+    <span>Actief in:</span>
+    <a href="/ardooie/">Ardooie</a> ·
+    <a href="/lichtervelde/">Lichtervelde</a> ·
+    <a href="/pittem/">Pittem</a> ·
+    <a href="/izegem/">Izegem</a> ·
+    <a href="/roeselare/">Roeselare</a>
+    <span>· en de ruime regio</span>
+  </div>
+  <div class="footer-bar">
+    <address class="footer-address">
+      <strong>IT-Mike</strong> · Mike Jonckheere · Ardooie, 8850 West-Vlaanderen · België ·
+      <a href="tel:+32496797671">+32 496 79 76 71</a> ·
+      <a href="mailto:mike@it-mike.be">mike@it-mike.be</a>
+    </address>
+    <span>🔒 Geen cookies · GDPR-conform via Cloudflare Web Analytics · BTW BE0780.671.242</span>
+  </div>
+</footer>
+
+<script>
+var mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('navBurger').addEventListener('click', function() { mobileMenu.classList.add('open'); });
+document.getElementById('mobileClose').addEventListener('click', function() { mobileMenu.classList.remove('open'); });
+document.querySelectorAll('.mobile-link').forEach(function(l) { l.addEventListener('click', function() { mobileMenu.classList.remove('open'); }); });
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+}
+</script>
+</body>
+</html>
