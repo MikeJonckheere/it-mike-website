@@ -1,0 +1,302 @@
+{
+  "date": "2026-12-17",
+  "period": "16/12 ochtend – 17/12 ochtend",
+  "headline": "Cisco-firewalls en FortiWeb worden actief aangevallen,",
+  "headline_em": "en CISA voegde 22 misbruikte lekken toe aan zijn lijst.",
+  "summary": "Cisco meldt een lek met de maximale score 10.0 in de VPN van ASA- en FTD-firewalls dat al sinds november misbruikt wordt. Het FortiWeb-lek waarover we schreven, wordt nu gebruikt om verborgen beheerdersaccounts aan te maken die een update overleven. CISA bevestigt ook misbruik van onder meer het IIS2Bleed-lek in Windows, de Veeam Service Provider Console, oudere Zyxel-firewalls en FileMaker Server.",
+  "stats": {
+    "critical": 11,
+    "exploited": 9,
+    "fixes": 4
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Firewalls, servers",
+      "title_em": "& netwerkbeheer.",
+      "sub": "Voor wie Cisco-, Fortinet- of Zyxel-firewalls, Windows-webservers, Veeam, SAP, Oracle, GitLab, FileMaker of Linux-servers beheert.",
+      "items": [
+        {
+          "product": "Cisco Secure Firewall ASA en FTD (VPN)",
+          "cves": ["CVE-2026-131524"],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Staat de SSL VPN of de IKEv2-VPN voor externe medewerkers aan, dan kan een aanvaller zonder login de firewall volledig overnemen of laten crashen. Cisco weet sinds november van misbruik; wie aanvalt en hoeveel organisaties getroffen zijn, is niet bekend. Er is geen tijdelijke oplossing.",
+          "steps": [
+            "Update ASA 9.20 naar 9.20.4.54, 9.22 naar 9.22.3.50 en 9.24 naar 9.24.10.3; ASA 9.18 of ouder en 9.23: stap over naar een versie met fix",
+            "FTD: installeer hotfix 7.4.12-HZ-3, 7.6.10-ES-1 of 10.1.1-E-1 (Secure Firewall 200: 10.1.1-F-2); FTD 7.2 of ouder, 7.7 en 10.0: stap over naar een versie met fix",
+            "Controleer je exacte versie met de Cisco Software Checker",
+            "Stond de VPN open terwijl de firewall ongepatcht was? Laat het toestel nakijken op een inbraak: een update verwijdert een aanvaller niet"
+          ],
+          "sources": [
+            {"label": "Cisco – advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV", "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"},
+            {"label": "The Hacker News – Cisco ASA/FTD misbruikt", "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"},
+            {"label": "BleepingComputer – Cisco ASA/FTD", "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/"}
+          ]
+        },
+        {
+          "product": "Fortinet FortiWeb (webapplicatie-firewall)",
+          "cves": ["CVE-2026-142383"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw: dit lek uit de briefing van 16/12 wordt sinds 15/12 misbruikt. Aanvallers maken stiekem beheerdersaccounts aan, stelen de configuratie en wachtwoorden en proberen de interne toepassingen achter de FortiWeb te bereiken. Die accounts blijven bestaan na de update.",
+          "steps": [
+            "Update naar FortiWeb 8.0.6, 7.6.10, 7.4.14 of 7.2.13 (of hoger)",
+            "Kijk de lijst van beheerders na en verwijder onbekende accounts (bv. test_admin, wafadmin, sys_admin of willekeurige namen zoals e74392a7)",
+            "Haal de beheerinterface van het internet",
+            "Vond je sporen? Vervang alle wachtwoorden en sleutels uit de FortiWeb-configuratie en kijk de servers erachter na"
+          ],
+          "sources": [
+            {"label": "The Hacker News – FortiWeb misbruikt", "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"},
+            {"label": "Fortinet – FG-IR-26-280", "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"}
+          ]
+        },
+        {
+          "product": "Windows HTTP.sys op IIS-webservers (IIS2Bleed)",
+          "cves": ["CVE-2026-145705"],
+          "score": "7.5",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw: CISA meldt sinds 16/12 dat dit lek uit de briefing van 11/12 actief misbruikt wordt. Via HTTP/2 of HTTP/3 kan een aanvaller zonder login geheugen uitlezen, soms met geheime sleutels uit web.config. Hoe de aanvallen verlopen, is nog niet gepubliceerd.",
+          "steps": [
+            "Installeer de Windows-update van december (of de noodupdate van 10/12) en herstart de server",
+            "Kun je niet meteen patchen? Schakel HTTP/2 en HTTP/3 uit in HTTP.sys",
+            "Was de server ongepatcht online? Vervang de machineKey en de wachtwoorden in web.config"
+          ],
+          "sources": [
+            {"label": "CISA – 22 misbruikte lekken toegevoegd (16/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"},
+            {"label": "BleepingComputer – IIS2Bleed", "url": "https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce"}
+          ]
+        },
+        {
+          "product": "Veeam Service Provider Console",
+          "cves": ["CVE-2026-58073", "CVE-2026-58072"],
+          "score": "9.5",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuw: na het Canadese Cyber Centre (briefing van 7/12) bevestigt nu ook CISA dat deze lekken misbruikt worden. Het gaat om de console die IT-partners gebruiken om back-ups van klanten te beheren; Veeam Backup & Replication zelf is niet getroffen.",
+          "steps": [
+            "Update naar Veeam Service Provider Console 9.3.0.35057 of hoger (9.2.1.33875 en ouder is kwetsbaar)",
+            "Maak de console niet rechtstreeks bereikbaar vanaf het internet",
+            "Laat je back-ups beheren door een IT-partner? Vraag of hun console bijgewerkt is"
+          ],
+          "sources": [
+            {"label": "Veeam – KB4893", "url": "https://www.veeam.com/kb4893"},
+            {"label": "CISA – 22 misbruikte lekken toegevoegd (16/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "Zyxel-firewalls USG/ZyWALL, USG FLEX, ATP en VPN (oudere firmware)",
+          "cves": ["CVE-2022-0342"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een lek uit 2022 waarmee een aanvaller zonder wachtwoord beheerder wordt op de firewall, staat sinds 16/12 op de CISA-lijst van misbruikte lekken. Firewalls die nooit een firmware-update kregen, lopen dus nu risico.",
+          "steps": [
+            "Kijk de firmwareversie na: getroffen zijn USG/ZyWALL 4.20–4.70, USG FLEX 4.50–5.20, ATP 4.32–5.20 en VPN 4.30–5.20",
+            "Update minstens naar ZLD 4.71 (USG/ZyWALL), 5.21 Patch 1 (USG FLEX en ATP) of 5.21 (VPN), maar liefst naar de nieuwste firmware",
+            "Toestel zonder updates meer? Vervang het, en laat de beheerinterface niet openstaan op het internet"
+          ],
+          "sources": [
+            {"label": "Zyxel – advisory authentication bypass", "url": "https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls"},
+            {"label": "CISA – 22 misbruikte lekken toegevoegd (16/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "Claris FileMaker Server",
+          "cves": ["CVE-2026-86934"],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een aanvaller kan zonder login de toegangsrechten omzeilen op FileMaker Server, de databank achter veel maatwerktoepassingen. De patch bestaat sinds september; CISA meldt sinds 16/12 misbruik. Details over de aanvallen zijn niet bekend.",
+          "steps": [
+            "Update naar FileMaker Server 26.0.3 of hoger (die versie dicht ook een tweede kritiek lek)",
+            "Maak FileMaker Server niet rechtstreeks bereikbaar vanaf het internet; gebruik VPN",
+            "Kijk na of er onbekende accounts of wijzigingen in de databanken zijn"
+          ],
+          "sources": [
+            {"label": "Action1 – CVE-2026-86934", "url": "https://www.action1.com/vulnerabilities/cve-2026-86934/"},
+            {"label": "CISA – 22 misbruikte lekken toegevoegd (16/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "SAP NetWeaver AS ABAP (aanmelden via SAML)",
+          "cves": ["CVE-2026-120017"],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Staat aanmelden via SAML aan, dan kan een aanvaller zich met een vervalst bewijs aanmelden als elke gebruiker, ook beheerders. Onapsis ziet sinds de tweede week van december geautomatiseerde aanvallen; SAP bracht de fix in november uit.",
+          "steps": [
+            "Installeer de SAP-patch van november 2026 voor deze CVE",
+            "Gebruik je geen SAML-login? Schakel het uit als aanmeldmethode",
+            "Kijk aanmeldingen van DDIC, SAP* en andere beheerders na, en zoek naar nieuwe gebruikers of rolwijzigingen"
+          ],
+          "sources": [
+            {"label": "The Hacker News – SAP NetWeaver misbruikt", "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"}
+          ]
+        },
+        {
+          "product": "Oracle Database (Oracle24Shell)",
+          "cves": ["CVE-2026-127507"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een 24 jaar oud lek in de XML DB-component laat een aanvaller zonder login opdrachten uitvoeren op de databankserver. Opgelost in de Oracle-update van december; misbruik is niet bekend.",
+          "steps": [
+            "Update 19c naar 19.33 of hoger, 23ai naar 23.26.4 of hoger; 21c: installeer de december-update (CPU)",
+            "Laat de listener (poort 1521) alleen toe vanaf vertrouwde toestellen",
+            "Blokkeer het HTTP-pad van XML DB als geen enkele toepassing het gebruikt"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Oracle24Shell", "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html"},
+            {"label": "SecurityWeek – Oracle-update december", "url": "https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/"}
+          ]
+        },
+        {
+          "product": "GitLab (zelf gehost) via ExifTool",
+          "cves": ["CVE-2026-151084"],
+          "score": "",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een speciaal gemaakte afbeelding kan via de ingebouwde ExifTool code laten uitvoeren op een eigen GitLab-server. GitLab noemt het kritiek maar gaf geen score; misbruik is niet gemeld. GitLab.com is al beschermd.",
+          "steps": [
+            "Update GitLab CE/EE naar 19.6.4, 19.5.11 of 19.4.13 (getroffen: 18.7.0 en hoger)",
+            "Zelf gecompileerde installatie? Zorg ook voor ExifTool 13.68 of hoger"
+          ],
+          "sources": [
+            {"label": "The Hacker News – GitLab ExifTool", "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html"}
+          ]
+        },
+        {
+          "product": "Linux-kernel (kTLS, 'Dirty Wrap')",
+          "cves": ["CVE-2026-145930"],
+          "score": "7.8",
+          "severity": "high",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Een gewone gebruiker op een Linux-server kan root worden, op Ubuntu soms zelfs vanuit een Docker-container. Er is publieke aanvalscode, maar geen gemeld misbruik. Niet elke distributie heeft al een vaste kernel.",
+          "steps": [
+            "Installeer een vaste kernel zodra je distributie die levert (upstream: 6.1.195, 6.6.165, 6.12.122, 6.18.68 of 7.3.9)",
+            "Nog geen update? Blokkeer de tls-module: 'echo \"install tls /bin/false\" > /etc/modprobe.d/dirtywrap.conf' en 'modprobe -r bonding tls'",
+            "Let op: dat schakelt kernel-TLS uit voor programma's die het gebruiken"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Dirty Wrap", "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Telefoons, laptops en apps die elke medewerker gebruikt.",
+      "items": [
+        {
+          "product": "Oudere iPhones, iPads, Macs en Chrome-versies",
+          "cves": ["CVE-2022-26771", "CVE-2022-32793", "CVE-2024-3157"],
+          "score": "",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "CISA zette op 16/12 twee Apple-lekken uit 2022 en een Chrome-lek uit 2024 op de lijst van misbruikte lekken. Wie zijn toestellen bijwerkt, is al lang beschermd; het risico zit bij toestellen die geen updates meer krijgen.",
+          "steps": [
+            "Controleer of iPhones, iPads en Macs de nieuwste beschikbare update hebben",
+            "Laat Chrome en Edge automatisch updaten en herstart de browser",
+            "Krijgt een toestel geen updates meer? Vervang het of gebruik het niet meer voor werk"
+          ],
+          "sources": [
+            {"label": "CISA – 22 misbruikte lekken toegevoegd (16/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WordPress en andere webtoepassingen.",
+      "items": [
+        {
+          "product": "User Frontend van weDevs (WordPress-plugin)",
+          "cves": ["CVE-2026-135648"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Bij het registreren via het formulier kan een aanvaller zich zonder login beheerdersrechten geven en zo de website overnemen. Er staat aanvalscode online; misbruik is niet bevestigd.",
+          "steps": [
+            "Update User Frontend naar 4.3.16 of hoger (getroffen: 4.3.15 en ouder)",
+            "Kijk de lijst van beheerders na en verwijder accounts die je niet kent"
+          ],
+          "sources": [
+            {"label": "Wordfence – User Frontend", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e0fd46fc-db45-4f45-8651-6215a28b25d7"}
+          ]
+        },
+        {
+          "product": "VikAppointments (WordPress-plugin voor afspraken)",
+          "cves": ["CVE-2026-125284"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Zonder login kan een aanvaller bestanden uploaden en zo code uitvoeren op de webserver, als de standaardinstelling voor bewerkbare velden aan staat. Misbruik is niet gemeld.",
+          "steps": [
+            "Update VikAppointments naar 1.2.24 of hoger",
+            "Gebruik je de plugin niet meer? Verwijder hem"
+          ],
+          "sources": [
+            {"label": "Wordfence – VikAppointments", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/8bf66056-1aab-474f-9f82-8cc75ca29381"}
+          ]
+        },
+        {
+          "product": "Next.js (webframework, npm)",
+          "cves": ["CVE-2025-29927"],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een lek uit maart 2025 waarmee een aanvaller de login-controle in de middleware van een Next.js-site kan omzeilen, staat sinds 16/12 op de CISA-lijst van misbruikte lekken. Oudere, nooit bijgewerkte sites lopen risico.",
+          "steps": [
+            "Update Next.js naar 15.2.3, 14.2.25, 13.5.9 of 12.3.5 (of hoger) en bouw de site opnieuw",
+            "Kun je niet meteen updaten? Laat je proxy of hosting de header 'x-middleware-subrequest' van buitenaf blokkeren",
+            "Sites op Vercel of Netlify zijn volgens Vercel niet getroffen"
+          ],
+          "sources": [
+            {"label": "Vercel – GHSA-f82v-jwr5-mffw", "url": "https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw"},
+            {"label": "CISA – 22 misbruikte lekken toegevoegd (16/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"}
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {"product": "Cisco ASA en FTD", "fix": "ASA 9.20.4.54, 9.22.3.50, 9.24.10.3; FTD-hotfixes 7.4.12-HZ-3, 7.6.10-ES-1, 10.1.1-E-1/F-2", "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"},
+    {"product": "Oracle (Critical Security Patch Update december)", "fix": "Database 19.33, 23.26.4 en de december-CPU voor 21c, plus honderden andere Oracle-fixes", "url": "https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/"},
+    {"product": "GitLab CE/EE", "fix": "19.6.4, 19.5.11, 19.4.13", "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html"},
+    {"product": "Linux-kernel (Dirty Wrap)", "fix": "6.1.195, 6.6.165, 6.12.122, 6.18.68, 7.3.9", "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"}
+  ]
+}

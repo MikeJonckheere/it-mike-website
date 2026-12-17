@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CVE-briefing 17/12/2026 – 11 kritiek, 9 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Cisco meldt een lek met de maximale score 10.0 in de VPN van ASA- en FTD-firewalls dat al sinds november misbruikt wordt. Het FortiWeb-lek waarover we schreven, wordt nu gebruikt om verborgen beheerdersaccounts aan te maken die een update overleven. CISA bevestigt ook misbruik van onder meer het IIS"/>
+<meta name="author" content="Mike Jonckheere — IT-Mike"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://it-mike.be/cve/2026-12-17/"/>
+<link rel="icon" type="image/png" href="/media/Favicon.png"/>
+<link rel="apple-touch-icon" href="/media/Favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://it-mike.be/cve/2026-12-17/"/>
+<meta property="og:title" content="CVE-briefing 17/12/2026 – 11 kritiek, 9 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Cisco meldt een lek met de maximale score 10.0 in de VPN van ASA- en FTD-firewalls dat al sinds november misbruikt wordt. Het FortiWeb-lek waarover we schreven, wordt nu gebruikt om verborgen beheerdersaccounts aan te maken die een update overleven. CISA bevestigt ook misbruik van onder meer het IIS"/>
+<meta property="og:locale" content="nl_BE"/>
+<meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 17/12/2026", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "nl-BE", "description": "Cisco meldt een lek met de maximale score 10.0 in de VPN van ASA- en FTD-firewalls dat al sinds november misbruikt wordt. Het FortiWeb-lek waarover we schreven, wordt nu gebruikt om verborgen beheerdersaccounts aan te maken die een update overleven. CISA bevestigt ook misbruik van onder meer het IIS", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/2026-12-17/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="stylesheet" href="/cve/cve.css"/>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Sluit menu">×</button>
+  <a href="/#diensten" class="mobile-link"><span>01</span>Diensten</a>
+  <a href="/#werkwijze" class="mobile-link"><span>02</span>Werkwijze</a>
+  <a href="/#over" class="mobile-link"><span>03</span>Over Mike</a>
+  <a href="#contact" class="mobile-link"><span>04</span>Contact</a>
+  <a href="tel:+32496797671" class="mobile-call">04 96 79 76 71</a>
+</div>
+
+<nav id="navbar" class="nav scrolled">
+  <a href="/" class="nav-brand" aria-label="IT-Mike home">
+    <img src="/media/Dog mark.png" alt="" class="nav-dog"/>
+    <span class="nav-name">MIKE JONCKHEERE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#diensten"><span class="nav-num">01</span>Diensten</a></li>
+    <li><a href="/#werkwijze"><span class="nav-num">02</span>Werkwijze</a></li>
+    <li><a href="/#over"><span class="nav-num">03</span>Over Mike</a></li>
+    <li><a href="#contact"><span class="nav-num">04</span>Contact</a></li>
+  </ul>
+  <a href="tel:+32496797671" class="nav-cta"><span class="nav-cta-dot"></span>04 96 79 76 71</a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+
+<section class="section cve-hero">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · donderdag 17 december 2026</div>
+    <h1 class="section-title">Cisco-firewalls en FortiWeb worden actief aangevallen, <em>en CISA voegde 22 misbruikte lekken toe aan zijn lijst.</em></h1>
+    <p class="section-sub">Cisco meldt een lek met de maximale score 10.0 in de VPN van ASA- en FTD-firewalls dat al sinds november misbruikt wordt. Het FortiWeb-lek waarover we schreven, wordt nu gebruikt om verborgen beheerdersaccounts aan te maken die een update overleven. CISA bevestigt ook misbruik van onder meer het IIS2Bleed-lek in Windows, de Veeam Service Provider Console, oudere Zyxel-firewalls en FileMaker Server.</p>
+    <div class="cve-meta"><span>Periode <strong>16/12 ochtend – 17/12 ochtend</strong></span><span>Bijgewerkt <strong>17/12/2026</strong></span><a href="#archief">Archief →</a></div>
+  </div>
+  <div class="cve-stats">
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">11</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">9</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">4</div><div class="cve-stat-label">Nieuwe fixes</div></div>
+  </div>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">10</span></a><a href="#algemeen">Algemeen <span class="cve-count">1</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">3</span></a></nav>
+</section>
+
+<section class="section cve-group reveal" id="systeembeheer">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
+    <h2 class="section-title">Firewalls, servers <em>&amp; netwerkbeheer.</em></h2>
+    <p class="section-sub">Voor wie Cisco-, Fortinet- of Zyxel-firewalls, Windows-webservers, Veeam, SAP, Oracle, GitLab, FileMaker of Linux-servers beheert.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Cisco Secure Firewall ASA en FTD (VPN)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524" target="_blank" rel="noopener">CVE-2026-131524</a></div>
+      <p class="cve-what">Staat de SSL VPN of de IKEv2-VPN voor externe medewerkers aan, dan kan een aanvaller zonder login de firewall volledig overnemen of laten crashen. Cisco weet sinds november van misbruik; wie aanvalt en hoeveel organisaties getroffen zijn, is niet bekend. Er is geen tijdelijke oplossing.</p>
+      <ul class="cve-steps"><li>Update ASA 9.20 naar 9.20.4.54, 9.22 naar 9.22.3.50 en 9.24 naar 9.24.10.3; ASA 9.18 of ouder en 9.23: stap over naar een versie met fix</li><li>FTD: installeer hotfix 7.4.12-HZ-3, 7.6.10-ES-1 of 10.1.1-E-1 (Secure Firewall 200: 10.1.1-F-2); FTD 7.2 of ouder, 7.7 en 10.0: stap over naar een versie met fix</li><li>Controleer je exacte versie met de Cisco Software Checker</li><li>Stond de VPN open terwijl de firewall ongepatcht was? Laat het toestel nakijken op een inbraak: een update verwijdert een aanvaller niet</li></ul>
+      <div class="cve-sources"><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" target="_blank" rel="noopener">Cisco – advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" target="_blank" rel="noopener">The Hacker News – Cisco ASA/FTD misbruikt <span aria-hidden="true">↗</span></a><a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer – Cisco ASA/FTD <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Fortinet FortiWeb (webapplicatie-firewall)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383" target="_blank" rel="noopener">CVE-2026-142383</a></div>
+      <p class="cve-what">Nieuw: dit lek uit de briefing van 16/12 wordt sinds 15/12 misbruikt. Aanvallers maken stiekem beheerdersaccounts aan, stelen de configuratie en wachtwoorden en proberen de interne toepassingen achter de FortiWeb te bereiken. Die accounts blijven bestaan na de update.</p>
+      <ul class="cve-steps"><li>Update naar FortiWeb 8.0.6, 7.6.10, 7.4.14 of 7.2.13 (of hoger)</li><li>Kijk de lijst van beheerders na en verwijder onbekende accounts (bv. test_admin, wafadmin, sys_admin of willekeurige namen zoals e74392a7)</li><li>Haal de beheerinterface van het internet</li><li>Vond je sporen? Vervang alle wachtwoorden en sleutels uit de FortiWeb-configuratie en kijk de servers erachter na</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html" target="_blank" rel="noopener">The Hacker News – FortiWeb misbruikt <span aria-hidden="true">↗</span></a><a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-280" target="_blank" rel="noopener">Fortinet – FG-IR-26-280 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">7.5</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Windows HTTP.sys op IIS-webservers (IIS2Bleed)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705" target="_blank" rel="noopener">CVE-2026-145705</a></div>
+      <p class="cve-what">Nieuw: CISA meldt sinds 16/12 dat dit lek uit de briefing van 11/12 actief misbruikt wordt. Via HTTP/2 of HTTP/3 kan een aanvaller zonder login geheugen uitlezen, soms met geheime sleutels uit web.config. Hoe de aanvallen verlopen, is nog niet gepubliceerd.</p>
+      <ul class="cve-steps"><li>Installeer de Windows-update van december (of de noodupdate van 10/12) en herstart de server</li><li>Kun je niet meteen patchen? Schakel HTTP/2 en HTTP/3 uit in HTTP.sys</li><li>Was de server ongepatcht online? Vervang de machineKey en de wachtwoorden in web.config</li></ul>
+      <div class="cve-sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – 22 misbruikte lekken toegevoegd (16/12) <span aria-hidden="true">↗</span></a><a href="https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce" target="_blank" rel="noopener">BleepingComputer – IIS2Bleed <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.5</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Veeam Service Provider Console</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener">CVE-2026-58073</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58072" target="_blank" rel="noopener">CVE-2026-58072</a></div>
+      <p class="cve-what">Nieuw: na het Canadese Cyber Centre (briefing van 7/12) bevestigt nu ook CISA dat deze lekken misbruikt worden. Het gaat om de console die IT-partners gebruiken om back-ups van klanten te beheren; Veeam Backup &amp; Replication zelf is niet getroffen.</p>
+      <ul class="cve-steps"><li>Update naar Veeam Service Provider Console 9.3.0.35057 of hoger (9.2.1.33875 en ouder is kwetsbaar)</li><li>Maak de console niet rechtstreeks bereikbaar vanaf het internet</li><li>Laat je back-ups beheren door een IT-partner? Vraag of hun console bijgewerkt is</li></ul>
+      <div class="cve-sources"><a href="https://www.veeam.com/kb4893" target="_blank" rel="noopener">Veeam – KB4893 <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – 22 misbruikte lekken toegevoegd (16/12) <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Zyxel-firewalls USG/ZyWALL, USG FLEX, ATP en VPN (oudere firmware)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-0342" target="_blank" rel="noopener">CVE-2022-0342</a></div>
+      <p class="cve-what">Een lek uit 2022 waarmee een aanvaller zonder wachtwoord beheerder wordt op de firewall, staat sinds 16/12 op de CISA-lijst van misbruikte lekken. Firewalls die nooit een firmware-update kregen, lopen dus nu risico.</p>
+      <ul class="cve-steps"><li>Kijk de firmwareversie na: getroffen zijn USG/ZyWALL 4.20–4.70, USG FLEX 4.50–5.20, ATP 4.32–5.20 en VPN 4.30–5.20</li><li>Update minstens naar ZLD 4.71 (USG/ZyWALL), 5.21 Patch 1 (USG FLEX en ATP) of 5.21 (VPN), maar liefst naar de nieuwste firmware</li><li>Toestel zonder updates meer? Vervang het, en laat de beheerinterface niet openstaan op het internet</li></ul>
+      <div class="cve-sources"><a href="https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls" target="_blank" rel="noopener">Zyxel – advisory authentication bypass <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – 22 misbruikte lekken toegevoegd (16/12) <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.1</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Claris FileMaker Server</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86934" target="_blank" rel="noopener">CVE-2026-86934</a></div>
+      <p class="cve-what">Een aanvaller kan zonder login de toegangsrechten omzeilen op FileMaker Server, de databank achter veel maatwerktoepassingen. De patch bestaat sinds september; CISA meldt sinds 16/12 misbruik. Details over de aanvallen zijn niet bekend.</p>
+      <ul class="cve-steps"><li>Update naar FileMaker Server 26.0.3 of hoger (die versie dicht ook een tweede kritiek lek)</li><li>Maak FileMaker Server niet rechtstreeks bereikbaar vanaf het internet; gebruik VPN</li><li>Kijk na of er onbekende accounts of wijzigingen in de databanken zijn</li></ul>
+      <div class="cve-sources"><a href="https://www.action1.com/vulnerabilities/cve-2026-86934/" target="_blank" rel="noopener">Action1 – CVE-2026-86934 <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – 22 misbruikte lekken toegevoegd (16/12) <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">SAP NetWeaver AS ABAP (aanmelden via SAML)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120017" target="_blank" rel="noopener">CVE-2026-120017</a></div>
+      <p class="cve-what">Staat aanmelden via SAML aan, dan kan een aanvaller zich met een vervalst bewijs aanmelden als elke gebruiker, ook beheerders. Onapsis ziet sinds de tweede week van december geautomatiseerde aanvallen; SAP bracht de fix in november uit.</p>
+      <ul class="cve-steps"><li>Installeer de SAP-patch van november 2026 voor deze CVE</li><li>Gebruik je geen SAML-login? Schakel het uit als aanmeldmethode</li><li>Kijk aanmeldingen van DDIC, SAP* en andere beheerders na, en zoek naar nieuwe gebruikers of rolwijzigingen</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener">The Hacker News – SAP NetWeaver misbruikt <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Oracle Database (Oracle24Shell)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127507" target="_blank" rel="noopener">CVE-2026-127507</a></div>
+      <p class="cve-what">Een 24 jaar oud lek in de XML DB-component laat een aanvaller zonder login opdrachten uitvoeren op de databankserver. Opgelost in de Oracle-update van december; misbruik is niet bekend.</p>
+      <ul class="cve-steps"><li>Update 19c naar 19.33 of hoger, 23ai naar 23.26.4 of hoger; 21c: installeer de december-update (CPU)</li><li>Laat de listener (poort 1521) alleen toe vanaf vertrouwde toestellen</li><li>Blokkeer het HTTP-pad van XML DB als geen enkele toepassing het gebruikt</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener">The Hacker News – Oracle24Shell <span aria-hidden="true">↗</span></a><a href="https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/" target="_blank" rel="noopener">SecurityWeek – Oracle-update december <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        
+      </div>
+      <h3 class="cve-title">GitLab (zelf gehost) via ExifTool</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151084" target="_blank" rel="noopener">CVE-2026-151084</a></div>
+      <p class="cve-what">Een speciaal gemaakte afbeelding kan via de ingebouwde ExifTool code laten uitvoeren op een eigen GitLab-server. GitLab noemt het kritiek maar gaf geen score; misbruik is niet gemeld. GitLab.com is al beschermd.</p>
+      <ul class="cve-steps"><li>Update GitLab CE/EE naar 19.6.4, 19.5.11 of 19.4.13 (getroffen: 18.7.0 en hoger)</li><li>Zelf gecompileerde installatie? Zorg ook voor ExifTool 13.68 of hoger</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html" target="_blank" rel="noopener">The Hacker News – GitLab ExifTool <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
+        <div class="cve-score"><div class="cve-score-num">7.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Linux-kernel (kTLS, &#x27;Dirty Wrap&#x27;)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145930" target="_blank" rel="noopener">CVE-2026-145930</a></div>
+      <p class="cve-what">Een gewone gebruiker op een Linux-server kan root worden, op Ubuntu soms zelfs vanuit een Docker-container. Er is publieke aanvalscode, maar geen gemeld misbruik. Niet elke distributie heeft al een vaste kernel.</p>
+      <ul class="cve-steps"><li>Installeer een vaste kernel zodra je distributie die levert (upstream: 6.1.195, 6.6.165, 6.12.122, 6.18.68 of 7.3.9)</li><li>Nog geen update? Blokkeer de tls-module: &#x27;echo &quot;install tls /bin/false&quot; &gt; /etc/modprobe.d/dirtywrap.conf&#x27; en &#x27;modprobe -r bonding tls&#x27;</li><li>Let op: dat schakelt kernel-TLS uit voor programma&#x27;s die het gebruiken</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html" target="_blank" rel="noopener">The Hacker News – Dirty Wrap <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="algemeen">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 02</span>Algemeen</div>
+    <h2 class="section-title">Voor <em>iedereen.</em></h2>
+    <p class="section-sub">Telefoons, laptops en apps die elke medewerker gebruikt.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        
+      </div>
+      <h3 class="cve-title">Oudere iPhones, iPads, Macs en Chrome-versies</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-26771" target="_blank" rel="noopener">CVE-2022-26771</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-32793" target="_blank" rel="noopener">CVE-2022-32793</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3157" target="_blank" rel="noopener">CVE-2024-3157</a></div>
+      <p class="cve-what">CISA zette op 16/12 twee Apple-lekken uit 2022 en een Chrome-lek uit 2024 op de lijst van misbruikte lekken. Wie zijn toestellen bijwerkt, is al lang beschermd; het risico zit bij toestellen die geen updates meer krijgen.</p>
+      <ul class="cve-steps"><li>Controleer of iPhones, iPads en Macs de nieuwste beschikbare update hebben</li><li>Laat Chrome en Edge automatisch updaten en herstart de browser</li><li>Krijgt een toestel geen updates meer? Vervang het of gebruik het niet meer voor werk</li></ul>
+      <div class="cve-sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – 22 misbruikte lekken toegevoegd (16/12) <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="cameras">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 03</span>Camera&#x27;s &amp; toegang</div>
+    <h2 class="section-title">Camera&#x27;s &amp; <em>toegangscontrole.</em></h2>
+    <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
+  </div>
+  
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen.</p>
+</section>
+<section class="section cve-group reveal" id="websites">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 04</span>Websites &amp; webshops</div>
+    <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
+    <p class="section-sub">WordPress en andere webtoepassingen.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">User Frontend van weDevs (WordPress-plugin)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135648" target="_blank" rel="noopener">CVE-2026-135648</a></div>
+      <p class="cve-what">Bij het registreren via het formulier kan een aanvaller zich zonder login beheerdersrechten geven en zo de website overnemen. Er staat aanvalscode online; misbruik is niet bevestigd.</p>
+      <ul class="cve-steps"><li>Update User Frontend naar 4.3.16 of hoger (getroffen: 4.3.15 en ouder)</li><li>Kijk de lijst van beheerders na en verwijder accounts die je niet kent</li></ul>
+      <div class="cve-sources"><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/e0fd46fc-db45-4f45-8651-6215a28b25d7" target="_blank" rel="noopener">Wordfence – User Frontend <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">VikAppointments (WordPress-plugin voor afspraken)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125284" target="_blank" rel="noopener">CVE-2026-125284</a></div>
+      <p class="cve-what">Zonder login kan een aanvaller bestanden uploaden en zo code uitvoeren op de webserver, als de standaardinstelling voor bewerkbare velden aan staat. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Update VikAppointments naar 1.2.24 of hoger</li><li>Gebruik je de plugin niet meer? Verwijder hem</li></ul>
+      <div class="cve-sources"><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/8bf66056-1aab-474f-9f82-8cc75ca29381" target="_blank" rel="noopener">Wordfence – VikAppointments <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.1</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Next.js (webframework, npm)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927" target="_blank" rel="noopener">CVE-2025-29927</a></div>
+      <p class="cve-what">Een lek uit maart 2025 waarmee een aanvaller de login-controle in de middleware van een Next.js-site kan omzeilen, staat sinds 16/12 op de CISA-lijst van misbruikte lekken. Oudere, nooit bijgewerkte sites lopen risico.</p>
+      <ul class="cve-steps"><li>Update Next.js naar 15.2.3, 14.2.25, 13.5.9 of 12.3.5 (of hoger) en bouw de site opnieuw</li><li>Kun je niet meteen updaten? Laat je proxy of hosting de header &#x27;x-middleware-subrequest&#x27; van buitenaf blokkeren</li><li>Sites op Vercel of Netlify zijn volgens Vercel niet getroffen</li></ul>
+      <div class="cve-sources"><a href="https://github.com/vercel/next.js/security/advisories/GHSA-f82v-jwr5-mffw" target="_blank" rel="noopener">Vercel – GHSA-f82v-jwr5-mffw <span aria-hidden="true">↗</span></a><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – 22 misbruikte lekken toegevoegd (16/12) <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+
+<section class="section cve-fixed reveal" id="opgelost">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ FIX</span>Opgelost</div>
+    <h2 class="section-title">Nieuwe <em>patches.</em></h2>
+    <p class="section-sub">Updates die sinds de vorige briefing verschenen.</p>
+  </div>
+  <div class="cve-fixed-list">
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Cisco ASA en FTD</span>
+      <span class="cve-fixed-ver">ASA 9.20.4.54, 9.22.3.50, 9.24.10.3; FTD-hotfixes 7.4.12-HZ-3, 7.6.10-ES-1, 10.1.1-E-1/F-2</span>
+      <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Oracle (Critical Security Patch Update december)</span>
+      <span class="cve-fixed-ver">Database 19.33, 23.26.4 en de december-CPU voor 21c, plus honderden andere Oracle-fixes</span>
+      <a href="https://www.securityweek.com/oracle-patches-797-vulnerabilities-with-december-2026-cspu/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">GitLab CE/EE</span>
+      <span class="cve-fixed-ver">19.6.4, 19.5.11, 19.4.13</span>
+      <a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Linux-kernel (Dirty Wrap)</span>
+      <span class="cve-fixed-ver">6.1.195, 6.6.165, 6.12.122, 6.18.68, 7.3.9</span>
+      <a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div></div>
+</section>
+
+<section class="section reveal" id="archief">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
+    <h2 class="section-title">Eerder <em>gemeld.</em></h2>
+  </div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-17/" aria-current="page">17/12/2026</a><a href="/cve/2026-12-16/">16/12/2026</a><a href="/cve/2026-12-15/">15/12/2026</a><a href="/cve/2026-12-14/">14/12/2026</a><a href="/cve/2026-12-11/">11/12/2026</a><a href="/cve/2026-12-10/">10/12/2026</a><a href="/cve/2026-12-09/">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+</section>
+
+<section class="section wb-contact reveal" id="contact">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ CONTACT</span>Hulp nodig?</div>
+    <h2 class="section-title">Geen tijd om <em>te patchen?</em></h2>
+    <p class="section-sub">Ik volg dit dagelijks op voor kmo's en lokale besturen in West-Vlaanderen. Bel of mail, dan bekijken we samen wat er bij u moet gebeuren.</p>
+  </div>
+  <div class="wb-contact-actions">
+    <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2017/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+  </div>
+</section>
+
+<p class="cve-disclaimer">Deze briefing wordt automatisch samengesteld uit publieke bronnen (CCB, CISA, NVD, advisories van leveranciers en vakpers), met een link naar elke bron. Ze is informatief en zonder garantie: controleer versienummers en stappen altijd bij de leverancier voordat u updates uitrolt.</p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-brand">
+      <img src="/media/Dog mark.png" alt="IT-Mike" class="footer-dog"/>
+      <span class="footer-name">MIKE JONCKHEERE</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 IT-Mike — Mike Jonckheere — Ardooie</span>
+      <span class="footer-sep">·</span>
+      <a href="https://mjon.be">→ MJON.be</a>
+    </div>
+  </div>
+  <div class="footer-areas">
+    <span>Actief in:</span>
+    <a href="/ardooie/">Ardooie</a> ·
+    <a href="/lichtervelde/">Lichtervelde</a> ·
+    <a href="/pittem/">Pittem</a> ·
+    <a href="/izegem/">Izegem</a> ·
+    <a href="/roeselare/">Roeselare</a>
+    <span>· en de ruime regio</span>
+  </div>
+  <div class="footer-bar">
+    <address class="footer-address">
+      <strong>IT-Mike</strong> · Mike Jonckheere · Ardooie, 8850 West-Vlaanderen · België ·
+      <a href="tel:+32496797671">+32 496 79 76 71</a> ·
+      <a href="mailto:mike@it-mike.be">mike@it-mike.be</a>
+    </address>
+    <span>🔒 Geen cookies · GDPR-conform via Cloudflare Web Analytics · BTW BE0780.671.242</span>
+  </div>
+</footer>
+
+<script>
+var mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('navBurger').addEventListener('click', function() { mobileMenu.classList.add('open'); });
+document.getElementById('mobileClose').addEventListener('click', function() { mobileMenu.classList.remove('open'); });
+document.querySelectorAll('.mobile-link').forEach(function(l) { l.addEventListener('click', function() { mobileMenu.classList.remove('open'); }); });
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+}
+</script>
+</body>
+</html>
