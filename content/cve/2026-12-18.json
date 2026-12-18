@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-18",
+  "period": "17/12 ochtend – 18/12 ochtend",
+  "headline": "Barracuda-mailfilters, Drupal-sites en ServiceNow worden actief aangevallen,",
+  "headline_em": "en PHP, Node.js en VMware dichten kritieke lekken.",
+  "summary": "CISA bevestigt sinds 17/12 misbruik van lekken in de Barracuda Email Security Gateway, in Drupal-websites en in PingAM. ServiceNow meldt beperkte aanvallen op een kritiek lek in zijn platform. Daarnaast verschenen kritieke updates voor PHP, Node.js 26, VMware en SonicWall SMA 1000, waarvoor SonicWall verdachte aanvalspogingen ziet.",
+  "stats": {
+    "critical": 8,
+    "exploited": 4,
+    "fixes": 7
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Mailfilters, VPN",
+      "title_em": "& virtualisatie.",
+      "sub": "Voor wie een Barracuda-mailfilter, SonicWall SMA, VMware, ServiceNow of PingAM beheert.",
+      "items": [
+        {
+          "product": "Barracuda Email Security Gateway (ESG)",
+          "cves": ["CVE-2026-151754"],
+          "score": "9.2",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Zonder login kan een aanvaller via de webinterface opdrachten uitvoeren en root worden op het mailfilter. Aanvallers gebruiken dat om blijvende bestanden te plaatsen en logs te wissen. CISA zette het lek op 17/12 op de lijst van misbruikte lekken. Let op: dit is een ander lek dan dat van november, en de patches van toen helpen niet.",
+          "steps": [
+            "Controleer of patch BNSF-40690 geïnstalleerd is (firmware 9.2.x, 9.3.x en 9.4.x); met automatische updates gebeurde dat al",
+            "Firmware 9.1.x of ouder krijgt geen patch: upgrade naar 9.4.0.033 (Bayes-filter opnieuw trainen, rsa-sha1-DKIM faalt daarna)",
+            "Laat de webinterface alleen toe vanaf vertrouwde netwerken",
+            "Zoek naar onbekende bestanden, geplande taken en gaten in de logs; de patch verwijdert geen aanvaller. Sporen gevonden? Contacteer Barracuda support"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Barracuda ESG misbruikt", "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"},
+            {"label": "CISA – 3 misbruikte lekken toegevoegd (17/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "SonicWall SMA 1000 (6210, 7210, 8200v)",
+          "cves": ["CVE-2026-152654"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie de beheerinterface kan bereiken, kan zonder login de configuratie lezen en wijzigen, en via SSH soms het hele toestel overnemen. SonicWall ziet verdachte aanvalspogingen, maar bevestigt nog geen geslaagde inbraken bij klanten. De SMA 100-reeks is niet getroffen.",
+          "steps": [
+            "Update naar 12.4.3-04052 (platform-hotfix) of hoger als je 12.4.3-03670 of ouder draait; 12.5.x is niet getroffen",
+            "Laat de beheerinterface en SSH alleen toe vanaf vaste beheeradressen",
+            "Kijk na op onbekende configuratie-exports, SSH-sleutels in authorized_keys, nieuwe accounts en root-logins vanaf vreemde adressen"
+          ],
+          "sources": [
+            {"label": "SonicWall – SNWLID-2026-0024", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"},
+            {"label": "The Hacker News – SonicWall SMA 1000", "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"}
+          ]
+        },
+        {
+          "product": "ServiceNow AI Platform",
+          "cves": ["CVE-2026-138442", "CVE-2026-133518", "CVE-2026-129922"],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Zonder login kan een aanvaller uit de script-sandbox ontsnappen en code uitvoeren op het platform. ServiceNow meldt 'beperkte' aanvallen vóór de fix en verwittigde getroffen klanten rechtstreeks. Instanties in de ServiceNow-cloud zijn al bijgewerkt.",
+          "steps": [
+            "Zelf gehost: installeer Zurich Patch 12a W48, Australia Patch 5b W48 of Brazil Patch 2 W46 (of een recentere patch)",
+            "Cloudinstantie: geen actie nodig, maar kijk na of ServiceNow je contacteerde",
+            "Kijk ongewone scripts en wijzigingen aan gegevens na"
+          ],
+          "sources": [
+            {"label": "The Hacker News – ServiceNow misbruikt", "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"}
+          ]
+        },
+        {
+          "product": "Ping Identity PingAM (zelf gehost, aanmeldplatform)",
+          "cves": ["CVE-2026-133146"],
+          "score": "9.5",
+          "severity": "critical",
+          "exploited": true,
+          "status": "mitigation",
+          "what": "Staat zelfregistratie open in de hoofd-realm, dan kan een aanvaller een gebruikersnaam registreren die botst met een gereserveerde identiteit en zo tijdelijk extra rechten krijgen. CISA meldt sinds 17/12 misbruik. Welke versies de fix bevatten, staat achter een login bij Ping; publieke bronnen zijn daar niet eenduidig over.",
+          "steps": [
+            "Getroffen: PingAM tot en met 8.1.1 met standaardinstellingen (ook met PingIDM of ForgeOps)",
+            "Volg advisory SECADV202609 van Ping Identity en installeer de aangeboden fix",
+            "Schakel zelfregistratie in de hoofd-realm uit als je ze niet nodig hebt",
+            "Kijk recent geregistreerde accounts en hun rechten na"
+          ],
+          "sources": [
+            {"label": "Beazley Security – BSL-A1270", "url": "https://labs.beazley.security/advisories/BSL-A1270"},
+            {"label": "CISA – 3 misbruikte lekken toegevoegd (17/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "VMware ESX, Workstation en Fusion (Broadcom)",
+          "cves": ["CVE-2026-149556", "CVE-2026-149557", "CVE-2026-149558", "CVE-2026-149568"],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie beheerder is in een virtuele machine, kan via de virtuele grafische kaart of netwerkkaart uitbreken naar de host. Een vierde lek werkt via een vervalste link. Misbruik is niet gemeld. Voor vCenter is er een minder ernstig lek (8.8) waarvan de patch voor VCF/VVF 9.0 nog niet beschikbaar is.",
+          "steps": [
+            "ESX 8.0: installeer ESXi80U3m-25926933; VCF/VVF 9.1: ESXi-9.1.2.0-25946735; 9.0: ESXi-9.0.2.0200-25953133",
+            "Workstation en Fusion: update naar 26H2; Remote Console naar 13.1.2",
+            "Kun je niet meteen patchen? Schakel 3D-graphics uit in de VM's (vergt een herstart van de VM)",
+            "vCenter 8.0: update naar 8.0 U3n en beperk schrijfrechten op de back-upopslag"
+          ],
+          "sources": [
+            {"label": "The Hacker News – vier kritieke VMware-lekken", "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Telefoons, laptops en apps die elke medewerker gebruikt.",
+      "items": [],
+      "empty_note": "Geen nieuwe kritieke meldingen voor telefoons, laptops of browsers sinds gisteren. Het Exchange-lek CVE-2026-145693 heeft nog altijd geen definitieve patch: laat de mitigatie van Microsoft aan staan."
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "Drupal, PHP en Node.js: de basis onder veel websites.",
+      "items": [
+        {
+          "product": "Drupal core (JSON:API-module)",
+          "cves": ["CVE-2026-154269"],
+          "score": "",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Is de JSON:API-module geïnstalleerd, dan kan een aanvaller zonder login afgeschermde gegevens van de website lezen. Drupal bevestigt misbruik en CISA zette het lek op 17/12 op zijn lijst. Drupal geeft geen CVSS-score, maar 'kritiek' (17 op 25). Bronnen spreken elkaar tegen over publieke aanvalscode.",
+          "steps": [
+            "Update naar Drupal 12.0.1, 11.5.1 of 11.4.15 (advisory SA-CORE-2026-020)",
+            "Drupal 10: installeer 10.6.24 (laatste fix ooit) en plan de overstap naar 11.4 of hoger; 11.3 of ouder, 8 en 9 krijgen geen fix",
+            "Kun je niet meteen updaten? Verwijder de JSON:API-module, maar check eerst wat ervan afhangt",
+            "Gebruik je de module JSON:API Resources? Update ook naar 8.x-1.10"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Drupal JSON:API misbruikt", "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"},
+            {"label": "CISA – 3 misbruikte lekken toegevoegd (17/12)", "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"}
+          ]
+        },
+        {
+          "product": "PHP (o.a. mod_php op Apache)",
+          "cves": ["CVE-2026-151070", "CVE-2026-150630", "CVE-2026-151113", "CVE-2026-150691", "CVE-2026-128988"],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "PHP dicht vijf kritieke lekken. Twee ervan raken alleen PHP als Apache-module (mod_php) en kunnen code laten uitvoeren op de webserver. Een ander lek maakt SQL-injectie mogelijk bij databankverbindingen met de tekenset gb18030. Misbruik is niet gemeld.",
+          "steps": [
+            "Update naar PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 of 8.6.1; oudere versies krijgen geen fix",
+            "Gedeelde hosting? Vraag je hostingpartner of PHP bijgewerkt is",
+            "Overweeg PHP-FPM in plaats van mod_php, en gebruik utf8mb4 als tekenset voor MySQL"
+          ],
+          "sources": [
+            {"label": "The Hacker News – PHP dicht 5 kritieke lekken", "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"},
+            {"label": "SecurityWeek – PHP-updates", "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/"}
+          ]
+        },
+        {
+          "product": "Node.js 26 (JSON.parse)",
+          "cves": ["CVE-2026-143945"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Speciaal gemaakte JSON kan het geheugen van een Node.js 26-toepassing beschadigen. Dat leidt minstens tot een crash, en onder specifieke omstandigheden tot het uitvoeren van code. Een try/catch helpt niet. Node.js 22 en 24 zijn niet getroffen en misbruik is niet gemeld.",
+          "steps": [
+            "Controleer met 'node --version' welke versie je draait",
+            "Update Node.js 26 naar 26.15.1 of hoger (27-alpha: 27.0.0-alpha.0.4.0)",
+            "Herstart alle Node.js-processen en bouw containers met een oud basis-image opnieuw"
+          ],
+          "sources": [
+            {"label": "Node.js – JSON.parse-kwetsbaarheid (17/12)", "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"},
+            {"label": "The Hacker News – Node.js 26", "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"}
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {"product": "Barracuda Email Security Gateway", "fix": "Patch BNSF-40690; firmware 9.4.0.033 voor 9.1.x en ouder", "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"},
+    {"product": "SonicWall SMA 1000", "fix": "12.4.3-04052 (platform-hotfix)", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"},
+    {"product": "ServiceNow AI Platform (zelf gehost)", "fix": "Zurich Patch 12a W48, Australia Patch 5b W48, Brazil Patch 2 W46", "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"},
+    {"product": "VMware ESX, Workstation, Fusion, vCenter", "fix": "ESXi80U3m, ESXi 9.1.2.0 / 9.0.2.0200, Workstation/Fusion 26H2, vCenter 8.0 U3n", "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"},
+    {"product": "Drupal core", "fix": "12.0.1, 11.5.1, 11.4.15, 10.6.24", "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"},
+    {"product": "PHP", "fix": "8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1", "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"},
+    {"product": "Node.js", "fix": "26.15.1", "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"}
+  ]
+}
