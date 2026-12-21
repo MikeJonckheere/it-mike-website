@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CVE-briefing 21/12/2026 – 8 kritiek, 2 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Mitel bevestigt dat aanvallers acht lekken in MiCollab misbruiken, en CISA zette ze op 18/12 op zijn lijst. Ook twee lekken in de Acronis-back-upplugin voor cPanel worden misbruikt. Daarnaast verschenen kritieke updates voor Chrome, de Linux-kernel, ConnectWise R1Soft-back-ups, Xen Orchestra, DrayTe"/>
+<meta name="author" content="Mike Jonckheere — IT-Mike"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://it-mike.be/cve/2026-12-21/"/>
+<link rel="icon" type="image/png" href="/media/Favicon.png"/>
+<link rel="apple-touch-icon" href="/media/Favicon.png"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://it-mike.be/cve/2026-12-21/"/>
+<meta property="og:title" content="CVE-briefing 21/12/2026 – 8 kritiek, 2 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Mitel bevestigt dat aanvallers acht lekken in MiCollab misbruiken, en CISA zette ze op 18/12 op zijn lijst. Ook twee lekken in de Acronis-back-upplugin voor cPanel worden misbruikt. Daarnaast verschenen kritieke updates voor Chrome, de Linux-kernel, ConnectWise R1Soft-back-ups, Xen Orchestra, DrayTe"/>
+<meta property="og:locale" content="nl_BE"/>
+<meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 21/12/2026", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "inLanguage": "nl-BE", "description": "Mitel bevestigt dat aanvallers acht lekken in MiCollab misbruiken, en CISA zette ze op 18/12 op zijn lijst. Ook twee lekken in de Acronis-back-upplugin voor cPanel worden misbruikt. Daarnaast verschenen kritieke updates voor Chrome, de Linux-kernel, ConnectWise R1Soft-back-ups, Xen Orchestra, DrayTe", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/2026-12-21/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/styles.css"/>
+<link rel="stylesheet" href="/cve/cve.css"/>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Sluit menu">×</button>
+  <a href="/#diensten" class="mobile-link"><span>01</span>Diensten</a>
+  <a href="/#werkwijze" class="mobile-link"><span>02</span>Werkwijze</a>
+  <a href="/#over" class="mobile-link"><span>03</span>Over Mike</a>
+  <a href="#contact" class="mobile-link"><span>04</span>Contact</a>
+  <a href="tel:+32496797671" class="mobile-call">04 96 79 76 71</a>
+</div>
+
+<nav id="navbar" class="nav scrolled">
+  <a href="/" class="nav-brand" aria-label="IT-Mike home">
+    <img src="/media/Dog mark.png" alt="" class="nav-dog"/>
+    <span class="nav-name">MIKE JONCKHEERE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#diensten"><span class="nav-num">01</span>Diensten</a></li>
+    <li><a href="/#werkwijze"><span class="nav-num">02</span>Werkwijze</a></li>
+    <li><a href="/#over"><span class="nav-num">03</span>Over Mike</a></li>
+    <li><a href="#contact"><span class="nav-num">04</span>Contact</a></li>
+  </ul>
+  <a href="tel:+32496797671" class="nav-cta"><span class="nav-cta-dot"></span>04 96 79 76 71</a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<main>
+
+<section class="section cve-hero">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · maandag 21 december 2026</div>
+    <h1 class="section-title">Mitel-telefonie en een back-upplugin voor webhosting worden actief aangevallen, <em>en Chrome, Linux en R1Soft-back-ups krijgen kritieke updates.</em></h1>
+    <p class="section-sub">Mitel bevestigt dat aanvallers acht lekken in MiCollab misbruiken, en CISA zette ze op 18/12 op zijn lijst. Ook twee lekken in de Acronis-back-upplugin voor cPanel worden misbruikt. Daarnaast verschenen kritieke updates voor Chrome, de Linux-kernel, ConnectWise R1Soft-back-ups, Xen Orchestra, DrayTek-routers en Apache Traffic Server.</p>
+    <div class="cve-meta"><span>Periode <strong>18/12 ochtend – 21/12 ochtend</strong></span><span>Bijgewerkt <strong>21/12/2026</strong></span><a href="#archief">Archief →</a></div>
+  </div>
+  <div class="cve-stats">
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">8</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">2</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">6</div><div class="cve-stat-label">Nieuwe fixes</div></div>
+  </div>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">7</span></a><a href="#algemeen">Algemeen <span class="cve-count">1</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">2</span></a></nav>
+</section>
+
+<section class="section cve-group reveal" id="systeembeheer">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
+    <h2 class="section-title">Telefonie, back-up <em>&amp; servers.</em></h2>
+    <p class="section-sub">Voor wie een Mitel-telefooncentrale, back-upsoftware, Linux-servers, virtualisatie of een DrayTek-router beheert.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.9</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Mitel MiCollab en MiVoice Business SVI (telefonie en samenwerking)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146868" target="_blank" rel="noopener">CVE-2026-146868</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146888" target="_blank" rel="noopener">CVE-2026-146888</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146879" target="_blank" rel="noopener">CVE-2026-146879</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146859" target="_blank" rel="noopener">CVE-2026-146859</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146857" target="_blank" rel="noopener">CVE-2026-146857</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155111" target="_blank" rel="noopener">CVE-2026-155111</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155112" target="_blank" rel="noopener">CVE-2026-155112</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155117" target="_blank" rel="noopener">CVE-2026-155117</a></div>
+      <p class="cve-what">Mitel bevestigt dat aanvallers acht lekken misbruiken, vooral in de webconferentiemodule (AWV). Daarmee voeren ze opdrachten uit en plaatsen ze webshells. Sommige lekken werken zonder login. CISA zette ze op 18/12 op zijn lijst. Dit zijn andere lekken dan die uit onze briefing van 15/12. Dezelfde update dicht ook zeven niet-misbruikte lekken, waarvan twee met score 10.0.</p>
+      <ul class="cve-steps"><li>Update MiCollab 10.3 (10.3.0.18) of ouder naar 10.3 HF1 (10.3.0.105) of hoger</li><li>Update MiVoice Business SVI R2.1.0.9-5 of ouder naar R2.1.0.9-6 of hoger</li><li>Voer het bijgewerkte hardeningscript van Mitel uit (advisory MISA-2026-0015) en sluit AWV af op poort 80 en 443 als je het niet gebruikt</li><li>Zoek in /home/e-smith/awc/slides/ naar onverwachte .php-, .sh-, .log- of .out-bestanden</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener">The Hacker News – acht Mitel-lekken misbruikt <span aria-hidden="true">↗</span></a><a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/" target="_blank" rel="noopener">SecurityWeek – Mitel en CISA <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">8.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Acronis Backup-plugin voor cPanel &amp; WHM (webhostingservers)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank" rel="noopener">CVE-2026-152070</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079" target="_blank" rel="noopener">CVE-2026-152079</a></div>
+      <p class="cve-what">Wie al een gewone account op de server heeft, kan via de back-upplugin root worden. Acronis meldt &#x27;beperkte, gerichte aanvallen&#x27; en CISA zette beide lekken op 18/12 op zijn lijst. Belangrijk bij gedeelde hosting, waar veel klanten op één server zitten.</p>
+      <ul class="cve-steps"><li>Update de plugin naar 1.9.3 HF5 (build 1.9.3.1039); werk eerst Acronis Cyber Cloud en de agent bij naar C26.11</li><li>Installeer daarna HF6 (build 1.9.3.1040) voor vier extra lekken</li><li>Draai je 1.9.4? Daar is nog geen fix: Acronis raadt aan terug te gaan naar 1.9.3</li><li>Kijk de beschermingsplannen en de Backup Options na op onbekende pre- of post-commando&#x27;s. Vermoed je een inbraak? Maak de lokale API-client opnieuw aan</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener">The Hacker News – Acronis-plugin misbruikt <span aria-hidden="true">↗</span></a><a href="https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/" target="_blank" rel="noopener">SecurityWeek – Acronis cPanel-plugin <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">ConnectWise R1Soft Server Backup Manager en Continuity Backup</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155756" target="_blank" rel="noopener">CVE-2026-155756</a></div>
+      <p class="cve-what">Door voorspelbare waarden in de aanmelding kan een aanvaller zich zonder login voordoen als de back-upserver en opdrachten laten uitvoeren op de back-upagent. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Alle versies vóór 6.18.8 zijn getroffen: update naar 6.18.8 of hoger (zie bulletin van 18/12)</li><li>Laat TCP-poort 1167 van de agents alleen toe vanaf je eigen back-upserver</li><li>Kijk na of er agents rechtstreeks bereikbaar zijn vanaf het internet</li></ul>
+      <div class="cve-sources"><a href="https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin" target="_blank" rel="noopener">ConnectWise – R1Soft-bulletin (18/12) <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-155756" target="_blank" rel="noopener">CVE-record CVE-2026-155756 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Linux-kernel (IPv4 TCP)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-98432" target="_blank" rel="noopener">CVE-2026-98432</a></div>
+      <p class="cve-what">Google Project Zero toont dat dit kernellek via een gewone TCP-verbinding kan worden uitgelokt, ook zonder Multipath TCP. Elke Linux-server die inkomende IPv4-verbindingen aanvaardt en nog niet bijgewerkt is, loopt dus risico. Misbruik in het wild is niet gemeld; het onderzoek gebruikte een aangepaste kernel.</p>
+      <ul class="cve-steps"><li>Installeer een kernel met de fix: 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 of 7.2.10</li><li>Ubuntu 22.04: 5.15.0-203.213, 24.04: 6.8.0-149.149; Debian 12: 6.1.190-1, Debian 13: 6.12.113-1; RHEL: zie RHSB-2026-016</li><li>Herstart de server: alleen het pakket installeren is niet genoeg</li><li>Ga er niet van uit dat je veilig bent omdat Multipath TCP uit staat</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener">The Hacker News – Linux-kernellek <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-98432" target="_blank" rel="noopener">CVE-record CVE-2026-98432 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Xen Orchestra Appliance (beheer van XCP-ng-virtualisatie)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-91974" target="_blank" rel="noopener">CVE-2026-91974</a></div>
+      <p class="cve-what">De updatedienst van de appliance controleert niet of de gebruiker ingelogd is. Zo kan een aanvaller een vervalste update laten installeren en code uitvoeren als root. De fix bestaat sinds eind november; het CVE-nummer volgde nu. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Controleer of xoa-updater op versie 0.53.0 of hoger staat en update de appliance</li><li>Laat de webinterface van Xen Orchestra alleen toe vanaf het beheernetwerk</li><li>Let op: een ouder login-lek in Xen Orchestra (november) wordt wél misbruikt; zorg ook voor 6.9.2 of 6.10.1 of hoger</li></ul>
+      <div class="cve-sources"><a href="https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch" target="_blank" rel="noopener">GitHub – advisory GHSA-49m6-wr7w-2vch <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-91974" target="_blank" rel="noopener">CVE-record CVE-2026-91974 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.9</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">DrayTek Vigor2960 (router/VPN)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155969" target="_blank" rel="noopener">CVE-2026-155969</a></div>
+      <p class="cve-what">Via de switchbeheerfunctie in de webinterface kan een aanvaller opdrachten uitvoeren op de router. Volgens de score is daarvoor een login nodig. Aanvalscode is publiek, maar misbruik is niet bevestigd. Vorige week verschenen nog andere CVE&#x27;s voor dezelfde firmware.</p>
+      <ul class="cve-steps"><li>Update firmware 1.5.1.6 naar 1.5.1.7 of hoger</li><li>Laat de beheerinterface niet toe vanaf het internet</li><li>Wijzig zwakke of gedeelde beheerwachtwoorden</li></ul>
+      <div class="cve-sources"><a href="https://www.cve.org/CVERecord?id=CVE-2026-155969" target="_blank" rel="noopener">CVE-record CVE-2026-155969 <span aria-hidden="true">↗</span></a><a href="https://vuldb.com/cve/CVE-2026-155969" target="_blank" rel="noopener">VulDB – CVE-2026-155969 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Snipe-IT (zelf gehost IT-inventarisbeheer)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156125" target="_blank" rel="noopener">CVE-2026-156125</a></div>
+      <p class="cve-what">Is aanmelden via &#x27;remote user&#x27; ingeschakeld met een headernaam die begint met HTTP_, dan kan iemand zonder login inloggen als elke gebruiker, ook als beheerder. De standaardinstelling is veilig. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Update naar Snipe-IT 8.8.1 of hoger</li><li>Controleer de instelling login_remote_user_header_name: begint ze met HTTP_ (bv. HTTP_X_REMOTE_USER)? Zet dan remote-user-login uit tot je bijgewerkt hebt</li><li>Kijk recente aanmeldingen van beheerders na</li></ul>
+      <div class="cve-sources"><a href="https://github.com/grokability/snipe-it/security/advisories/GHSA-hr9m-63rg-9v85" target="_blank" rel="noopener">GitHub – advisory GHSA-hr9m-63rg-9v85 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-156125" target="_blank" rel="noopener">CVE-record CVE-2026-156125 <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="algemeen">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 02</span>Algemeen</div>
+    <h2 class="section-title">Voor <em>iedereen.</em></h2>
+    <p class="section-sub">Browsers op elke laptop en telefoon.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        
+      </div>
+      <h3 class="cve-title">Google Chrome (desktop en Android)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155242" target="_blank" rel="noopener">CVE-2026-155242</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155245" target="_blank" rel="noopener">CVE-2026-155245</a></div>
+      <p class="cve-what">Een kwaadaardige webpagina kan via een kritiek lek in Chrome code uitvoeren buiten de beveiligde zandbak. De update verscheen op 17/12, na de update van 15/12. Google geeft geen CVSS-score en meldt geen misbruik.</p>
+      <ul class="cve-steps"><li>Update naar Chrome 159.0.8154.112 (Linux) of 159.0.8154.112/.113 (Windows, Mac); Extended Stable: 156.0.8078.159</li><li>Android: update Chrome via Google Play naar 159.0.8154.112</li><li>Herstart de browser; zie je onder &#x27;Over Google Chrome&#x27; een oudere versie, dan ben je niet beschermd</li><li>Edge en andere Chromium-browsers: controleer of er een update klaarstaat</li></ul>
+      <div class="cve-sources"><a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html" target="_blank" rel="noopener">Google – Chrome-update (17/12) <span aria-hidden="true">↗</span></a><a href="https://www.esecurityplanet.com/threats/news-chrome-security-update-december-17-2026/" target="_blank" rel="noopener">eSecurityPlanet – welke build is veilig <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+<section class="section cve-group reveal" id="cameras">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 03</span>Camera&#x27;s &amp; toegang</div>
+    <h2 class="section-title">Camera&#x27;s &amp; <em>toegangscontrole.</em></h2>
+    <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
+  </div>
+  
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen.</p>
+</section>
+<section class="section cve-group reveal" id="websites">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ 04</span>Websites &amp; webshops</div>
+    <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
+    <p class="section-sub">WooCommerce-plugins en webservers.</p>
+  </div>
+  <div class="cve-grid">
+    <article class="cve-card cve-card--high">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">8.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">WooCommerce-plugins: Abandoned Cart Lite, Advanced Local Pickup, Dynamic Pricing With Discount Rules</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148814" target="_blank" rel="noopener">CVE-2026-148814</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150962" target="_blank" rel="noopener">CVE-2026-150962</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150818" target="_blank" rel="noopener">CVE-2026-150818</a></div>
+      <p class="cve-what">Drie populaire webshop-plugins controleren niet goed of een actie echt van de beheerder komt. Klikt een ingelogde beheerder op een vervalste link, dan kan een aanvaller instellingen wijzigen. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Abandoned Cart Lite for WooCommerce: update naar 7.0.0 of hoger</li><li>Advanced Local Pickup for WooCommerce: update naar 1.9.6 of hoger</li><li>Dynamic Pricing With Discount Rules for WooCommerce: update naar 5.1.4 of hoger</li><li>Klik als ingelogde beheerder niet op onbekende links</li></ul>
+      <div class="cve-sources"><a href="https://patchstack.com/database/wordpress/plugin/woocommerce-abandoned-cart/vulnerability/wordpress-abandoned-cart-lite-for-woocommerce-plugin-7-0-0-cross-site-request-forgery-csrf-vulnerability" target="_blank" rel="noopener">Patchstack – Abandoned Cart Lite <span aria-hidden="true">↗</span></a><a href="https://patchstack.com/database/wordpress/plugin/advanced-local-pickup-for-woocommerce/vulnerability/wordpress-advanced-local-pickup-for-woocommerce-plugin-1-9-6-cross-site-request-forgery-csrf-vulnerability" target="_blank" rel="noopener">Patchstack – Advanced Local Pickup <span aria-hidden="true">↗</span></a><a href="https://patchstack.com/database/wordpress/plugin/aco-woo-dynamic-pricing/vulnerability/wordpress-dynamic-pricing-with-discount-rules-for-woocommerce-plugin-5-1-4-cross-site-request-forgery-csrf-vulnerability" target="_blank" rel="noopener">Patchstack – Dynamic Pricing With Discount Rules <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Apache Traffic Server (proxy en cache voor websites)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150577" target="_blank" rel="noopener">CVE-2026-150577</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150543" target="_blank" rel="noopener">CVE-2026-150543</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-150536" target="_blank" rel="noopener">CVE-2026-150536</a></div>
+      <p class="cve-what">Apache dicht 39 lekken. Via de zwaarste kan een aanvaller verzoeken langs de proxy smokkelen of toegangsregels op IP-adres omzeilen. Misbruik en publieke aanvalscode zijn niet gemeld.</p>
+      <ul class="cve-steps"><li>Update 9.x naar 9.2.17</li><li>Update 10.1.x en 10.2.x naar 10.2.2 (er komt geen nieuwe 10.1-versie)</li><li>Kun je niet meteen updaten? Weiger aan je voorliggende proxy of WAF verzoeken met meer dan één Transfer-Encoding-header en schakel onnodige plugins uit</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener">The Hacker News – Apache Traffic Server <span aria-hidden="true">↗</span></a></div>
+    </article></div>
+  
+</section>
+
+<section class="section cve-fixed reveal" id="opgelost">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ FIX</span>Opgelost</div>
+    <h2 class="section-title">Nieuwe <em>patches.</em></h2>
+    <p class="section-sub">Updates die sinds de vorige briefing verschenen.</p>
+  </div>
+  <div class="cve-fixed-list">
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Mitel MiCollab en MiVoice Business SVI</span>
+      <span class="cve-fixed-ver">MiCollab 10.3 HF1 (10.3.0.105), MiVB SVI R2.1.0.9-6</span>
+      <a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Acronis Backup-plugin voor cPanel &amp; WHM</span>
+      <span class="cve-fixed-ver">1.9.3 HF5 (1.9.3.1039) en HF6 (1.9.3.1040)</span>
+      <a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">ConnectWise R1Soft Server Backup Manager</span>
+      <span class="cve-fixed-ver">6.18.8</span>
+      <a href="https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Linux-kernel</span>
+      <span class="cve-fixed-ver">5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56, 7.2.10</span>
+      <a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Google Chrome</span>
+      <span class="cve-fixed-ver">159.0.8154.112/.113; Extended Stable 156.0.8078.159</span>
+      <a href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cve-fixed-row">
+      <span class="cve-fixed-prod">Apache Traffic Server</span>
+      <span class="cve-fixed-ver">9.2.17, 10.2.2</span>
+      <a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+    </div></div>
+</section>
+
+<section class="section reveal" id="archief">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
+    <h2 class="section-title">Eerder <em>gemeld.</em></h2>
+  </div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-21/" aria-current="page">21/12/2026</a><a href="/cve/2026-12-18/">18/12/2026</a><a href="/cve/2026-12-17/">17/12/2026</a><a href="/cve/2026-12-16/">16/12/2026</a><a href="/cve/2026-12-15/">15/12/2026</a><a href="/cve/2026-12-14/">14/12/2026</a><a href="/cve/2026-12-11/">11/12/2026</a><a href="/cve/2026-12-10/">10/12/2026</a><a href="/cve/2026-12-09/">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+</section>
+
+<section class="section wb-contact reveal" id="contact">
+  <div class="section-head">
+    <div class="section-tag"><span class="tag-num">§ CONTACT</span>Hulp nodig?</div>
+    <h2 class="section-title">Geen tijd om <em>te patchen?</em></h2>
+    <p class="section-sub">Ik volg dit dagelijks op voor kmo's en lokale besturen in West-Vlaanderen. Bel of mail, dan bekijken we samen wat er bij u moet gebeuren.</p>
+  </div>
+  <div class="wb-contact-actions">
+    <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2021/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+  </div>
+</section>
+
+<p class="cve-disclaimer">Deze briefing wordt automatisch samengesteld uit publieke bronnen (CCB, CISA, NVD, advisories van leveranciers en vakpers), met een link naar elke bron. Ze is informatief en zonder garantie: controleer versienummers en stappen altijd bij de leverancier voordat u updates uitrolt.</p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-brand">
+      <img src="/media/Dog mark.png" alt="IT-Mike" class="footer-dog"/>
+      <span class="footer-name">MIKE JONCKHEERE</span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 IT-Mike — Mike Jonckheere — Ardooie</span>
+      <span class="footer-sep">·</span>
+      <a href="https://mjon.be">→ MJON.be</a>
+    </div>
+  </div>
+  <div class="footer-areas">
+    <span>Actief in:</span>
+    <a href="/ardooie/">Ardooie</a> ·
+    <a href="/lichtervelde/">Lichtervelde</a> ·
+    <a href="/pittem/">Pittem</a> ·
+    <a href="/izegem/">Izegem</a> ·
+    <a href="/roeselare/">Roeselare</a>
+    <span>· en de ruime regio</span>
+  </div>
+  <div class="footer-bar">
+    <address class="footer-address">
+      <strong>IT-Mike</strong> · Mike Jonckheere · Ardooie, 8850 West-Vlaanderen · België ·
+      <a href="tel:+32496797671">+32 496 79 76 71</a> ·
+      <a href="mailto:mike@it-mike.be">mike@it-mike.be</a>
+    </address>
+    <span>🔒 Geen cookies · GDPR-conform via Cloudflare Web Analytics · BTW BE0780.671.242</span>
+  </div>
+</footer>
+
+<script>
+var mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('navBurger').addEventListener('click', function() { mobileMenu.classList.add('open'); });
+document.getElementById('mobileClose').addEventListener('click', function() { mobileMenu.classList.remove('open'); });
+document.querySelectorAll('.mobile-link').forEach(function(l) { l.addEventListener('click', function() { mobileMenu.classList.remove('open'); }); });
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+}
+</script>
+</body>
+</html>

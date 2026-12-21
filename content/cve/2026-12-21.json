@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-21",
+  "period": "18/12 ochtend – 21/12 ochtend",
+  "headline": "Mitel-telefonie en een back-upplugin voor webhosting worden actief aangevallen,",
+  "headline_em": "en Chrome, Linux en R1Soft-back-ups krijgen kritieke updates.",
+  "summary": "Mitel bevestigt dat aanvallers acht lekken in MiCollab misbruiken, en CISA zette ze op 18/12 op zijn lijst. Ook twee lekken in de Acronis-back-upplugin voor cPanel worden misbruikt. Daarnaast verschenen kritieke updates voor Chrome, de Linux-kernel, ConnectWise R1Soft-back-ups, Xen Orchestra, DrayTek-routers en Apache Traffic Server.",
+  "stats": {
+    "critical": 8,
+    "exploited": 2,
+    "fixes": 6
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Telefonie, back-up",
+      "title_em": "& servers.",
+      "sub": "Voor wie een Mitel-telefooncentrale, back-upsoftware, Linux-servers, virtualisatie of een DrayTek-router beheert.",
+      "items": [
+        {
+          "product": "Mitel MiCollab en MiVoice Business SVI (telefonie en samenwerking)",
+          "cves": ["CVE-2026-146868", "CVE-2026-146888", "CVE-2026-146879", "CVE-2026-146859", "CVE-2026-146857", "CVE-2026-155111", "CVE-2026-155112", "CVE-2026-155117"],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Mitel bevestigt dat aanvallers acht lekken misbruiken, vooral in de webconferentiemodule (AWV). Daarmee voeren ze opdrachten uit en plaatsen ze webshells. Sommige lekken werken zonder login. CISA zette ze op 18/12 op zijn lijst. Dit zijn andere lekken dan die uit onze briefing van 15/12. Dezelfde update dicht ook zeven niet-misbruikte lekken, waarvan twee met score 10.0.",
+          "steps": [
+            "Update MiCollab 10.3 (10.3.0.18) of ouder naar 10.3 HF1 (10.3.0.105) of hoger",
+            "Update MiVoice Business SVI R2.1.0.9-5 of ouder naar R2.1.0.9-6 of hoger",
+            "Voer het bijgewerkte hardeningscript van Mitel uit (advisory MISA-2026-0015) en sluit AWV af op poort 80 en 443 als je het niet gebruikt",
+            "Zoek in /home/e-smith/awc/slides/ naar onverwachte .php-, .sh-, .log- of .out-bestanden"
+          ],
+          "sources": [
+            {"label": "The Hacker News – acht Mitel-lekken misbruikt", "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"},
+            {"label": "SecurityWeek – Mitel en CISA", "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/"}
+          ]
+        },
+        {
+          "product": "Acronis Backup-plugin voor cPanel & WHM (webhostingservers)",
+          "cves": ["CVE-2026-152070", "CVE-2026-152079"],
+          "score": "8.8",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Wie al een gewone account op de server heeft, kan via de back-upplugin root worden. Acronis meldt 'beperkte, gerichte aanvallen' en CISA zette beide lekken op 18/12 op zijn lijst. Belangrijk bij gedeelde hosting, waar veel klanten op één server zitten.",
+          "steps": [
+            "Update de plugin naar 1.9.3 HF5 (build 1.9.3.1039); werk eerst Acronis Cyber Cloud en de agent bij naar C26.11",
+            "Installeer daarna HF6 (build 1.9.3.1040) voor vier extra lekken",
+            "Draai je 1.9.4? Daar is nog geen fix: Acronis raadt aan terug te gaan naar 1.9.3",
+            "Kijk de beschermingsplannen en de Backup Options na op onbekende pre- of post-commando's. Vermoed je een inbraak? Maak de lokale API-client opnieuw aan"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Acronis-plugin misbruikt", "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html"},
+            {"label": "SecurityWeek – Acronis cPanel-plugin", "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/"}
+          ]
+        },
+        {
+          "product": "ConnectWise R1Soft Server Backup Manager en Continuity Backup",
+          "cves": ["CVE-2026-155756"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Door voorspelbare waarden in de aanmelding kan een aanvaller zich zonder login voordoen als de back-upserver en opdrachten laten uitvoeren op de back-upagent. Misbruik is niet gemeld.",
+          "steps": [
+            "Alle versies vóór 6.18.8 zijn getroffen: update naar 6.18.8 of hoger (zie bulletin van 18/12)",
+            "Laat TCP-poort 1167 van de agents alleen toe vanaf je eigen back-upserver",
+            "Kijk na of er agents rechtstreeks bereikbaar zijn vanaf het internet"
+          ],
+          "sources": [
+            {"label": "ConnectWise – R1Soft-bulletin (18/12)", "url": "https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin"},
+            {"label": "CVE-record CVE-2026-155756", "url": "https://www.cve.org/CVERecord?id=CVE-2026-155756"}
+          ]
+        },
+        {
+          "product": "Linux-kernel (IPv4 TCP)",
+          "cves": ["CVE-2026-98432"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Google Project Zero toont dat dit kernellek via een gewone TCP-verbinding kan worden uitgelokt, ook zonder Multipath TCP. Elke Linux-server die inkomende IPv4-verbindingen aanvaardt en nog niet bijgewerkt is, loopt dus risico. Misbruik in het wild is niet gemeld; het onderzoek gebruikte een aangepaste kernel.",
+          "steps": [
+            "Installeer een kernel met de fix: 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 of 7.2.10",
+            "Ubuntu 22.04: 5.15.0-203.213, 24.04: 6.8.0-149.149; Debian 12: 6.1.190-1, Debian 13: 6.12.113-1; RHEL: zie RHSB-2026-016",
+            "Herstart de server: alleen het pakket installeren is niet genoeg",
+            "Ga er niet van uit dat je veilig bent omdat Multipath TCP uit staat"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Linux-kernellek", "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"},
+            {"label": "CVE-record CVE-2026-98432", "url": "https://www.cve.org/CVERecord?id=CVE-2026-98432"}
+          ]
+        },
+        {
+          "product": "Xen Orchestra Appliance (beheer van XCP-ng-virtualisatie)",
+          "cves": ["CVE-2026-91974"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "De updatedienst van de appliance controleert niet of de gebruiker ingelogd is. Zo kan een aanvaller een vervalste update laten installeren en code uitvoeren als root. De fix bestaat sinds eind november; het CVE-nummer volgde nu. Misbruik is niet gemeld.",
+          "steps": [
+            "Controleer of xoa-updater op versie 0.53.0 of hoger staat en update de appliance",
+            "Laat de webinterface van Xen Orchestra alleen toe vanaf het beheernetwerk",
+            "Let op: een ouder login-lek in Xen Orchestra (november) wordt wél misbruikt; zorg ook voor 6.9.2 of 6.10.1 of hoger"
+          ],
+          "sources": [
+            {"label": "GitHub – advisory GHSA-49m6-wr7w-2vch", "url": "https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch"},
+            {"label": "CVE-record CVE-2026-91974", "url": "https://www.cve.org/CVERecord?id=CVE-2026-91974"}
+          ]
+        },
+        {
+          "product": "DrayTek Vigor2960 (router/VPN)",
+          "cves": ["CVE-2026-155969"],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via de switchbeheerfunctie in de webinterface kan een aanvaller opdrachten uitvoeren op de router. Volgens de score is daarvoor een login nodig. Aanvalscode is publiek, maar misbruik is niet bevestigd. Vorige week verschenen nog andere CVE's voor dezelfde firmware.",
+          "steps": [
+            "Update firmware 1.5.1.6 naar 1.5.1.7 of hoger",
+            "Laat de beheerinterface niet toe vanaf het internet",
+            "Wijzig zwakke of gedeelde beheerwachtwoorden"
+          ],
+          "sources": [
+            {"label": "CVE-record CVE-2026-155969", "url": "https://www.cve.org/CVERecord?id=CVE-2026-155969"},
+            {"label": "VulDB – CVE-2026-155969", "url": "https://vuldb.com/cve/CVE-2026-155969"}
+          ]
+        },
+        {
+          "product": "Snipe-IT (zelf gehost IT-inventarisbeheer)",
+          "cves": ["CVE-2026-156125"],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Is aanmelden via 'remote user' ingeschakeld met een headernaam die begint met HTTP_, dan kan iemand zonder login inloggen als elke gebruiker, ook als beheerder. De standaardinstelling is veilig. Misbruik is niet gemeld.",
+          "steps": [
+            "Update naar Snipe-IT 8.8.1 of hoger",
+            "Controleer de instelling login_remote_user_header_name: begint ze met HTTP_ (bv. HTTP_X_REMOTE_USER)? Zet dan remote-user-login uit tot je bijgewerkt hebt",
+            "Kijk recente aanmeldingen van beheerders na"
+          ],
+          "sources": [
+            {"label": "GitHub – advisory GHSA-hr9m-63rg-9v85", "url": "https://github.com/grokability/snipe-it/security/advisories/GHSA-hr9m-63rg-9v85"},
+            {"label": "CVE-record CVE-2026-156125", "url": "https://www.cve.org/CVERecord?id=CVE-2026-156125"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "Browsers op elke laptop en telefoon.",
+      "items": [
+        {
+          "product": "Google Chrome (desktop en Android)",
+          "cves": ["CVE-2026-155242", "CVE-2026-155245"],
+          "score": "",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een kwaadaardige webpagina kan via een kritiek lek in Chrome code uitvoeren buiten de beveiligde zandbak. De update verscheen op 17/12, na de update van 15/12. Google geeft geen CVSS-score en meldt geen misbruik.",
+          "steps": [
+            "Update naar Chrome 159.0.8154.112 (Linux) of 159.0.8154.112/.113 (Windows, Mac); Extended Stable: 156.0.8078.159",
+            "Android: update Chrome via Google Play naar 159.0.8154.112",
+            "Herstart de browser; zie je onder 'Over Google Chrome' een oudere versie, dan ben je niet beschermd",
+            "Edge en andere Chromium-browsers: controleer of er een update klaarstaat"
+          ],
+          "sources": [
+            {"label": "Google – Chrome-update (17/12)", "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html"},
+            {"label": "eSecurityPlanet – welke build is veilig", "url": "https://www.esecurityplanet.com/threats/news-chrome-security-update-december-17-2026/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WooCommerce-plugins en webservers.",
+      "items": [
+        {
+          "product": "WooCommerce-plugins: Abandoned Cart Lite, Advanced Local Pickup, Dynamic Pricing With Discount Rules",
+          "cves": ["CVE-2026-148814", "CVE-2026-150962", "CVE-2026-150818"],
+          "score": "8.8",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Drie populaire webshop-plugins controleren niet goed of een actie echt van de beheerder komt. Klikt een ingelogde beheerder op een vervalste link, dan kan een aanvaller instellingen wijzigen. Misbruik is niet gemeld.",
+          "steps": [
+            "Abandoned Cart Lite for WooCommerce: update naar 7.0.0 of hoger",
+            "Advanced Local Pickup for WooCommerce: update naar 1.9.6 of hoger",
+            "Dynamic Pricing With Discount Rules for WooCommerce: update naar 5.1.4 of hoger",
+            "Klik als ingelogde beheerder niet op onbekende links"
+          ],
+          "sources": [
+            {"label": "Patchstack – Abandoned Cart Lite", "url": "https://patchstack.com/database/wordpress/plugin/woocommerce-abandoned-cart/vulnerability/wordpress-abandoned-cart-lite-for-woocommerce-plugin-7-0-0-cross-site-request-forgery-csrf-vulnerability"},
+            {"label": "Patchstack – Advanced Local Pickup", "url": "https://patchstack.com/database/wordpress/plugin/advanced-local-pickup-for-woocommerce/vulnerability/wordpress-advanced-local-pickup-for-woocommerce-plugin-1-9-6-cross-site-request-forgery-csrf-vulnerability"},
+            {"label": "Patchstack – Dynamic Pricing With Discount Rules", "url": "https://patchstack.com/database/wordpress/plugin/aco-woo-dynamic-pricing/vulnerability/wordpress-dynamic-pricing-with-discount-rules-for-woocommerce-plugin-5-1-4-cross-site-request-forgery-csrf-vulnerability"}
+          ]
+        },
+        {
+          "product": "Apache Traffic Server (proxy en cache voor websites)",
+          "cves": ["CVE-2026-150577", "CVE-2026-150543", "CVE-2026-150536"],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Apache dicht 39 lekken. Via de zwaarste kan een aanvaller verzoeken langs de proxy smokkelen of toegangsregels op IP-adres omzeilen. Misbruik en publieke aanvalscode zijn niet gemeld.",
+          "steps": [
+            "Update 9.x naar 9.2.17",
+            "Update 10.1.x en 10.2.x naar 10.2.2 (er komt geen nieuwe 10.1-versie)",
+            "Kun je niet meteen updaten? Weiger aan je voorliggende proxy of WAF verzoeken met meer dan één Transfer-Encoding-header en schakel onnodige plugins uit"
+          ],
+          "sources": [
+            {"label": "The Hacker News – Apache Traffic Server", "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"}
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {"product": "Mitel MiCollab en MiVoice Business SVI", "fix": "MiCollab 10.3 HF1 (10.3.0.105), MiVB SVI R2.1.0.9-6", "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"},
+    {"product": "Acronis Backup-plugin voor cPanel & WHM", "fix": "1.9.3 HF5 (1.9.3.1039) en HF6 (1.9.3.1040)", "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html"},
+    {"product": "ConnectWise R1Soft Server Backup Manager", "fix": "6.18.8", "url": "https://www.connectwise.com/company/trust/security-bulletins/2026-12-18-r1soft-vulnerability-bulletin"},
+    {"product": "Linux-kernel", "fix": "5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56, 7.2.10", "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"},
+    {"product": "Google Chrome", "fix": "159.0.8154.112/.113; Extended Stable 156.0.8078.159", "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html"},
+    {"product": "Apache Traffic Server", "fix": "9.2.17, 10.2.2", "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"}
+  ]
+}
