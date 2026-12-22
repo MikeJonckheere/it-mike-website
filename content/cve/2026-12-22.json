@@ -1,0 +1,518 @@
+{
+  "date": "2026-12-22",
+  "period": "21/12 ochtend – 22/12 ochtend",
+  "headline": "Gestolen app-koppelingen openen Microsoft 365-omgevingen,",
+  "headline_em": "en Apple dicht een mogelijk misbruikt iPhone-lek.",
+  "summary": "Aanvallers gebruiken gestolen geheimen van Ivanti ITSM en ClickDimensions om in Microsoft-omgevingen van klanten binnen te raken. Apple bracht op 21/12 updates uit voor een iPhone-lek dat mogelijk gericht misbruikt is, en ook Movable Type en CatDV worden aangevallen. Verder zijn er belangrijke updates voor Keycloak, OpenWrt, UniFi Mobile Routers en enkele WordPress-plugins.",
+  "stats": {
+    "critical": 10,
+    "exploited": 5,
+    "fixes": 7
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Cloudkoppelingen, aanmelding",
+      "title_em": "& routers.",
+      "sub": "Voor wie Microsoft 365-koppelingen, een eigen aanmeldplatform, routers of Linux-servers beheert.",
+      "items": [
+        {
+          "product": "Ivanti ITSM Cloud (gestolen koppelingen met Microsoft 365)",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": true,
+          "status": "mitigation",
+          "what": "Aanvallers haalden bewaarde toegangsgegevens uit de clouddienst van Ivanti en meldden zich daarmee aan bij Microsoft 365-omgevingen van klanten. Zo'n koppeling heeft geen wachtwoord of MFA van een gebruiker nodig. Volgens Ivanti gaat het om een handvol klanten en is er geen bewijs voor een onbekend lek. De dienst ligt offline, zonder datum voor herstel.",
+          "steps": [
+            "Gebruik je Ivanti ITSM Cloud? Vervang meteen alle geheimen en wachtwoorden die je erin bewaarde, eerst die voor e-mail en aanmelding (Entra ID, LDAP, SAML)",
+            "Controleer of de oude geheimen echt niet meer werken",
+            "Kijk in Entra ID de aanmeldingen van service-principals na vanaf 17/12, vooral van apps met Mail.ReadWrite, Mail.Send of Directory.Read.All",
+            "Zoek naar geheimen die iemand aan je apps toevoegde en geef elke app alleen de rechten die ze nodig heeft"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – Ivanti zet ITSM Cloud offline",
+              "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+            },
+            {
+              "label": "The Hacker News – Microsoft over Storm-3429",
+              "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+            }
+          ]
+        },
+        {
+          "product": "Click / ClickDimensions (marketingtool voor Microsoft Dynamics 365)",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": true,
+          "status": "mitigation",
+          "what": "Sinds 18/12 misbruiken aanvallers app-geheimen van ClickDimensions-klanten om in hun Microsoft-cloud binnen te raken. Beveiligingsbedrijf Huntress zag dit bij 18 omgevingen. Het platform is uit voorzorg offline. Hoe de geheimen uitlekten, is nog niet bekend.",
+          "steps": [
+            "Verwijder in Entra ID het clientgeheim van de Click-app en maak voorlopig geen nieuw aan",
+            "Gebruik je de on-premises versie? Wijzig het wachtwoord van het serviceaccount",
+            "Kijk de aanmeldingen van de app na en zoek in al je apps naar geheimen die je niet zelf toevoegde: het oude geheim wissen volstaat dan niet",
+            "Zet MFA aan op het account dat eigenaar is van de app"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – ClickDimensions offline",
+              "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+            },
+            {
+              "label": "SecurityOnline – misbruikte clientgeheimen",
+              "url": "https://securityonline.info/clickdimensions-client-secrets-abused/"
+            }
+          ]
+        },
+        {
+          "product": "Keycloak (zelf gehost aanmeldplatform)",
+          "cves": [
+            "CVE-2026-127227"
+          ],
+          "score": "9.6",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie via een externe aanmelddienst een gewoon account heeft, kan inloggen als elke andere gebruiker, ook als beheerder en zonder MFA. De patch dateert van 15/12, maar er is nu publieke aanvalscode. Onderzoekers vermoeden misbruik; Red Hat en Keycloak bevestigen dat niet. Ook het Belgische CCB waarschuwt.",
+          "steps": [
+            "Update Keycloak naar 26.8.3 of hoger",
+            "Red Hat build of Keycloak: 26.4.19 of 26.6.10; Red Hat Single Sign-On: 7.6.15",
+            "Vooral dringend als gebruikers aanmelden via een externe dienst (identity brokering)",
+            "Vermoed je misbruik? Bewaar de logs, trek sessies in en kijk wijzigingen aan realms en beheerders na"
+          ],
+          "sources": [
+            {
+              "label": "CCB – waarschuwing Keycloak",
+              "url": "https://ccb.belgium.be/advisories/warning-critical-keycloak-authentication-bypass-leading-account-takeover-cve-2026-127227"
+            },
+            {
+              "label": "BleepingComputer – vermoedelijk misbruik",
+              "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+            },
+            {
+              "label": "CVE-record CVE-2026-127227",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-127227"
+            }
+          ]
+        },
+        {
+          "product": "OpenWrt (routerfirmware)",
+          "cves": [],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie de webinterface van de router kan bereiken, kan zonder login opdrachten uitvoeren als root. Standaard is die interface niet bereikbaar vanaf het internet, wel vanaf het interne netwerk. Een CVE-nummer is aangevraagd maar nog niet toegekend. Misbruik is niet gemeld.",
+          "steps": [
+            "Maak een back-up van de instellingen en update naar OpenWrt 25.12.7",
+            "Draai je nog 24.10? Die reeks wordt sinds september niet meer ondersteund: stap over naar 25.12.7",
+            "Sluit de webinterface af voor gastwifi, VPN-gebruikers en het internet"
+          ],
+          "sources": [
+            {
+              "label": "OpenWrt – aankondiging 25.12.7",
+              "url": "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html"
+            },
+            {
+              "label": "SecurityOnline – OpenWrt uhttpd",
+              "url": "https://securityonline.info/openwrt-uhttpd-vulnerability-25-12-7/"
+            }
+          ]
+        },
+        {
+          "product": "Ubiquiti UniFi Mobile Routers",
+          "cves": [
+            "CVE-2026-156816",
+            "CVE-2026-156817",
+            "CVE-2026-156818",
+            "CVE-2026-156819",
+            "CVE-2026-156820",
+            "CVE-2026-156821"
+          ],
+          "score": "7.2",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Zes lekken laten een aanvaller de mobiele router volledig overnemen. Voor vijf ervan heeft die al netwerktoegang en hoge rechten nodig, voor het zesde fysieke toegang tot het toestel. Andere UniFi-toestellen staan niet in deze meldingen. Misbruik is niet gemeld.",
+          "steps": [
+            "Update UniFi Mobile Routers naar 1.17.18 of hoger",
+            "Beperk wie beheerdersrechten heeft en gebruik sterke, unieke wachtwoorden met MFA",
+            "Plaats toestellen in voertuigen of op werven zo dat onbevoegden er niet bij kunnen"
+          ],
+          "sources": [
+            {
+              "label": "Ubiquiti – Security Advisory Bulletin 074",
+              "url": "https://community.ui.com/releases/Security-Advisory-Bulletin-074/54fce862-9199-4e30-aa8d-25099f0073e8"
+            },
+            {
+              "label": "CVE-record CVE-2026-156816",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156816"
+            },
+            {
+              "label": "CVE-record CVE-2026-156820",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156820"
+            }
+          ]
+        },
+        {
+          "product": "Webmin (webbeheer van Linux-servers)",
+          "cves": [
+            "CVE-2026-156569"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Een aanvaller kan zonder geldige login binnenraken als root. Dat lukt volgens onderzoekers alleen als twee opties aanstaan die standaard uit staan: volledige PAM-conversaties en aanmelden met accounts die enkel in PAM bestaan. Op 22/12 was er nog geen versie met de fix; die wordt verwacht in 2.690. Misbruik is niet gemeld.",
+          "steps": [
+            "Kijk in /etc/webmin/miniserv.conf of zowel pam_conv=1 als een regel pamany= voorkomt (Webmin 2.680 of ouder)",
+            "Zo ja: zet pam_conv=0 en herstart Webmin. Test daarna je logins, want sommige MFA-modules gebruiken deze optie",
+            "Laat poort 10000 alleen toe vanaf het beheernetwerk",
+            "Update zodra een versie na 2.680 verschijnt"
+          ],
+          "sources": [
+            {
+              "label": "Ostorlab – Webmin, voorwaarden en oplossing",
+              "url": "https://blog.ostorlab.co/webmin-pam-login-bypass-cve-2026-156569.html"
+            },
+            {
+              "label": "Brandefense – status van de fix",
+              "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-156569/"
+            },
+            {
+              "label": "CVE-record CVE-2026-156569",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156569"
+            }
+          ]
+        },
+        {
+          "product": "Quantum CatDV Server (beheer van video- en beeldarchieven)",
+          "cves": [
+            "CVE-2026-156441",
+            "CVE-2026-156442"
+          ],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Aanvallers maken zonder login een beheerdersaccount aan en krijgen zo toegang tot het archief. Quantum bevestigt misbruik bij een klant.",
+          "steps": [
+            "Update CatDV Server naar 10.8.1 of hoger",
+            "Kijk de lijst met gebruikers na en verwijder onbekende beheerders",
+            "Haal de server van het internet of zet hem achter een VPN"
+          ],
+          "sources": [
+            {
+              "label": "SecurityOnline – CatDV misbruikt",
+              "url": "https://securityonline.info/catdv-zero-day-cve-2026-156441-exploited/"
+            },
+            {
+              "label": "CVE-record CVE-2026-156441",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156441"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "iPhone, iPad, Mac en andere Apple-toestellen.",
+      "items": [
+        {
+          "product": "Apple iPhone, iPad, Mac en andere toestellen (updates van 21/12)",
+          "cves": [
+            "CVE-2026-145459",
+            "CVE-2026-114015",
+            "CVE-2026-145443"
+          ],
+          "score": "8.1",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuwe updates, een week na die van 15/12. Apple kreeg een melding dat een lek in de back-upfunctie van iPhones mogelijk misbruikt is in een zeer gerichte aanval op specifieke personen (score 7.0). Een tweede lek (score 8.1) raakt bijna alle Apple-toestellen: iemand op hetzelfde netwerk kan mogelijk je verkeer onderscheppen.",
+          "steps": [
+            "iPhone en iPad: update naar iOS/iPadOS 27.3.1 via Instellingen > Algemeen > Software-update",
+            "Oudere toestellen: iOS/iPadOS 18.7.13, iPadOS 26.7.5 of iPadOS 17.7.12",
+            "Mac: macOS 27.3.1, 26.7.5, 15.8.5 of 14.8.10; op macOS 26 en 15 ook Safari 27.3.1",
+            "Apple Watch: watchOS 27.3.1 of 26.6.2; Apple TV: tvOS 27.3.1",
+            "Beheer je toestellen centraal? Maak deze versies verplicht"
+          ],
+          "sources": [
+            {
+              "label": "Apple – iOS 27.3.1 en iPadOS 27.3.1",
+              "url": "https://support.apple.com/en-us/150281"
+            },
+            {
+              "label": "Apple – overzicht beveiligingsupdates",
+              "url": "https://support.apple.com/en-us/100100"
+            },
+            {
+              "label": "The Hacker News – iPhone-lek",
+              "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [
+        {
+          "product": "Oude IP-camera's: TRENDnet TV-IP121W en TV-IP751WIC, D-Link DCS-1100 en DCS-1130L",
+          "cves": [
+            "CVE-2026-156587",
+            "CVE-2026-156589",
+            "CVE-2026-156591"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "nopatch",
+          "what": "Via vaste ingebouwde wachtwoorden en andere lekken kan een aanvaller deze camera's op afstand overnemen. Bij de D-Link-modellen is daarvoor een login nodig. De aanvalscode is publiek. Het gaat om stokoude modellen; we vonden geen update. Misbruik is niet gemeld.",
+          "steps": [
+            "Kijk na of een van deze modellen nog ergens hangt, ook in magazijnen of bijgebouwen",
+            "Vervang ze door een model dat nog updates krijgt",
+            "Kan dat niet meteen? Zet ze op een apart netwerk zonder internettoegang en sluit port forwarding"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-156587",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156587"
+            },
+            {
+              "label": "CVE-record CVE-2026-156589",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156589"
+            },
+            {
+              "label": "CVE-record CVE-2026-156591",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156591"
+            },
+            {
+              "label": "TRENDnet – TV-IP751WIC (stopgezet)",
+              "url": "https://www.trendnet.com/support/product/tv-ip751wic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WordPress, WooCommerce, Joomla, Movable Type en webhosting.",
+      "items": [
+        {
+          "product": "Movable Type (websitebeheer/CMS)",
+          "cves": [
+            "CVE-2026-144980",
+            "CVE-2026-139968",
+            "CVE-2026-154040",
+            "CVE-2026-150519"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Aanvallers misbruiken een lek waarmee ze zonder login verborgen informatie uit de website halen (score 7.5). Dezelfde update dicht ook een zwaarder lek (score 9.8) waarmee iemand code kan uitvoeren op de server; daarvan is geen misbruik gemeld.",
+          "steps": [
+            "Update naar Movable Type 9.3.3, 9.0.13 of 8.8.9; Premium: 9.3.3, 9.0.13 of 2.21",
+            "Oudere versies vanaf 5.1 zijn ook kwetsbaar maar krijgen geen fix: stap over naar een ondersteunde versie",
+            "Kun je niet meteen updaten? Schakel de Data API uit en beperk mt.cgi en mt-data-api.cgi tot vertrouwde IP-adressen",
+            "Zoek in de logs naar verdachte verzoeken aan mt-data-api.cgi"
+          ],
+          "sources": [
+            {
+              "label": "JVN – Movable Type",
+              "url": "https://jvn.jp/en/jp/JVN87281170/index.html"
+            },
+            {
+              "label": "Six Apart – beveiligingsupdate",
+              "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+            },
+            {
+              "label": "SecurityOnline – Movable Type misbruikt",
+              "url": "https://securityonline.info/movable-type-vulnerability-cve-2026-144980/"
+            }
+          ]
+        },
+        {
+          "product": "Bricksforge (WordPress-plugin voor Bricks Builder)",
+          "cves": [
+            "CVE-2026-147724"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via een publiek formulier dat zip-bestanden aanvaardt, kan iemand zonder login een kwaadaardig bestand uploaden en de website overnemen. Bronnen noemen 4.1.1 als veilige versie, maar niet elke databank vermeldt die fix al. Misbruik is niet gemeld.",
+          "steps": [
+            "Update Bricksforge 4.1.0 of ouder naar 4.1.1 of hoger",
+            "Laat in formulieren geen zip-bestanden toe",
+            "Zoek in wp-content/uploads/bricksforge/models/ naar .php-bestanden: die horen daar niet"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-147724",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-147724"
+            },
+            {
+              "label": "Wordfence – Bricksforge",
+              "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5bd39b84-0798-4b15-93fa-701bcaa99dac"
+            }
+          ]
+        },
+        {
+          "product": "WordPress-plugins WooCommerce Live Preview en PasswordFree",
+          "cves": [
+            "CVE-2026-87751",
+            "CVE-2026-86704"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via WooCommerce Live Preview kan iedereen zonder login bestanden uploaden en code uitvoeren. Via PasswordFree kan iemand inloggen als elke gebruiker, ook als beheerder. Misbruik is niet gemeld, maar voor WooCommerce Live Preview komt de aanvalscode op 25/12 publiek.",
+          "steps": [
+            "WooCommerce Live Preview: update vóór 25/12 naar 3.0.0 of hoger",
+            "PasswordFree: update naar 1.1.8 of hoger",
+            "Gebruik je de plugin niet meer? Verwijder ze volledig",
+            "Kijk na of er onbekende beheerders zijn bijgekomen"
+          ],
+          "sources": [
+            {
+              "label": "WPScan – WooCommerce Live Preview",
+              "url": "https://wpscan.com/vulnerability/e6ba031f-261a-4b16-9a66-d00a11a06a4a/"
+            },
+            {
+              "label": "WPScan – PasswordFree",
+              "url": "https://wpscan.com/vulnerability/ff9d3053-be3e-4cb9-903e-cea48be9eb15/"
+            }
+          ]
+        },
+        {
+          "product": "Yoast SEO (gratis versie, WordPress-plugin)",
+          "cves": [
+            "CVE-2026-120413"
+          ],
+          "score": "",
+          "severity": "medium",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie het adres van een privépagina kent of raadt, kan zonder login de titel, auteur, datum en een stukje van de tekst lezen. De website zelf kan er niet mee overgenomen worden. Misbruik is niet gemeld.",
+          "steps": [
+            "Update Yoast SEO naar 28.9 of hoger (29.1 is al beschikbaar)",
+            "Zet automatische updates aan voor deze plugin",
+            "Bewaar geen gevoelige informatie in privé- of conceptpagina's op je website"
+          ],
+          "sources": [
+            {
+              "label": "JVN – Yoast SEO",
+              "url": "https://jvn.jp/en/jp/JVN76673568/index.html"
+            }
+          ]
+        },
+        {
+          "product": "Sitejet Builder voor cPanel (websitebouwer bij webhosting)",
+          "cves": [
+            "CVE-2026-152738"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een aanvaller kan op afstand en zonder login opdrachten uitvoeren met de rechten van het hostingaccount. We vonden geen meldingen van misbruik.",
+          "steps": [
+            "Beheer je zelf een cPanel-server? Update Sitejet Builder naar 4.15.6 of hoger",
+            "Staat je website bij een hostingbedrijf? Vraag of de update al geïnstalleerd is"
+          ],
+          "sources": [
+            {
+              "label": "cPanel – CVE-2026-152738",
+              "url": "https://support.cpanel.net/hc/en-us/articles/45887408663063-Vulnerability-CVE-2026-152738-Unauthenticated-Remote-Code-Execution-in-Sitejet-Builder-for-cPanel"
+            },
+            {
+              "label": "CVE-record CVE-2026-152738",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-152738"
+            }
+          ]
+        },
+        {
+          "product": "JoomCCK (extensie voor Joomla)",
+          "cves": [
+            "CVE-2026-154683",
+            "CVE-2026-154684",
+            "CVE-2026-154685"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Drie lekken laten bezoekers zonder login opdrachten uitvoeren op de server, de database uitlezen of zichzelf beheerder maken. Sommige lekken spelen alleen als je bepaalde velden gebruikt. Misbruik is niet gemeld.",
+          "steps": [
+            "Update JoomCCK naar 6.4.5 of hoger",
+            "Controleer in Joomla of er onbekende Super Users zijn",
+            "Gebruik je de extensie niet meer? Verwijder ze"
+          ],
+          "sources": [
+            {
+              "label": "GitHub – advisory GHSA-9c5m-pmpw-rj9f",
+              "url": "https://github.com/JoomCoder-com/JoomCCK/security/advisories/GHSA-9c5m-pmpw-rj9f"
+            },
+            {
+              "label": "CVE-record CVE-2026-154683",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-154683"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "product": "Apple iOS, iPadOS, macOS, watchOS, tvOS",
+      "fix": "iOS/iPadOS 27.3.1 en 18.7.13; macOS 27.3.1, 26.7.5, 15.8.5, 14.8.10",
+      "url": "https://support.apple.com/en-us/100100"
+    },
+    {
+      "product": "OpenWrt",
+      "fix": "25.12.7",
+      "url": "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html"
+    },
+    {
+      "product": "Ubiquiti UniFi Mobile Routers",
+      "fix": "1.17.18",
+      "url": "https://community.ui.com/releases/Security-Advisory-Bulletin-074/54fce862-9199-4e30-aa8d-25099f0073e8"
+    },
+    {
+      "product": "Quantum CatDV Server",
+      "fix": "10.8.1",
+      "url": "https://securityonline.info/catdv-zero-day-cve-2026-156441-exploited/"
+    },
+    {
+      "product": "Movable Type",
+      "fix": "9.3.3, 9.0.13, 8.8.9; Premium 9.3.3, 9.0.13, 2.21",
+      "url": "https://jvn.jp/en/jp/JVN87281170/index.html"
+    },
+    {
+      "product": "Sitejet Builder voor cPanel",
+      "fix": "4.15.6",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-152738"
+    },
+    {
+      "product": "JoomCCK voor Joomla",
+      "fix": "6.4.5",
+      "url": "https://github.com/JoomCoder-com/JoomCCK/security/advisories/GHSA-9c5m-pmpw-rj9f"
+    }
+  ]
+}
