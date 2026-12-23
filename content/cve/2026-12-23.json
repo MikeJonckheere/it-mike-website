@@ -1,0 +1,448 @@
+{
+  "date": "2026-12-23",
+  "period": "22/12 ochtend – 23/12 ochtend",
+  "headline": "Aanvalscode voor Samba staat online,",
+  "headline_em": "en CISA bevestigt misbruik van het iPhone-lek.",
+  "summary": "Voor een lek in Samba, waarmee aanvallers zonder login wachtwoordhashes stelen, circuleert nu werkende aanvalscode. CISA bevestigt dat het iPhone-lek van eerder deze week misbruikt wordt, en via een lek in een HTML-validator werd W3C gehackt. Verder zijn er belangrijke updates voor Proxmox, Grafana en iCagenda; voor RUCKUS-switches is er nog geen patch.",
+  "stats": {
+    "critical": 9,
+    "exploited": 2,
+    "fixes": 6
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Servers, switches",
+      "title_em": "& routers.",
+      "sub": "Voor wie Linux-servers, virtualisatie, netwerkapparatuur of vergadertoestellen beheert.",
+      "items": [
+        {
+          "product": "Samba (bestandsdeling op Linux-servers)",
+          "cves": [
+            "CVE-2026-125632"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Wie de Samba-server via het netwerk kan bereiken, kan zonder login stukken geheugen uitlezen en zo wachtwoordhashes stelen. De patch dateert van 17/12, maar nu staat ook werkende aanvalscode online. Samba geeft een score van 9.8, andere bronnen 7.5. Misbruik is niet bevestigd.",
+          "steps": [
+            "Update Samba naar 4.25.4, 4.24.11 of 4.23.15, of installeer het pakket van je Linux-distributie, en herstart de Samba-diensten",
+            "Ubuntu 22.04, 24.04 en 26.04 en Debian 13 hebben een fix; Debian 12 stond op 23/12 nog als kwetsbaar",
+            "Laat poorten 139 en 445 alleen toe voor vertrouwde toestellen, nooit vanaf het internet",
+            "Kun je nog niet updaten? 'restrict anonymous = 2' blokkeert aanvallen zonder login, maar niet door iemand met een account. Oudere toestellen kunnen hierdoor problemen krijgen",
+            "NAS in gebruik? Veel NAS-toestellen gebruiken Samba. Wij vonden nog geen advies van Synology of QNAP: hou hun updates in het oog"
+          ],
+          "sources": [
+            {
+              "label": "Samba – advisory CVE-2026-125632",
+              "url": "https://www.samba.org/samba/security/CVE-2026-125632.html"
+            },
+            {
+              "label": "SecurityOnline – aanvalscode publiek",
+              "url": "https://securityonline.info/samba-svcctl-vulnerability-cve-2026-125632-poc/"
+            },
+            {
+              "label": "Ubuntu – status per versie",
+              "url": "https://ubuntu.com/security/CVE-2026-125632"
+            },
+            {
+              "label": "Debian – status per versie",
+              "url": "https://security-tracker.debian.org/tracker/CVE-2026-125632"
+            }
+          ]
+        },
+        {
+          "product": "Proxmox VE (virtualisatie)",
+          "cves": [
+            "CVE-2026-157312",
+            "CVE-2026-157866",
+            "CVE-2026-157310",
+            "CVE-2026-157311",
+            "CVE-2026-157313"
+          ],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een gebruiker die alleen de console van één container mag openen, kan de hele Proxmox-server overnemen. Een account met consolerechten is dus wel nodig. De technische details zijn publiek; misbruik is niet gemeld.",
+          "steps": [
+            "Werk op elke node alle pakketten bij; je hebt minstens spiceterm 3.4.3 en vncterm 1.9.3 nodig",
+            "Sluit daarna openstaande consolesessies, want die draaien nog op de oude code",
+            "Geef de rechten VM.Console en Sys.Console alleen aan mensen die je de hele server toevertrouwt",
+            "Nog op Proxmox VE 8? Volgens SecurityOnline is de ondersteuning gestopt en is er geen fix aangekondigd: plan de overstap naar versie 9"
+          ],
+          "sources": [
+            {
+              "label": "Proxmox – advisory PSA-2026-00144-1",
+              "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878811"
+            },
+            {
+              "label": "John Jean – technische uitleg",
+              "url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/"
+            },
+            {
+              "label": "SecurityOnline – Proxmox VE",
+              "url": "https://securityonline.info/proxmox-ve-vulnerability-cve-2026-157312/"
+            }
+          ]
+        },
+        {
+          "product": "RUCKUS ICX-switches (FastIron)",
+          "cves": [],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Elf lekken in de software van deze netwerkswitches. Via de ergste kan een aanvaller zonder login de switch overnemen. Er is nog geen patch: RUCKUS plant die tussen 4 en 29 januari 2027. Er zijn geen CVE-nummers vermeld en er is geen misbruik gemeld.",
+          "steps": [
+            "Schakel SNMP uit met 'no snmp-server', of laat het alleen toe vanaf je beheertoestellen",
+            "Schakel de webinterface uit met 'web-management disable' en wijzig daarna de lokale beheerderswachtwoorden",
+            "Laat beheer van de switch alleen toe vanaf vertrouwde adressen. Zet eerst je eigen beheertoestel op de lijst, anders sluit je jezelf buiten",
+            "Plan in januari een onderhoudsmoment voor de nieuwe firmware"
+          ],
+          "sources": [
+            {
+              "label": "RUCKUS – bulletin 20261216-1 (SNMP)",
+              "url": "https://support.ruckuswireless.com/security_bulletins/344"
+            },
+            {
+              "label": "RUCKUS – bulletin 20261216-2 (webinterface)",
+              "url": "https://support.ruckuswireless.com/security_bulletins/345"
+            },
+            {
+              "label": "RUCKUS – bulletin 20261216-3 (netwerk)",
+              "url": "https://support.ruckuswireless.com/security_bulletins/346"
+            },
+            {
+              "label": "SecurityOnline – data van de fixes",
+              "url": "https://securityonline.info/ruckus-icx-vulnerabilities-fastiron/"
+            }
+          ]
+        },
+        {
+          "product": "Grafana (dashboards en monitoring)",
+          "cves": [
+            "CVE-2026-142621"
+          ],
+          "score": "9.2",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Iemand met alleen kijkrechten kan de server laten crashen en mogelijk eigen code uitvoeren. Staat anoniem bekijken aan, dan is zelfs geen account nodig. Vanaf Grafana 13.1.0 staat de kwetsbare functie standaard aan. Misbruik is niet gemeld.",
+          "steps": [
+            "Update naar 13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16 of 12.4.18",
+            "Kun je niet meteen updaten? Schakel de functie 'sqlExpressions' uit",
+            "Zet anonieme toegang uit en plaats Grafana niet rechtstreeks op het internet"
+          ],
+          "sources": [
+            {
+              "label": "Grafana – advisory CVE-2026-142621",
+              "url": "https://grafana.com/security/security-advisories/cve-2026-142621"
+            },
+            {
+              "label": "ForeThreat – versies met de fix",
+              "url": "https://forethreat.com/news/grafana-sql-expressions-rce-cve-2026-142621/"
+            }
+          ]
+        },
+        {
+          "product": "GL.iNet-routers en KVM-toestellen",
+          "cves": [
+            "CVE-2026-156901",
+            "CVE-2026-156898"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via de functie AstroWarp kan een aanvaller op afstand opdrachten uitvoeren als root, ook als die functie uit staat. Aanvalscode is publiek. Bronnen noemen verschillende versies als veilig; neem daarom de nieuwste firmware voor jouw model. Misbruik is niet gemeld.",
+          "steps": [
+            "Installeer de nieuwste firmware. Voor GL-MT3000 en GL-MT6000 is dat minstens 4.11.4",
+            "GL-AX1800, GL-AXT1800, GL-SFT1200, GL-X3000 en GL-XE3000: minstens 4.8.5",
+            "Maak de beheerpagina niet bereikbaar vanaf het internet of vanaf gastwifi"
+          ],
+          "sources": [
+            {
+              "label": "ForeThreat – versies per model",
+              "url": "https://forethreat.com/news/glinet-astrowarp-cve-2026-156901/"
+            },
+            {
+              "label": "CVE-record CVE-2026-156901",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156901"
+            },
+            {
+              "label": "CVE-record CVE-2026-156898",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156898"
+            }
+          ]
+        },
+        {
+          "product": "Yealink MeetingBar A40 en CTP25 (vergaderzalen)",
+          "cves": [
+            "CVE-2026-156447"
+          ],
+          "score": "9.6",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een aanvaller op hetzelfde netwerk kan gevoelige gegevens van het toestel lezen of bestanden overschrijven. Yealink spreekt zichzelf tegen: de tekst zegt dat geldige inloggegevens nodig zijn, de score gaat uit van geen login. De melding dateert van 15/12 en kreeg nu een CVE-nummer. Misbruik is niet gemeld.",
+          "steps": [
+            "MeetingBar A40: update naar 289.320.0.106 of hoger",
+            "CTP25: update naar 311.320.0.137 of hoger",
+            "Zet vergadertoestellen op een apart netwerk, los van gastwifi en kantoortoestellen"
+          ],
+          "sources": [
+            {
+              "label": "Yealink – beveiligingsbulletin",
+              "url": "https://www.yealink.com/en/trust-center/security-bulletins/arbitrary-file-read-and-write-vulnerability-in-file-transfer-of-yealink-devices"
+            },
+            {
+              "label": "CVE-record CVE-2026-156447",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156447"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "iPhone en iPad.",
+      "items": [
+        {
+          "product": "Apple iPhone en iPad (update van 21/12)",
+          "cves": [
+            "CVE-2026-145459"
+          ],
+          "score": "7.0",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuws over een eerder gemeld lek: de Amerikaanse overheidsdienst CISA zette het op 22/12 op de lijst van kwetsbaarheden die actief misbruikt worden. Apple sprak van een mogelijk, zeer gericht misbruik tegen specifieke personen. Het lek zit in de back-upfunctie.",
+          "steps": [
+            "Update naar iOS/iPadOS 27.3.1 via Instellingen > Algemeen > Software-update",
+            "Oudere toestellen: iOS/iPadOS 18.7.13, iPadOS 26.7.5 of iPadOS 17.7.12",
+            "Beheer je toestellen centraal? Maak deze versies verplicht en kijk na welke toestellen achterblijven"
+          ],
+          "sources": [
+            {
+              "label": "CISA – toegevoegd aan KEV op 22/12",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "Apple – iOS 27.3.1 en iPadOS 27.3.1",
+              "url": "https://support.apple.com/en-us/150281"
+            },
+            {
+              "label": "Apple – overzicht beveiligingsupdates",
+              "url": "https://support.apple.com/en-us/100100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [
+        {
+          "product": "IP-camera's: D-Link DCS-933L en Edimax IC-5150W, IC-5160GC, IC-7113W en IC-3140W",
+          "cves": [
+            "CVE-2026-156354",
+            "CVE-2026-156910"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": false,
+          "status": "nopatch",
+          "what": "Een aanvaller kan deze camera's op afstand overnemen. Bij de D-Link is geen login nodig, bij de Edimax-modellen (tot en met versie 3.10) wel een gewoon account. De aanvalscode is publiek. D-Link ondersteunt de DCS-933L al sinds eind 2021 niet meer; Edimax reageerde niet op de melding. Misbruik is niet gemeld.",
+          "steps": [
+            "Kijk na of een van deze modellen nog ergens hangt, ook in bijgebouwen",
+            "Vervang ze door een model dat nog updates krijgt",
+            "Kan dat niet meteen? Zet ze op een apart netwerk zonder internettoegang en sluit port forwarding",
+            "Wijzig bij Edimax alle wachtwoorden en verwijder overbodige accounts"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-156354",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156354"
+            },
+            {
+              "label": "CVE-record CVE-2026-156910",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-156910"
+            },
+            {
+              "label": "D-Link – DCS-933L (stopgezet)",
+              "url": "https://www.dlink.com/uk/en/products/dcs-933l-day-night-network-camera"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WordPress, WooCommerce, Joomla en webservers.",
+      "items": [
+        {
+          "product": "Nu HTML Checker (zelf gehoste HTML-validator)",
+          "cves": [],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Aanvallers braken via dit lek in bij webstandaardenorganisatie W3C en stalen er onder meer wachtwoordhashes. Wie de validator als webdienst draait, loopt hetzelfde risico: een aanvaller kan zonder login opdrachten uitvoeren op de server. Er is nog geen CVE-nummer.",
+          "steps": [
+            "Draai je de checker als webdienst (vnu.jar, vnu.war, npm of Docker)? Update naar 26.12.22",
+            "Kijk de server na op sporen van inbraak en vervang sleutels en wachtwoorden die erop staan",
+            "Laat de dienst niet openstaan voor het internet als dat niet nodig is",
+            "Heb je een W3C-account? Stel een nieuw wachtwoord in, ook op andere sites waar je hetzelfde gebruikte"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – inbraak bij W3C",
+              "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+            },
+            {
+              "label": "SecurityOnline – datalek W3C",
+              "url": "https://securityonline.info/w3c-data-breach/"
+            }
+          ]
+        },
+        {
+          "product": "iCagenda (agenda-extensie voor Joomla)",
+          "cves": [
+            "CVE-2026-154499",
+            "CVE-2026-154500"
+          ],
+          "score": "9.2",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "In de goedkeuringsmail voor nieuwe evenementen stond een link met daarin de wachtwoordhash van de ontvanger. Wie die link of hash heeft, kan daarmee inloggen, ook in het beheer van de website. Misbruik is niet gemeld.",
+          "steps": [
+            "Joomla 4, 5 en 6: update iCagenda naar 4.0.19",
+            "Joomla 3 met iCagenda PRO: update naar 3.9.18",
+            "Laat wie zulke mails kreeg een nieuw wachtwoord instellen en zet MFA aan",
+            "Kun je niet meteen updaten? Schakel de Autologin-plugin van iCagenda uit"
+          ],
+          "sources": [
+            {
+              "label": "iCagenda – wijzigingen in 4.0.19",
+              "url": "https://www.icagenda.com/docs/changelog/icagenda-4-0-19"
+            },
+            {
+              "label": "CVE-record CVE-2026-154499",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-154499"
+            }
+          ]
+        },
+        {
+          "product": "WordPress-plugins Pods, eCommerce Product Catalog, Dokan en Event Booking Manager",
+          "cves": [
+            "CVE-2026-97021",
+            "CVE-2026-96569",
+            "CVE-2026-151991",
+            "CVE-2026-141366",
+            "CVE-2026-151963"
+          ],
+          "score": "7.5",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Via Pods en eCommerce Product Catalog kan iemand zonder login gegevens uit de database halen; bij Pods alleen met een bepaalde instelling. Via Pods, Dokan en Event Booking Manager kan een bezoeker kwaadaardige code in de website plaatsen. De updates bestonden al, de details zijn nu publiek. Misbruik is niet gemeld.",
+          "steps": [
+            "Pods: update 3.3.9.2 of ouder naar 3.3.9.5",
+            "eCommerce Product Catalog: update 3.7.0 of ouder naar 3.7.2",
+            "Dokan: update 5.3.8 of ouder naar 5.3.11",
+            "Event Booking Manager for WooCommerce: update 5.7.18 of ouder naar 5.7.20",
+            "Zet automatische updates aan en verwijder plugins die je niet gebruikt"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-97021",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-97021"
+            },
+            {
+              "label": "CVE-record CVE-2026-151991",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-151991"
+            },
+            {
+              "label": "CVE-record CVE-2026-141366",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-141366"
+            },
+            {
+              "label": "CVE-record CVE-2026-151963",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-151963"
+            },
+            {
+              "label": "WordPress.org – Pods, wijzigingen",
+              "url": "https://wordpress.org/plugins/pods/#developers"
+            }
+          ]
+        },
+        {
+          "product": "ModSecurity (firewall voor websites)",
+          "cves": [],
+          "score": "7.5",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Met één klein verzoek kan een aanvaller zonder login de webserver laten vastlopen. Sommige lekken laten ook aanvallen langs de firewall glippen. Wie vorige week al updatete naar 2.9.16 of 3.0.18, moet opnieuw updaten. Er zijn geen CVE-nummers en er is geen misbruik gemeld.",
+          "steps": [
+            "Beheer je zelf een webserver? Update mod_security2 naar 2.9.17 of libmodsecurity3 naar 3.0.19",
+            "Alleen 'DetectionOnly' aanzetten beschermt niet",
+            "Staat je website bij een hostingbedrijf? Vraag of de update gepland is"
+          ],
+          "sources": [
+            {
+              "label": "SecurityOnline – ModSecurity 2.9.17",
+              "url": "https://securityonline.info/modsecurity-vulnerabilities-2-9-17/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "product": "Proxmox VE",
+      "fix": "spiceterm 3.4.3 en vncterm 1.9.3",
+      "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878811"
+    },
+    {
+      "product": "Grafana",
+      "fix": "13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16, 12.4.18",
+      "url": "https://forethreat.com/news/grafana-sql-expressions-rce-cve-2026-142621/"
+    },
+    {
+      "product": "iCagenda voor Joomla",
+      "fix": "4.0.19; PRO voor Joomla 3: 3.9.18",
+      "url": "https://www.icagenda.com/docs/changelog"
+    },
+    {
+      "product": "Nu HTML Checker",
+      "fix": "26.12.22",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    },
+    {
+      "product": "ModSecurity",
+      "fix": "mod_security2 2.9.17; libmodsecurity3 3.0.19",
+      "url": "https://securityonline.info/modsecurity-vulnerabilities-2-9-17/"
+    },
+    {
+      "product": "Microsoft Edge (21/12)",
+      "fix": "159.0.4402.78",
+      "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security"
+    }
+  ]
+}
