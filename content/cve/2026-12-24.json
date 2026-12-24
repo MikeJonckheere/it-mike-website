@@ -1,0 +1,490 @@
+{
+  "date": "2026-12-24",
+  "period": "23/12 ochtend – 24/12 ochtend",
+  "headline": "Aanvallers zoeken massaal naar oude WordPress-plugins,",
+  "headline_em": "en koelsystemen van CAREL worden misbruikt.",
+  "summary": "Een aanvaller scant op grote schaal WordPress-sites met verouderde uploadplugins en plaatst er achterdeurtjes. Ook lekken in CAREL-koelsturingen, Evidian, Trellix HX, Forgejo en Movable Type worden actief misbruikt. Gebruik je YOOtheme Pro? Update vandaag nog, ook als je dat vorige week al deed.",
+  "stats": {
+    "critical": 12,
+    "exploited": 7,
+    "fixes": 6
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Servers, back-up",
+      "title_em": "& gebouwbeheer.",
+      "sub": "Voor wie servers, back-ups, aanmeldplatformen, NAS-toestellen of koel- en klimaatsystemen beheert.",
+      "items": [
+        {
+          "product": "CAREL boss, boss one, boss micro en boss mini (beheer van koeling en klimaat)",
+          "cves": [
+            "CVE-2026-149358"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een ingebouwd beheerdersaccount heeft voorspelbare inloggegevens. Wie de webpagina van het toestel kan bereiken, kan temperaturen, schema's en alarmen aanpassen. CAREL zag misbruik in november 2026; de update bestaat al sinds het voorjaar. Relevant voor winkels, horeca en gebouwen met centrale koeling of HVAC.",
+          "steps": [
+            "boss, boss one en boss micro: installeer Service Pack 1.15.0 of hoger",
+            "boss mini: installeer Service Pack 1.15.0 met hotfix 20260501 of hoger",
+            "Haal het toestel van het internet en gebruik een VPN voor beheer op afstand",
+            "Kijk na op onbekende logins en gewijzigde instellingen; bewaar eerst de logs",
+            "Doet je koeltechnicus het beheer? Vraag of de update geïnstalleerd is. Versie 2.x is niet kwetsbaar"
+          ],
+          "sources": [
+            {
+              "label": "CAREL – advisory 26073 (pdf)",
+              "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory"
+            },
+            {
+              "label": "CERT-FR – misbruik bevestigd",
+              "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750"
+            },
+            {
+              "label": "SecurityOnline – CAREL boss",
+              "url": "https://securityonline.info/carel-boss-vulnerability-cve-2026-149358/"
+            }
+          ]
+        },
+        {
+          "product": "Evidian Web Access Manager (aanmeldplatform)",
+          "cves": [
+            "CVE-2026-146670"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Een aanvaller kan zonder login een eigen beveiligingssleutel koppelen aan het account van iemand anders en daarna als die persoon inloggen. Het Franse CERT-FR bevestigt misbruik sinds 5 december; in de beoordeling van CISA van 23/12 staat nog geen misbruik.",
+          "steps": [
+            "Kwetsbaar zijn versies 9.0.7.5 tot en met 9.0.9.10. Stap over naar een bijgewerkte Evolution 10: 9.0.10.8 (HotFix 2), 9.0.10.9 (PL1), 9.0.10.12 (PL2), 9.0.10.14 (PL3) of 9.0.10.15 (PL4)",
+            "Kun je niet meteen updaten? Zet de dienst 'WebAuthn registration' op Locked en blokkeer de WebAuthn-API zoals in het CVE-record staat",
+            "Kijk alle geregistreerde beveiligingssleutels na en verwijder wat je niet herkent: de update doet dat niet noodzakelijk",
+            "Doorzoek de logs vanaf 5 december op 'xpadmin/webauthn/api/'"
+          ],
+          "sources": [
+            {
+              "label": "CERT-FR – misbruik bevestigd",
+              "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1751/"
+            },
+            {
+              "label": "CVE-record CVE-2026-146670",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-146670"
+            },
+            {
+              "label": "SecurityOnline – Evidian WAM",
+              "url": "https://securityonline.info/cve-2026-146670-evidian-web-access-manager-exploited/"
+            }
+          ]
+        },
+        {
+          "product": "Trellix HX (beheerserver voor endpointbeveiliging)",
+          "cves": [
+            "CVE-2026-13403",
+            "CVE-2026-107105",
+            "CVE-2026-107101"
+          ],
+          "score": "10.0",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Aanvallers kunnen zonder login opdrachten uitvoeren op de server die de beveiligingsagents beheert. Trellix bevestigt misbruik bij een klein aantal klanten, maar zegt niet via welk lek. Volgens het Nederlandse NCSC zijn alle drie de lekken misbruikt.",
+          "steps": [
+            "Kijk de versie van 'Security Content' na; de automatische update bereikte alleen toestellen die online waren",
+            "HX Primary 10.0.5, 10.0.4, 10.0.2, 10.0.1 en 5.3.3: minstens 999.108; 5.3.0 tot 5.3.2: minstens 999.109",
+            "HX-DMZ 10.0.4 en 10.0.5: minstens 999.110 plus HX-DMZ Hotfix 1. Koppel het toestel eerst los",
+            "Managed Defense-klanten hebben 999.208, 999.209 of 999.210 nodig",
+            "Haal de server van het internet en vraag Trellix naar de sporen van inbraak: updaten bewijst niet dat het systeem schoon is"
+          ],
+          "sources": [
+            {
+              "label": "SecurityOnline – Trellix HX",
+              "url": "https://securityonline.info/trellix-hx-zero-day-cve-2026-13403/"
+            },
+            {
+              "label": "NCSC Nederland – NCSC-2026-0568",
+              "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0568.html"
+            },
+            {
+              "label": "CVE-record CVE-2026-13403",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-13403"
+            }
+          ]
+        },
+        {
+          "product": "Forgejo (zelf gehoste Git-server)",
+          "cves": [
+            "CVE-2026-159194"
+          ],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Iemand met een gewoon account kan eigen automatische taken laten draaien en zo opgeslagen wachtwoorden en sleutels van een project stelen. Het lek werd gebruikt tegen Forgejo zelf op het platform Codeberg. Volgens Codeberg zijn daar geen andere gebruikers getroffen.",
+          "steps": [
+            "Update naar Forgejo 17.0.5 of 15.0.15 (LTS) en herstart de dienst",
+            "Versie 16 krijgt geen fix meer: stap over naar 17.0.5",
+            "Kun je niet meteen updaten? Zet in app.ini onder [actions] ENABLED=false",
+            "Zet open registratie uit als die niet nodig is",
+            "Vervang de geheimen van je projecten en kijk verdachte pull requests na"
+          ],
+          "sources": [
+            {
+              "label": "Forgejo – release notes 17.0.5",
+              "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md"
+            },
+            {
+              "label": "SecurityOnline – Forgejo",
+              "url": "https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/"
+            },
+            {
+              "label": "CVE-record CVE-2026-159194",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-159194"
+            }
+          ]
+        },
+        {
+          "product": "Dell PowerProtect Data Manager (back-up)",
+          "cves": [
+            "CVE-2026-151372",
+            "CVE-2026-151393",
+            "CVE-2026-151373",
+            "CVE-2026-152028",
+            "CVE-2026-131109"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Dell dicht 60 lekken in deze back-upsoftware. Door het ergste, een vaste sleutel in het product, kan een aanvaller zonder login binnen op de back-upserver. Misbruik is niet gemeld.",
+          "steps": [
+            "Update de server naar 20.4.0.0; alle oudere versies zijn kwetsbaar",
+            "Werk ook alle back-upagents bij naar dezelfde versie",
+            "Laat de back-upserver alleen bereikbaar zijn vanaf je beheertoestellen",
+            "Zorg voor een kopie van je back-ups die losstaat van het netwerk"
+          ],
+          "sources": [
+            {
+              "label": "SecurityOnline – Dell PPDM",
+              "url": "https://securityonline.info/dell-powerprotect-data-manager-cve-2026-151372/"
+            },
+            {
+              "label": "Dell – advisory DSA-2026-545",
+              "url": "https://www.dell.com/support/kbdoc/en-us/000542986/dsa-2026-545-security-update-for-dell-powerprotect-data-manager-multiple-vulnerabilities"
+            }
+          ]
+        },
+        {
+          "product": "MongoDB Ops Manager (databankbeheer)",
+          "cves": [
+            "CVE-2026-155101"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een aanvaller kan zonder login het wachtwoord van een ander lokaal account wijzigen, ook dat van de hoofdbeheerder. Dat werkt als zelfregistratie aan staat, en dat is de standaard. De update dateert van 3/12; nu staat er aanvalscode online, waarvan de werking niet bevestigd is. Misbruik is niet gemeld.",
+          "steps": [
+            "Update naar Ops Manager 8.0.29 of 9.0.3",
+            "Zet 'mms.user.invitationOnly' op true. Dat verkleint het risico, maar vervangt de update niet",
+            "Kijk in de auditlogs na of er onverwachte wachtwoordwijzigingen waren"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – MongoDB Ops Manager",
+              "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html"
+            },
+            {
+              "label": "CVE-record CVE-2026-155101",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-155101"
+            }
+          ]
+        },
+        {
+          "product": "Synology NAS met PHP-pakket",
+          "cves": [
+            "CVE-2026-151070"
+          ],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Nieuws over de PHP-lekken uit onze briefing van 18/12: Synology heeft nu eigen updates. Het risico geldt vooral als je op de NAS een website draait die de tekenset gb18030 gebruikt voor MySQL. De vier andere lekken zijn volgens Synology niet uit te buiten op de NAS.",
+          "steps": [
+            "Open Package Center en werk PHP bij",
+            "PHP 8.2: minstens 8.2.37-0173 (DSM 7.2 en hoger)",
+            "PHP 8.3: minstens 8.3.38-0053; PHP 8.4: minstens 8.4.29-0053",
+            "Gebruik je geen PHP op de NAS? Verwijder het pakket"
+          ],
+          "sources": [
+            {
+              "label": "Synology – advisory SA-26:25",
+              "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "iPhone.",
+      "items": [
+        {
+          "product": "iPhones die niet bijgewerkt zijn (iOS 18.7.2 en ouder)",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": true,
+          "status": "patch",
+          "what": "Aanvallers verstopten de aanvalscode 'DarkSword' op nieuwssites. Wie zo'n site bezocht met een verouderde iPhone, kon wachtwoorden, berichten en cryptowallets verliezen. De code is sinds 12/12 weg van de bekende sites, maar de server van de aanvallers was op 22/12 nog online. Apple heeft de lekken al gedicht; het artikel noemt geen CVE-nummers.",
+          "steps": [
+            "Doelwit zijn iOS 18.1.1, 18.4.0 tot 18.6.2 en 18.7.0 tot 18.7.2. iOS 26 en nieuwer werden niet aangevallen",
+            "Update via Instellingen > Algemeen > Software-update naar iOS 27.3.1, of iOS 18.7.13 op oudere toestellen",
+            "Loop je extra risico, bijvoorbeeld door je functie? Zet de isolatiemodus (Lockdown Mode) aan",
+            "Kijk na of ook privétoestellen met zakelijke mail up-to-date zijn"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – DarkSword op nieuwssites",
+              "url": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html"
+            },
+            {
+              "label": "Apple – overzicht beveiligingsupdates",
+              "url": "https://support.apple.com/en-us/100100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WordPress, WooCommerce, Joomla en Movable Type.",
+      "items": [
+        {
+          "product": "WordPress-plugins met bestandsupload (Ninja Forms File Uploads, Contact Form 7-uploads, Podlove)",
+          "cves": [
+            "CVE-2026-0740",
+            "CVE-2026-5718",
+            "CVE-2026-13001"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Securitybedrijf Censys zag tussen 12 en 23 december een aanvaller op grote schaal WordPress-sites scannen. Via oude lekken in uploadplugins plaatst hij zonder login een achterdeur op de site. Op zes sites lukte dat; veel andere waren al bijgewerkt. Hij zoekt ook naar lekken in onder meer Forminator, Elementor Pro en Hash Form.",
+          "steps": [
+            "Ninja Forms File Uploads: update naar 3.3.27 of hoger. Dit is een betaalde uitbreiding, dus kijk de versie zelf na",
+            "Drag and Drop Multiple File Upload for Contact Form 7: update naar 1.3.9.8 of hoger",
+            "Podlove Podcast Publisher: update naar 4.5.2 of hoger",
+            "Werk ook WordPress zelf en alle andere plugins bij",
+            "Zoek naar onbekende .php- of .phtml-bestanden in /wp-content/ en /wp-content/uploads/, en laat daar geen PHP uitvoeren"
+          ],
+          "sources": [
+            {
+              "label": "Censys – onderzoek naar de aanvallen",
+              "url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/"
+            },
+            {
+              "label": "SecurityOnline – versies met de fix",
+              "url": "https://securityonline.info/wordpress-plugin-flaws-exploited-in-the-wild/"
+            }
+          ]
+        },
+        {
+          "product": "Movable Type en PowerCMS (websitebeheer)",
+          "cves": [
+            "CVE-2026-125615",
+            "CVE-2026-144980"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": true,
+          "status": "patch",
+          "what": "Nieuws over een eerder gemeld product: CISA zette op 23/12 twee lekken op de lijst van actief misbruikte kwetsbaarheden. Nieuw in onze briefing is CVE-2026-125615, waarmee een aanvaller zonder login opdrachten uitvoert via de installatiewizard. Ook PowerCMS is kwetsbaar.",
+          "steps": [
+            "Update naar Movable Type 9.3.3, 9.0.13 of 8.8.9; die versies dichten beide lekken",
+            "Verwijder het bestand mt-wizard.cgi: dat is alleen nodig bij de installatie",
+            "Schakel mt-data-api.cgi uit als je de Data API niet gebruikt",
+            "PowerCMS: volg de instructies van de maker; een deel van de fixes moet nog komen"
+          ],
+          "sources": [
+            {
+              "label": "CISA – toegevoegd aan KEV op 23/12",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "The Hacker News – CatDV en Movable Type",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+            },
+            {
+              "label": "CVE-record CVE-2026-125615",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-125615"
+            }
+          ]
+        },
+        {
+          "product": "YOOtheme Pro (thema en paginabouwer voor Joomla en WordPress)",
+          "cves": [
+            "CVE-2026-154967"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een bezoeker kan zonder login eigen PHP-functies laten uitvoeren op je website. Dat is bevestigd op Joomla. Het CVE-record noemt alleen Joomla, maar ook WordPress-sites met dit thema moeten volgens mySites.guru updaten. Versie 5.0.59 van vorige week is niet veilig. Misbruik is niet gemeld.",
+          "steps": [
+            "Versie 5: update naar 5.0.60 of hoger",
+            "Versie 4.5: update naar 4.5.38. In 4.5.37 zit de fix ook, maar die versie kan een foutmelding geven",
+            "Weet je niet of je site dit thema gebruikt? Vraag het aan je webbouwer"
+          ],
+          "sources": [
+            {
+              "label": "mySites.guru – YOOtheme Pro 5.0.60",
+              "url": "https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/"
+            },
+            {
+              "label": "CVE-record CVE-2026-154967",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-154967"
+            }
+          ]
+        },
+        {
+          "product": "JRealtime Analytics (statistieken voor Joomla)",
+          "cves": [
+            "CVE-2026-154989"
+          ],
+          "score": "9.3",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Elke bezoeker kan zonder login gegevens uit de databank van de website halen, ook wachtwoordhashes. Misbruik is niet gemeld.",
+          "steps": [
+            "Update versie 3.16.5 of ouder naar 3.17 of hoger",
+            "Gebruik je de extensie niet meer? Verwijder ze volledig"
+          ],
+          "sources": [
+            {
+              "label": "mySites.guru – JRealtime Analytics 3.17",
+              "url": "https://mysites.guru/blog/jrealtime-analytics-3-17-security-release/"
+            },
+            {
+              "label": "CVE-record CVE-2026-154989",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-154989"
+            }
+          ]
+        },
+        {
+          "product": "WooCommerce Multiple Email Recipients (WordPress-plugin)",
+          "cves": [
+            "CVE-2026-144413"
+          ],
+          "score": "9.1",
+          "severity": "critical",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Een aanvaller kan zonder login de mail voor een nieuw wachtwoord ook naar zichzelf laten sturen en zo het beheerdersaccount overnemen. Alle versies tot en met 1.2.16 zijn kwetsbaar. Bronnen spreken elkaar tegen over de veilige versie (1.2.17, 1.3.0 of nog geen). Misbruik is niet gemeld.",
+          "steps": [
+            "Schakel de plugin uit tot de maker een veilige versie bevestigt",
+            "Is er een versie nieuwer dan 1.2.16? Lees eerst in de wijzigingen of dit lek gedicht is",
+            "Zet MFA aan voor alle beheerders van je webshop",
+            "Kijk na of er onverwachte wachtwoordwijzigingen of beheerders zijn"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-144413",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-144413"
+            },
+            {
+              "label": "Wordfence – melding",
+              "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d8f6237d-8542-48c1-9ba7-cdaf68d051f0?source=cve"
+            },
+            {
+              "label": "VulDB – CVE-2026-144413",
+              "url": "https://vuldb.com/cve/CVE-2026-144413"
+            }
+          ]
+        },
+        {
+          "product": "Essential Addons for Elementor (WordPress-plugin)",
+          "cves": [
+            "CVE-2026-151988",
+            "CVE-2026-147790"
+          ],
+          "score": "7.5",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Deze plugin draait op meer dan een miljoen websites. Een bezoeker kan zonder login gegevens uit de databank halen of via een bestelling kwaadaardige code in de website plaatsen. Misbruik is niet gemeld.",
+          "steps": [
+            "Update versie 6.8.12 of ouder naar 6.8.14 (de nieuwste versie)",
+            "Zet automatische updates aan voor deze plugin"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-151988",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-151988"
+            },
+            {
+              "label": "CVE-record CVE-2026-147790",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-147790"
+            },
+            {
+              "label": "WordPress.org – wijzigingen",
+              "url": "https://wordpress.org/plugins/essential-addons-for-elementor-lite/#developers"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "product": "Forgejo",
+      "fix": "17.0.5 en 15.0.15",
+      "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md"
+    },
+    {
+      "product": "Dell PowerProtect Data Manager",
+      "fix": "20.4.0.0",
+      "url": "https://securityonline.info/dell-powerprotect-data-manager-cve-2026-151372/"
+    },
+    {
+      "product": "Synology PHP-pakket (22/12)",
+      "fix": "PHP 8.2.37-0173, 8.3.38-0053, 8.4.29-0053",
+      "url": "https://www.synology.com/en-global/security/advisory/Synology_SA_26_25"
+    },
+    {
+      "product": "YOOtheme Pro",
+      "fix": "5.0.60 en 4.5.38",
+      "url": "https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/"
+    },
+    {
+      "product": "JRealtime Analytics voor Joomla (22/12)",
+      "fix": "3.17",
+      "url": "https://mysites.guru/blog/jrealtime-analytics-3-17-security-release/"
+    },
+    {
+      "product": "Essential Addons for Elementor (22/12)",
+      "fix": "6.8.14",
+      "url": "https://wordpress.org/plugins/essential-addons-for-elementor-lite/#developers"
+    }
+  ]
+}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CVE-briefing 23/12/2026 – 9 kritiek, 2 actief misbruikt | IT-Mike</title>
-<meta name="description" content="Voor een lek in Samba, waarmee aanvallers zonder login wachtwoordhashes stelen, circuleert nu werkende aanvalscode. CISA bevestigt dat het iPhone-lek van eerder deze week misbruikt wordt, en via een lek in een HTML-validator werd W3C gehackt. Verder zijn er belangrijke updates voor Proxmox, Grafana "/>
+<title>CVE-briefing 24/12/2026 – 12 kritiek, 7 actief misbruikt | IT-Mike</title>
+<meta name="description" content="Een aanvaller scant op grote schaal WordPress-sites met verouderde uploadplugins en plaatst er achterdeurtjes. Ook lekken in CAREL-koelsturingen, Evidian, Trellix HX, Forgejo en Movable Type worden actief misbruikt. Gebruik je YOOtheme Pro? Update vandaag nog, ook als je dat vorige week al deed."/>
 <meta name="author" content="Mike Jonckheere — IT-Mike"/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://it-mike.be/cve/"/>
@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="/media/Favicon.png"/>
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://it-mike.be/cve/"/>
-<meta property="og:title" content="CVE-briefing 23/12/2026 – 9 kritiek, 2 actief misbruikt | IT-Mike"/>
-<meta property="og:description" content="Voor een lek in Samba, waarmee aanvallers zonder login wachtwoordhashes stelen, circuleert nu werkende aanvalscode. CISA bevestigt dat het iPhone-lek van eerder deze week misbruikt wordt, en via een lek in een HTML-validator werd W3C gehackt. Verder zijn er belangrijke updates voor Proxmox, Grafana "/>
+<meta property="og:title" content="CVE-briefing 24/12/2026 – 12 kritiek, 7 actief misbruikt | IT-Mike"/>
+<meta property="og:description" content="Een aanvaller scant op grote schaal WordPress-sites met verouderde uploadplugins en plaatst er achterdeurtjes. Ook lekken in CAREL-koelsturingen, Evidian, Trellix HX, Forgejo en Movable Type worden actief misbruikt. Gebruik je YOOtheme Pro? Update vandaag nog, ook als je dat vorige week al deed."/>
 <meta property="og:locale" content="nl_BE"/>
 <meta property="og:image" content="https://it-mike.be/media/Logo with slogan.png"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 23/12/2026", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "nl-BE", "description": "Voor een lek in Samba, waarmee aanvallers zonder login wachtwoordhashes stelen, circuleert nu werkende aanvalscode. CISA bevestigt dat het iPhone-lek van eerder deze week misbruikt wordt, en via een lek in een HTML-validator werd W3C gehackt. Verder zijn er belangrijke updates voor Proxmox, Grafana ", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CVE-briefing 24/12/2026", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "nl-BE", "description": "Een aanvaller scant op grote schaal WordPress-sites met verouderde uploadplugins en plaatst er achterdeurtjes. Ook lekken in CAREL-koelsturingen, Evidian, Trellix HX, Forgejo en Movable Type worden actief misbruikt. Gebruik je YOOtheme Pro? Update vandaag nog, ook als je dat vorige week al deed.", "author": {"@type": "Person", "name": "Mike Jonckheere"}, "publisher": {"@type": "LocalBusiness", "name": "IT-Mike", "url": "https://it-mike.be"}, "mainEntityOfPage": "https://it-mike.be/cve/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Cinzel:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -53,91 +53,102 @@
 
 <section class="section cve-hero">
   <div class="section-head">
-    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · woensdag 23 december 2026</div>
-    <h1 class="section-title">Aanvalscode voor Samba staat online, <em>en CISA bevestigt misbruik van het iPhone-lek.</em></h1>
-    <p class="section-sub">Voor een lek in Samba, waarmee aanvallers zonder login wachtwoordhashes stelen, circuleert nu werkende aanvalscode. CISA bevestigt dat het iPhone-lek van eerder deze week misbruikt wordt, en via een lek in een HTML-validator werd W3C gehackt. Verder zijn er belangrijke updates voor Proxmox, Grafana en iCagenda; voor RUCKUS-switches is er nog geen patch.</p>
-    <div class="cve-meta"><span>Periode <strong>22/12 ochtend – 23/12 ochtend</strong></span><span>Bijgewerkt <strong>23/12/2026</strong></span><a href="#archief">Archief →</a></div>
+    <div class="section-tag"><span class="tag-num">§ SECURITY</span>CVE-briefing · donderdag 24 december 2026</div>
+    <h1 class="section-title">Aanvallers zoeken massaal naar oude WordPress-plugins, <em>en koelsystemen van CAREL worden misbruikt.</em></h1>
+    <p class="section-sub">Een aanvaller scant op grote schaal WordPress-sites met verouderde uploadplugins en plaatst er achterdeurtjes. Ook lekken in CAREL-koelsturingen, Evidian, Trellix HX, Forgejo en Movable Type worden actief misbruikt. Gebruik je YOOtheme Pro? Update vandaag nog, ook als je dat vorige week al deed.</p>
+    <div class="cve-meta"><span>Periode <strong>23/12 ochtend – 24/12 ochtend</strong></span><span>Bijgewerkt <strong>24/12/2026</strong></span><a href="#archief">Archief →</a></div>
   </div>
   <div class="cve-stats">
-    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">9</div><div class="cve-stat-label">Kritiek</div></div>
-    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">2</div><div class="cve-stat-label">Actief misbruikt</div></div>
+    <div class="cve-stat cve-stat--crit"><div class="cve-stat-num">12</div><div class="cve-stat-label">Kritiek</div></div>
+    <div class="cve-stat cve-stat--expl"><div class="cve-stat-num">7</div><div class="cve-stat-label">Actief misbruikt</div></div>
     <div class="cve-stat cve-stat--ok"><div class="cve-stat-num">6</div><div class="cve-stat-label">Nieuwe fixes</div></div>
   </div>
-  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">6</span></a><a href="#algemeen">Algemeen <span class="cve-count">1</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">1</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">4</span></a></nav>
+  <nav class="cve-jump" aria-label="Spring naar groep"><a href="#systeembeheer">Systeembeheer <span class="cve-count">7</span></a><a href="#algemeen">Algemeen <span class="cve-count">1</span></a><a href="#cameras">Camera&#x27;s &amp; toegang <span class="cve-count">0</span></a><a href="#websites">Websites &amp; webshops <span class="cve-count">6</span></a></nav>
 </section>
 
 <section class="section cve-group reveal" id="systeembeheer">
   <div class="section-head">
     <div class="section-tag"><span class="tag-num">§ 01</span>Systeembeheer</div>
-    <h2 class="section-title">Servers, switches <em>&amp; routers.</em></h2>
-    <p class="section-sub">Voor wie Linux-servers, virtualisatie, netwerkapparatuur of vergadertoestellen beheert.</p>
+    <h2 class="section-title">Servers, back-up <em>&amp; gebouwbeheer.</em></h2>
+    <p class="section-sub">Voor wie servers, back-ups, aanmeldplatformen, NAS-toestellen of koel- en klimaatsystemen beheert.</p>
   </div>
   <div class="cve-grid">
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.3</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">CAREL boss, boss one, boss micro en boss mini (beheer van koeling en klimaat)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149358" target="_blank" rel="noopener">CVE-2026-149358</a></div>
+      <p class="cve-what">Een ingebouwd beheerdersaccount heeft voorspelbare inloggegevens. Wie de webpagina van het toestel kan bereiken, kan temperaturen, schema&#x27;s en alarmen aanpassen. CAREL zag misbruik in november 2026; de update bestaat al sinds het voorjaar. Relevant voor winkels, horeca en gebouwen met centrale koeling of HVAC.</p>
+      <ul class="cve-steps"><li>boss, boss one en boss micro: installeer Service Pack 1.15.0 of hoger</li><li>boss mini: installeer Service Pack 1.15.0 met hotfix 20260501 of hoger</li><li>Haal het toestel van het internet en gebruik een VPN voor beheer op afstand</li><li>Kijk na op onbekende logins en gewijzigde instellingen; bewaar eerst de logs</li><li>Doet je koeltechnicus het beheer? Vraag of de update geïnstalleerd is. Versie 2.x is niet kwetsbaar</li></ul>
+      <div class="cve-sources"><a href="https://cmslr.carel.com/documents/d/global/202673_security_advisory" target="_blank" rel="noopener">CAREL – advisory 26073 (pdf) <span aria-hidden="true">↗</span></a><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750" target="_blank" rel="noopener">CERT-FR – misbruik bevestigd <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/carel-boss-vulnerability-cve-2026-149358/" target="_blank" rel="noopener">SecurityOnline – CAREL boss <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
         <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Samba (bestandsdeling op Linux-servers)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125632" target="_blank" rel="noopener">CVE-2026-125632</a></div>
-      <p class="cve-what">Wie de Samba-server via het netwerk kan bereiken, kan zonder login stukken geheugen uitlezen en zo wachtwoordhashes stelen. De patch dateert van 17/12, maar nu staat ook werkende aanvalscode online. Samba geeft een score van 9.8, andere bronnen 7.5. Misbruik is niet bevestigd.</p>
-      <ul class="cve-steps"><li>Update Samba naar 4.25.4, 4.24.11 of 4.23.15, of installeer het pakket van je Linux-distributie, en herstart de Samba-diensten</li><li>Ubuntu 22.04, 24.04 en 26.04 en Debian 13 hebben een fix; Debian 12 stond op 23/12 nog als kwetsbaar</li><li>Laat poorten 139 en 445 alleen toe voor vertrouwde toestellen, nooit vanaf het internet</li><li>Kun je nog niet updaten? &#x27;restrict anonymous = 2&#x27; blokkeert aanvallen zonder login, maar niet door iemand met een account. Oudere toestellen kunnen hierdoor problemen krijgen</li><li>NAS in gebruik? Veel NAS-toestellen gebruiken Samba. Wij vonden nog geen advies van Synology of QNAP: hou hun updates in het oog</li></ul>
-      <div class="cve-sources"><a href="https://www.samba.org/samba/security/CVE-2026-125632.html" target="_blank" rel="noopener">Samba – advisory CVE-2026-125632 <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/samba-svcctl-vulnerability-cve-2026-125632-poc/" target="_blank" rel="noopener">SecurityOnline – aanvalscode publiek <span aria-hidden="true">↗</span></a><a href="https://ubuntu.com/security/CVE-2026-125632" target="_blank" rel="noopener">Ubuntu – status per versie <span aria-hidden="true">↗</span></a><a href="https://security-tracker.debian.org/tracker/CVE-2026-125632" target="_blank" rel="noopener">Debian – status per versie <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Evidian Web Access Manager (aanmeldplatform)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146670" target="_blank" rel="noopener">CVE-2026-146670</a></div>
+      <p class="cve-what">Een aanvaller kan zonder login een eigen beveiligingssleutel koppelen aan het account van iemand anders en daarna als die persoon inloggen. Het Franse CERT-FR bevestigt misbruik sinds 5 december; in de beoordeling van CISA van 23/12 staat nog geen misbruik.</p>
+      <ul class="cve-steps"><li>Kwetsbaar zijn versies 9.0.7.5 tot en met 9.0.9.10. Stap over naar een bijgewerkte Evolution 10: 9.0.10.8 (HotFix 2), 9.0.10.9 (PL1), 9.0.10.12 (PL2), 9.0.10.14 (PL3) of 9.0.10.15 (PL4)</li><li>Kun je niet meteen updaten? Zet de dienst &#x27;WebAuthn registration&#x27; op Locked en blokkeer de WebAuthn-API zoals in het CVE-record staat</li><li>Kijk alle geregistreerde beveiligingssleutels na en verwijder wat je niet herkent: de update doet dat niet noodzakelijk</li><li>Doorzoek de logs vanaf 5 december op &#x27;xpadmin/webauthn/api/&#x27;</li></ul>
+      <div class="cve-sources"><a href="https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1751/" target="_blank" rel="noopener">CERT-FR – misbruik bevestigd <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-146670" target="_blank" rel="noopener">CVE-record CVE-2026-146670 <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/cve-2026-146670-evidian-web-access-manager-exploited/" target="_blank" rel="noopener">SecurityOnline – Evidian WAM <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.9</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Proxmox VE (virtualisatie)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157312" target="_blank" rel="noopener">CVE-2026-157312</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157866" target="_blank" rel="noopener">CVE-2026-157866</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157310" target="_blank" rel="noopener">CVE-2026-157310</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157311" target="_blank" rel="noopener">CVE-2026-157311</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157313" target="_blank" rel="noopener">CVE-2026-157313</a></div>
-      <p class="cve-what">Een gebruiker die alleen de console van één container mag openen, kan de hele Proxmox-server overnemen. Een account met consolerechten is dus wel nodig. De technische details zijn publiek; misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Werk op elke node alle pakketten bij; je hebt minstens spiceterm 3.4.3 en vncterm 1.9.3 nodig</li><li>Sluit daarna openstaande consolesessies, want die draaien nog op de oude code</li><li>Geef de rechten VM.Console en Sys.Console alleen aan mensen die je de hele server toevertrouwt</li><li>Nog op Proxmox VE 8? Volgens SecurityOnline is de ondersteuning gestopt en is er geen fix aangekondigd: plan de overstap naar versie 9</li></ul>
-      <div class="cve-sources"><a href="https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878811" target="_blank" rel="noopener">Proxmox – advisory PSA-2026-00144-1 <span aria-hidden="true">↗</span></a><a href="https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/" target="_blank" rel="noopener">John Jean – technische uitleg <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/proxmox-ve-vulnerability-cve-2026-157312/" target="_blank" rel="noopener">SecurityOnline – Proxmox VE <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">RUCKUS ICX-switches (FastIron)</h3>
-      
-      <p class="cve-what">Elf lekken in de software van deze netwerkswitches. Via de ergste kan een aanvaller zonder login de switch overnemen. Er is nog geen patch: RUCKUS plant die tussen 4 en 29 januari 2027. Er zijn geen CVE-nummers vermeld en er is geen misbruik gemeld.</p>
-      <ul class="cve-steps"><li>Schakel SNMP uit met &#x27;no snmp-server&#x27;, of laat het alleen toe vanaf je beheertoestellen</li><li>Schakel de webinterface uit met &#x27;web-management disable&#x27; en wijzig daarna de lokale beheerderswachtwoorden</li><li>Laat beheer van de switch alleen toe vanaf vertrouwde adressen. Zet eerst je eigen beheertoestel op de lijst, anders sluit je jezelf buiten</li><li>Plan in januari een onderhoudsmoment voor de nieuwe firmware</li></ul>
-      <div class="cve-sources"><a href="https://support.ruckuswireless.com/security_bulletins/344" target="_blank" rel="noopener">RUCKUS – bulletin 20261216-1 (SNMP) <span aria-hidden="true">↗</span></a><a href="https://support.ruckuswireless.com/security_bulletins/345" target="_blank" rel="noopener">RUCKUS – bulletin 20261216-2 (webinterface) <span aria-hidden="true">↗</span></a><a href="https://support.ruckuswireless.com/security_bulletins/346" target="_blank" rel="noopener">RUCKUS – bulletin 20261216-3 (netwerk) <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/ruckus-icx-vulnerabilities-fastiron/" target="_blank" rel="noopener">SecurityOnline – data van de fixes <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.2</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">Grafana (dashboards en monitoring)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142621" target="_blank" rel="noopener">CVE-2026-142621</a></div>
-      <p class="cve-what">Iemand met alleen kijkrechten kan de server laten crashen en mogelijk eigen code uitvoeren. Staat anoniem bekijken aan, dan is zelfs geen account nodig. Vanaf Grafana 13.1.0 staat de kwetsbare functie standaard aan. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Update naar 13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16 of 12.4.18</li><li>Kun je niet meteen updaten? Schakel de functie &#x27;sqlExpressions&#x27; uit</li><li>Zet anonieme toegang uit en plaats Grafana niet rechtstreeks op het internet</li></ul>
-      <div class="cve-sources"><a href="https://grafana.com/security/security-advisories/cve-2026-142621" target="_blank" rel="noopener">Grafana – advisory CVE-2026-142621 <span aria-hidden="true">↗</span></a><a href="https://forethreat.com/news/grafana-sql-expressions-rce-cve-2026-142621/" target="_blank" rel="noopener">ForeThreat – versies met de fix <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
         <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">GL.iNet-routers en KVM-toestellen</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156901" target="_blank" rel="noopener">CVE-2026-156901</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156898" target="_blank" rel="noopener">CVE-2026-156898</a></div>
-      <p class="cve-what">Via de functie AstroWarp kan een aanvaller op afstand opdrachten uitvoeren als root, ook als die functie uit staat. Aanvalscode is publiek. Bronnen noemen verschillende versies als veilig; neem daarom de nieuwste firmware voor jouw model. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Installeer de nieuwste firmware. Voor GL-MT3000 en GL-MT6000 is dat minstens 4.11.4</li><li>GL-AX1800, GL-AXT1800, GL-SFT1200, GL-X3000 en GL-XE3000: minstens 4.8.5</li><li>Maak de beheerpagina niet bereikbaar vanaf het internet of vanaf gastwifi</li></ul>
-      <div class="cve-sources"><a href="https://forethreat.com/news/glinet-astrowarp-cve-2026-156901/" target="_blank" rel="noopener">ForeThreat – versies per model <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-156901" target="_blank" rel="noopener">CVE-record CVE-2026-156901 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-156898" target="_blank" rel="noopener">CVE-record CVE-2026-156898 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Trellix HX (beheerserver voor endpointbeveiliging)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403" target="_blank" rel="noopener">CVE-2026-13403</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105" target="_blank" rel="noopener">CVE-2026-107105</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" target="_blank" rel="noopener">CVE-2026-107101</a></div>
+      <p class="cve-what">Aanvallers kunnen zonder login opdrachten uitvoeren op de server die de beveiligingsagents beheert. Trellix bevestigt misbruik bij een klein aantal klanten, maar zegt niet via welk lek. Volgens het Nederlandse NCSC zijn alle drie de lekken misbruikt.</p>
+      <ul class="cve-steps"><li>Kijk de versie van &#x27;Security Content&#x27; na; de automatische update bereikte alleen toestellen die online waren</li><li>HX Primary 10.0.5, 10.0.4, 10.0.2, 10.0.1 en 5.3.3: minstens 999.108; 5.3.0 tot 5.3.2: minstens 999.109</li><li>HX-DMZ 10.0.4 en 10.0.5: minstens 999.110 plus HX-DMZ Hotfix 1. Koppel het toestel eerst los</li><li>Managed Defense-klanten hebben 999.208, 999.209 of 999.210 nodig</li><li>Haal de server van het internet en vraag Trellix naar de sporen van inbraak: updaten bewijst niet dat het systeem schoon is</li></ul>
+      <div class="cve-sources"><a href="https://securityonline.info/trellix-hx-zero-day-cve-2026-13403/" target="_blank" rel="noopener">SecurityOnline – Trellix HX <span aria-hidden="true">↗</span></a><a href="https://advisories.ncsc.nl/2026/ncsc-2026-0568.html" target="_blank" rel="noopener">NCSC Nederland – NCSC-2026-0568 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-13403" target="_blank" rel="noopener">CVE-record CVE-2026-13403 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.9</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Forgejo (zelf gehoste Git-server)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159194" target="_blank" rel="noopener">CVE-2026-159194</a></div>
+      <p class="cve-what">Iemand met een gewoon account kan eigen automatische taken laten draaien en zo opgeslagen wachtwoorden en sleutels van een project stelen. Het lek werd gebruikt tegen Forgejo zelf op het platform Codeberg. Volgens Codeberg zijn daar geen andere gebruikers getroffen.</p>
+      <ul class="cve-steps"><li>Update naar Forgejo 17.0.5 of 15.0.15 (LTS) en herstart de dienst</li><li>Versie 16 krijgt geen fix meer: stap over naar 17.0.5</li><li>Kun je niet meteen updaten? Zet in app.ini onder [actions] ENABLED=false</li><li>Zet open registratie uit als die niet nodig is</li><li>Vervang de geheimen van je projecten en kijk verdachte pull requests na</li></ul>
+      <div class="cve-sources"><a href="https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md" target="_blank" rel="noopener">Forgejo – release notes 17.0.5 <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/forgejo-zero-day-cve-2026-159194-exploited/" target="_blank" rel="noopener">SecurityOnline – Forgejo <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-159194" target="_blank" rel="noopener">CVE-record CVE-2026-159194 <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.6</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Yealink MeetingBar A40 en CTP25 (vergaderzalen)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156447" target="_blank" rel="noopener">CVE-2026-156447</a></div>
-      <p class="cve-what">Een aanvaller op hetzelfde netwerk kan gevoelige gegevens van het toestel lezen of bestanden overschrijven. Yealink spreekt zichzelf tegen: de tekst zegt dat geldige inloggegevens nodig zijn, de score gaat uit van geen login. De melding dateert van 15/12 en kreeg nu een CVE-nummer. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>MeetingBar A40: update naar 289.320.0.106 of hoger</li><li>CTP25: update naar 311.320.0.137 of hoger</li><li>Zet vergadertoestellen op een apart netwerk, los van gastwifi en kantoortoestellen</li></ul>
-      <div class="cve-sources"><a href="https://www.yealink.com/en/trust-center/security-bulletins/arbitrary-file-read-and-write-vulnerability-in-file-transfer-of-yealink-devices" target="_blank" rel="noopener">Yealink – beveiligingsbulletin <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-156447" target="_blank" rel="noopener">CVE-record CVE-2026-156447 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Dell PowerProtect Data Manager (back-up)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151372" target="_blank" rel="noopener">CVE-2026-151372</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151393" target="_blank" rel="noopener">CVE-2026-151393</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151373" target="_blank" rel="noopener">CVE-2026-151373</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152028" target="_blank" rel="noopener">CVE-2026-152028</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131109" target="_blank" rel="noopener">CVE-2026-131109</a></div>
+      <p class="cve-what">Dell dicht 60 lekken in deze back-upsoftware. Door het ergste, een vaste sleutel in het product, kan een aanvaller zonder login binnen op de back-upserver. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Update de server naar 20.4.0.0; alle oudere versies zijn kwetsbaar</li><li>Werk ook alle back-upagents bij naar dezelfde versie</li><li>Laat de back-upserver alleen bereikbaar zijn vanaf je beheertoestellen</li><li>Zorg voor een kopie van je back-ups die losstaat van het netwerk</li></ul>
+      <div class="cve-sources"><a href="https://securityonline.info/dell-powerprotect-data-manager-cve-2026-151372/" target="_blank" rel="noopener">SecurityOnline – Dell PPDM <span aria-hidden="true">↗</span></a><a href="https://www.dell.com/support/kbdoc/en-us/000542986/dsa-2026-545-security-update-for-dell-powerprotect-data-manager-multiple-vulnerabilities" target="_blank" rel="noopener">Dell – advisory DSA-2026-545 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">MongoDB Ops Manager (databankbeheer)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155101" target="_blank" rel="noopener">CVE-2026-155101</a></div>
+      <p class="cve-what">Een aanvaller kan zonder login het wachtwoord van een ander lokaal account wijzigen, ook dat van de hoofdbeheerder. Dat werkt als zelfregistratie aan staat, en dat is de standaard. De update dateert van 3/12; nu staat er aanvalscode online, waarvan de werking niet bevestigd is. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Update naar Ops Manager 8.0.29 of 9.0.3</li><li>Zet &#x27;mms.user.invitationOnly&#x27; op true. Dat verkleint het risico, maar vervangt de update niet</li><li>Kijk in de auditlogs na of er onverwachte wachtwoordwijzigingen waren</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener">The Hacker News – MongoDB Ops Manager <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-155101" target="_blank" rel="noopener">CVE-record CVE-2026-155101 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.1</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Synology NAS met PHP-pakket</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151070" target="_blank" rel="noopener">CVE-2026-151070</a></div>
+      <p class="cve-what">Nieuws over de PHP-lekken uit onze briefing van 18/12: Synology heeft nu eigen updates. Het risico geldt vooral als je op de NAS een website draait die de tekenset gb18030 gebruikt voor MySQL. De vier andere lekken zijn volgens Synology niet uit te buiten op de NAS.</p>
+      <ul class="cve-steps"><li>Open Package Center en werk PHP bij</li><li>PHP 8.2: minstens 8.2.37-0173 (DSM 7.2 en hoger)</li><li>PHP 8.3: minstens 8.3.38-0053; PHP 8.4: minstens 8.4.29-0053</li><li>Gebruik je geen PHP op de NAS? Verwijder het pakket</li></ul>
+      <div class="cve-sources"><a href="https://www.synology.com/en-global/security/advisory/Synology_SA_26_25" target="_blank" rel="noopener">Synology – advisory SA-26:25 <span aria-hidden="true">↗</span></a></div>
     </article></div>
   
 </section>
@@ -145,19 +156,19 @@
   <div class="section-head">
     <div class="section-tag"><span class="tag-num">§ 02</span>Algemeen</div>
     <h2 class="section-title">Voor <em>iedereen.</em></h2>
-    <p class="section-sub">iPhone en iPad.</p>
+    <p class="section-sub">iPhone.</p>
   </div>
   <div class="cve-grid">
     <article class="cve-card cve-card--high">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">7.0</div><div class="cve-score-label">CVSS</div></div>
+        
       </div>
-      <h3 class="cve-title">Apple iPhone en iPad (update van 21/12)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener">CVE-2026-145459</a></div>
-      <p class="cve-what">Nieuws over een eerder gemeld lek: de Amerikaanse overheidsdienst CISA zette het op 22/12 op de lijst van kwetsbaarheden die actief misbruikt worden. Apple sprak van een mogelijk, zeer gericht misbruik tegen specifieke personen. Het lek zit in de back-upfunctie.</p>
-      <ul class="cve-steps"><li>Update naar iOS/iPadOS 27.3.1 via Instellingen &gt; Algemeen &gt; Software-update</li><li>Oudere toestellen: iOS/iPadOS 18.7.13, iPadOS 26.7.5 of iPadOS 17.7.12</li><li>Beheer je toestellen centraal? Maak deze versies verplicht en kijk na welke toestellen achterblijven</li></ul>
-      <div class="cve-sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – toegevoegd aan KEV op 22/12 <span aria-hidden="true">↗</span></a><a href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener">Apple – iOS 27.3.1 en iPadOS 27.3.1 <span aria-hidden="true">↗</span></a><a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener">Apple – overzicht beveiligingsupdates <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">iPhones die niet bijgewerkt zijn (iOS 18.7.2 en ouder)</h3>
+      
+      <p class="cve-what">Aanvallers verstopten de aanvalscode &#x27;DarkSword&#x27; op nieuwssites. Wie zo&#x27;n site bezocht met een verouderde iPhone, kon wachtwoorden, berichten en cryptowallets verliezen. De code is sinds 12/12 weg van de bekende sites, maar de server van de aanvallers was op 22/12 nog online. Apple heeft de lekken al gedicht; het artikel noemt geen CVE-nummers.</p>
+      <ul class="cve-steps"><li>Doelwit zijn iOS 18.1.1, 18.4.0 tot 18.6.2 en 18.7.0 tot 18.7.2. iOS 26 en nieuwer werden niet aangevallen</li><li>Update via Instellingen &gt; Algemeen &gt; Software-update naar iOS 27.3.1, of iOS 18.7.13 op oudere toestellen</li><li>Loop je extra risico, bijvoorbeeld door je functie? Zet de isolatiemodus (Lockdown Mode) aan</li><li>Kijk na of ook privétoestellen met zakelijke mail up-to-date zijn</li></ul>
+      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">The Hacker News – DarkSword op nieuwssites <span aria-hidden="true">↗</span></a><a href="https://support.apple.com/en-us/100100" target="_blank" rel="noopener">Apple – overzicht beveiligingsupdates <span aria-hidden="true">↗</span></a></div>
     </article></div>
   
 </section>
@@ -167,25 +178,14 @@
     <h2 class="section-title">Camera&#x27;s &amp; <em>toegangscontrole.</em></h2>
     <p class="section-sub">IP-camera&#x27;s, recorders, badgelezers en deursystemen.</p>
   </div>
-  <div class="cve-grid">
-    <article class="cve-card cve-card--critical">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--critical">Geen patch</span></div>
-        <div class="cve-score"><div class="cve-score-num">10.0</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">IP-camera&#x27;s: D-Link DCS-933L en Edimax IC-5150W, IC-5160GC, IC-7113W en IC-3140W</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156354" target="_blank" rel="noopener">CVE-2026-156354</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156910" target="_blank" rel="noopener">CVE-2026-156910</a></div>
-      <p class="cve-what">Een aanvaller kan deze camera&#x27;s op afstand overnemen. Bij de D-Link is geen login nodig, bij de Edimax-modellen (tot en met versie 3.10) wel een gewoon account. De aanvalscode is publiek. D-Link ondersteunt de DCS-933L al sinds eind 2021 niet meer; Edimax reageerde niet op de melding. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Kijk na of een van deze modellen nog ergens hangt, ook in bijgebouwen</li><li>Vervang ze door een model dat nog updates krijgt</li><li>Kan dat niet meteen? Zet ze op een apart netwerk zonder internettoegang en sluit port forwarding</li><li>Wijzig bij Edimax alle wachtwoorden en verwijder overbodige accounts</li></ul>
-      <div class="cve-sources"><a href="https://www.cve.org/CVERecord?id=CVE-2026-156354" target="_blank" rel="noopener">CVE-record CVE-2026-156354 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-156910" target="_blank" rel="noopener">CVE-record CVE-2026-156910 <span aria-hidden="true">↗</span></a><a href="https://www.dlink.com/uk/en/products/dcs-933l-day-night-network-camera" target="_blank" rel="noopener">D-Link – DCS-933L (stopgezet) <span aria-hidden="true">↗</span></a></div>
-    </article></div>
   
+  <p class="cve-empty">Camera&#x27;s en toegangscontrole: geen nieuwe kritieke meldingen die we konden bevestigen.</p>
 </section>
 <section class="section cve-group reveal" id="websites">
   <div class="section-head">
     <div class="section-tag"><span class="tag-num">§ 04</span>Websites &amp; webshops</div>
     <h2 class="section-title">Websites &amp; <em>webshops.</em></h2>
-    <p class="section-sub">WordPress, WooCommerce, Joomla en webservers.</p>
+    <p class="section-sub">WordPress, WooCommerce, Joomla en Movable Type.</p>
   </div>
   <div class="cve-grid">
     <article class="cve-card cve-card--critical">
@@ -193,44 +193,66 @@
         <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
         <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">Nu HTML Checker (zelf gehoste HTML-validator)</h3>
-      
-      <p class="cve-what">Aanvallers braken via dit lek in bij webstandaardenorganisatie W3C en stalen er onder meer wachtwoordhashes. Wie de validator als webdienst draait, loopt hetzelfde risico: een aanvaller kan zonder login opdrachten uitvoeren op de server. Er is nog geen CVE-nummer.</p>
-      <ul class="cve-steps"><li>Draai je de checker als webdienst (vnu.jar, vnu.war, npm of Docker)? Update naar 26.12.22</li><li>Kijk de server na op sporen van inbraak en vervang sleutels en wachtwoorden die erop staan</li><li>Laat de dienst niet openstaan voor het internet als dat niet nodig is</li><li>Heb je een W3C-account? Stel een nieuw wachtwoord in, ook op andere sites waar je hetzelfde gebruikte</li></ul>
-      <div class="cve-sources"><a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" target="_blank" rel="noopener">The Hacker News – inbraak bij W3C <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/w3c-data-breach/" target="_blank" rel="noopener">SecurityOnline – datalek W3C <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">WordPress-plugins met bestandsupload (Ninja Forms File Uploads, Contact Form 7-uploads, Podlove)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0740" target="_blank" rel="noopener">CVE-2026-0740</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5718" target="_blank" rel="noopener">CVE-2026-5718</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13001" target="_blank" rel="noopener">CVE-2026-13001</a></div>
+      <p class="cve-what">Securitybedrijf Censys zag tussen 12 en 23 december een aanvaller op grote schaal WordPress-sites scannen. Via oude lekken in uploadplugins plaatst hij zonder login een achterdeur op de site. Op zes sites lukte dat; veel andere waren al bijgewerkt. Hij zoekt ook naar lekken in onder meer Forminator, Elementor Pro en Hash Form.</p>
+      <ul class="cve-steps"><li>Ninja Forms File Uploads: update naar 3.3.27 of hoger. Dit is een betaalde uitbreiding, dus kijk de versie zelf na</li><li>Drag and Drop Multiple File Upload for Contact Form 7: update naar 1.3.9.8 of hoger</li><li>Podlove Podcast Publisher: update naar 4.5.2 of hoger</li><li>Werk ook WordPress zelf en alle andere plugins bij</li><li>Zoek naar onbekende .php- of .phtml-bestanden in /wp-content/ en /wp-content/uploads/, en laat daar geen PHP uitvoeren</li></ul>
+      <div class="cve-sources"><a href="https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/" target="_blank" rel="noopener">Censys – onderzoek naar de aanvallen <span aria-hidden="true">↗</span></a><a href="https://securityonline.info/wordpress-plugin-flaws-exploited-in-the-wild/" target="_blank" rel="noopener">SecurityOnline – versies met de fix <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--expl">Actief misbruikt</span><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.8</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">Movable Type en PowerCMS (websitebeheer)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615" target="_blank" rel="noopener">CVE-2026-125615</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980" target="_blank" rel="noopener">CVE-2026-144980</a></div>
+      <p class="cve-what">Nieuws over een eerder gemeld product: CISA zette op 23/12 twee lekken op de lijst van actief misbruikte kwetsbaarheden. Nieuw in onze briefing is CVE-2026-125615, waarmee een aanvaller zonder login opdrachten uitvoert via de installatiewizard. Ook PowerCMS is kwetsbaar.</p>
+      <ul class="cve-steps"><li>Update naar Movable Type 9.3.3, 9.0.13 of 8.8.9; die versies dichten beide lekken</li><li>Verwijder het bestand mt-wizard.cgi: dat is alleen nodig bij de installatie</li><li>Schakel mt-data-api.cgi uit als je de Data API niet gebruikt</li><li>PowerCMS: volg de instructies van de maker; een deel van de fixes moet nog komen</li></ul>
+      <div class="cve-sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA – toegevoegd aan KEV op 23/12 <span aria-hidden="true">↗</span></a><a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" target="_blank" rel="noopener">The Hacker News – CatDV en Movable Type <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-125615" target="_blank" rel="noopener">CVE-record CVE-2026-125615 <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--critical">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">9.2</div><div class="cve-score-label">CVSS</div></div>
+        <div class="cve-score"><div class="cve-score-num">9.3</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">iCagenda (agenda-extensie voor Joomla)</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154499" target="_blank" rel="noopener">CVE-2026-154499</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154500" target="_blank" rel="noopener">CVE-2026-154500</a></div>
-      <p class="cve-what">In de goedkeuringsmail voor nieuwe evenementen stond een link met daarin de wachtwoordhash van de ontvanger. Wie die link of hash heeft, kan daarmee inloggen, ook in het beheer van de website. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Joomla 4, 5 en 6: update iCagenda naar 4.0.19</li><li>Joomla 3 met iCagenda PRO: update naar 3.9.18</li><li>Laat wie zulke mails kreeg een nieuw wachtwoord instellen en zet MFA aan</li><li>Kun je niet meteen updaten? Schakel de Autologin-plugin van iCagenda uit</li></ul>
-      <div class="cve-sources"><a href="https://www.icagenda.com/docs/changelog/icagenda-4-0-19" target="_blank" rel="noopener">iCagenda – wijzigingen in 4.0.19 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-154499" target="_blank" rel="noopener">CVE-record CVE-2026-154499 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">YOOtheme Pro (thema en paginabouwer voor Joomla en WordPress)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154967" target="_blank" rel="noopener">CVE-2026-154967</a></div>
+      <p class="cve-what">Een bezoeker kan zonder login eigen PHP-functies laten uitvoeren op je website. Dat is bevestigd op Joomla. Het CVE-record noemt alleen Joomla, maar ook WordPress-sites met dit thema moeten volgens mySites.guru updaten. Versie 5.0.59 van vorige week is niet veilig. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Versie 5: update naar 5.0.60 of hoger</li><li>Versie 4.5: update naar 4.5.38. In 4.5.37 zit de fix ook, maar die versie kan een foutmelding geven</li><li>Weet je niet of je site dit thema gebruikt? Vraag het aan je webbouwer</li></ul>
+      <div class="cve-sources"><a href="https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/" target="_blank" rel="noopener">mySites.guru – YOOtheme Pro 5.0.60 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-154967" target="_blank" rel="noopener">CVE-record CVE-2026-154967 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.3</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">JRealtime Analytics (statistieken voor Joomla)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154989" target="_blank" rel="noopener">CVE-2026-154989</a></div>
+      <p class="cve-what">Elke bezoeker kan zonder login gegevens uit de databank van de website halen, ook wachtwoordhashes. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Update versie 3.16.5 of ouder naar 3.17 of hoger</li><li>Gebruik je de extensie niet meer? Verwijder ze volledig</li></ul>
+      <div class="cve-sources"><a href="https://mysites.guru/blog/jrealtime-analytics-3-17-security-release/" target="_blank" rel="noopener">mySites.guru – JRealtime Analytics 3.17 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-154989" target="_blank" rel="noopener">CVE-record CVE-2026-154989 <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <article class="cve-card cve-card--critical">
+      <div class="cve-card-head">
+        <div class="cve-badges"><span class="cve-badge cve-badge--critical">Kritiek</span><span class="cve-badge cve-badge--warn">Workaround</span></div>
+        <div class="cve-score"><div class="cve-score-num">9.1</div><div class="cve-score-label">CVSS</div></div>
+      </div>
+      <h3 class="cve-title">WooCommerce Multiple Email Recipients (WordPress-plugin)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144413" target="_blank" rel="noopener">CVE-2026-144413</a></div>
+      <p class="cve-what">Een aanvaller kan zonder login de mail voor een nieuw wachtwoord ook naar zichzelf laten sturen en zo het beheerdersaccount overnemen. Alle versies tot en met 1.2.16 zijn kwetsbaar. Bronnen spreken elkaar tegen over de veilige versie (1.2.17, 1.3.0 of nog geen). Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Schakel de plugin uit tot de maker een veilige versie bevestigt</li><li>Is er een versie nieuwer dan 1.2.16? Lees eerst in de wijzigingen of dit lek gedicht is</li><li>Zet MFA aan voor alle beheerders van je webshop</li><li>Kijk na of er onverwachte wachtwoordwijzigingen of beheerders zijn</li></ul>
+      <div class="cve-sources"><a href="https://www.cve.org/CVERecord?id=CVE-2026-144413" target="_blank" rel="noopener">CVE-record CVE-2026-144413 <span aria-hidden="true">↗</span></a><a href="https://www.wordfence.com/threat-intel/vulnerabilities/id/d8f6237d-8542-48c1-9ba7-cdaf68d051f0?source=cve" target="_blank" rel="noopener">Wordfence – melding <span aria-hidden="true">↗</span></a><a href="https://vuldb.com/cve/CVE-2026-144413" target="_blank" rel="noopener">VulDB – CVE-2026-144413 <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="cve-card cve-card--high">
       <div class="cve-card-head">
         <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
         <div class="cve-score"><div class="cve-score-num">7.5</div><div class="cve-score-label">CVSS</div></div>
       </div>
-      <h3 class="cve-title">WordPress-plugins Pods, eCommerce Product Catalog, Dokan en Event Booking Manager</h3>
-      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-97021" target="_blank" rel="noopener">CVE-2026-97021</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-96569" target="_blank" rel="noopener">CVE-2026-96569</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151991" target="_blank" rel="noopener">CVE-2026-151991</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141366" target="_blank" rel="noopener">CVE-2026-141366</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151963" target="_blank" rel="noopener">CVE-2026-151963</a></div>
-      <p class="cve-what">Via Pods en eCommerce Product Catalog kan iemand zonder login gegevens uit de database halen; bij Pods alleen met een bepaalde instelling. Via Pods, Dokan en Event Booking Manager kan een bezoeker kwaadaardige code in de website plaatsen. De updates bestonden al, de details zijn nu publiek. Misbruik is niet gemeld.</p>
-      <ul class="cve-steps"><li>Pods: update 3.3.9.2 of ouder naar 3.3.9.5</li><li>eCommerce Product Catalog: update 3.7.0 of ouder naar 3.7.2</li><li>Dokan: update 5.3.8 of ouder naar 5.3.11</li><li>Event Booking Manager for WooCommerce: update 5.7.18 of ouder naar 5.7.20</li><li>Zet automatische updates aan en verwijder plugins die je niet gebruikt</li></ul>
-      <div class="cve-sources"><a href="https://www.cve.org/CVERecord?id=CVE-2026-97021" target="_blank" rel="noopener">CVE-record CVE-2026-97021 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151991" target="_blank" rel="noopener">CVE-record CVE-2026-151991 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-141366" target="_blank" rel="noopener">CVE-record CVE-2026-141366 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-151963" target="_blank" rel="noopener">CVE-record CVE-2026-151963 <span aria-hidden="true">↗</span></a><a href="https://wordpress.org/plugins/pods/#developers" target="_blank" rel="noopener">WordPress.org – Pods, wijzigingen <span aria-hidden="true">↗</span></a></div>
-    </article>
-    <article class="cve-card cve-card--high">
-      <div class="cve-card-head">
-        <div class="cve-badges"><span class="cve-badge cve-badge--high">Hoog</span><span class="cve-badge cve-badge--ok">Patch beschikbaar</span></div>
-        <div class="cve-score"><div class="cve-score-num">7.5</div><div class="cve-score-label">CVSS</div></div>
-      </div>
-      <h3 class="cve-title">ModSecurity (firewall voor websites)</h3>
-      
-      <p class="cve-what">Met één klein verzoek kan een aanvaller zonder login de webserver laten vastlopen. Sommige lekken laten ook aanvallen langs de firewall glippen. Wie vorige week al updatete naar 2.9.16 of 3.0.18, moet opnieuw updaten. Er zijn geen CVE-nummers en er is geen misbruik gemeld.</p>
-      <ul class="cve-steps"><li>Beheer je zelf een webserver? Update mod_security2 naar 2.9.17 of libmodsecurity3 naar 3.0.19</li><li>Alleen &#x27;DetectionOnly&#x27; aanzetten beschermt niet</li><li>Staat je website bij een hostingbedrijf? Vraag of de update gepland is</li></ul>
-      <div class="cve-sources"><a href="https://securityonline.info/modsecurity-vulnerabilities-2-9-17/" target="_blank" rel="noopener">SecurityOnline – ModSecurity 2.9.17 <span aria-hidden="true">↗</span></a></div>
+      <h3 class="cve-title">Essential Addons for Elementor (WordPress-plugin)</h3>
+      <div class="cve-ids"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151988" target="_blank" rel="noopener">CVE-2026-151988</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147790" target="_blank" rel="noopener">CVE-2026-147790</a></div>
+      <p class="cve-what">Deze plugin draait op meer dan een miljoen websites. Een bezoeker kan zonder login gegevens uit de databank halen of via een bestelling kwaadaardige code in de website plaatsen. Misbruik is niet gemeld.</p>
+      <ul class="cve-steps"><li>Update versie 6.8.12 of ouder naar 6.8.14 (de nieuwste versie)</li><li>Zet automatische updates aan voor deze plugin</li></ul>
+      <div class="cve-sources"><a href="https://www.cve.org/CVERecord?id=CVE-2026-151988" target="_blank" rel="noopener">CVE-record CVE-2026-151988 <span aria-hidden="true">↗</span></a><a href="https://www.cve.org/CVERecord?id=CVE-2026-147790" target="_blank" rel="noopener">CVE-record CVE-2026-147790 <span aria-hidden="true">↗</span></a><a href="https://wordpress.org/plugins/essential-addons-for-elementor-lite/#developers" target="_blank" rel="noopener">WordPress.org – wijzigingen <span aria-hidden="true">↗</span></a></div>
     </article></div>
   
 </section>
@@ -243,34 +265,34 @@
   </div>
   <div class="cve-fixed-list">
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Proxmox VE</span>
-      <span class="cve-fixed-ver">spiceterm 3.4.3 en vncterm 1.9.3</span>
-      <a href="https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878811" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Forgejo</span>
+      <span class="cve-fixed-ver">17.0.5 en 15.0.15</span>
+      <a href="https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Grafana</span>
-      <span class="cve-fixed-ver">13.4.1, 13.3.4, 13.2.9, 13.1.13, 13.0.16, 12.4.18</span>
-      <a href="https://forethreat.com/news/grafana-sql-expressions-rce-cve-2026-142621/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Dell PowerProtect Data Manager</span>
+      <span class="cve-fixed-ver">20.4.0.0</span>
+      <a href="https://securityonline.info/dell-powerprotect-data-manager-cve-2026-151372/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">iCagenda voor Joomla</span>
-      <span class="cve-fixed-ver">4.0.19; PRO voor Joomla 3: 3.9.18</span>
-      <a href="https://www.icagenda.com/docs/changelog" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Synology PHP-pakket (22/12)</span>
+      <span class="cve-fixed-ver">PHP 8.2.37-0173, 8.3.38-0053, 8.4.29-0053</span>
+      <a href="https://www.synology.com/en-global/security/advisory/Synology_SA_26_25" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Nu HTML Checker</span>
-      <span class="cve-fixed-ver">26.12.22</span>
-      <a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">YOOtheme Pro</span>
+      <span class="cve-fixed-ver">5.0.60 en 4.5.38</span>
+      <a href="https://mysites.guru/blog/yootheme-pro-5-0-60-security-release/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">ModSecurity</span>
-      <span class="cve-fixed-ver">mod_security2 2.9.17; libmodsecurity3 3.0.19</span>
-      <a href="https://securityonline.info/modsecurity-vulnerabilities-2-9-17/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">JRealtime Analytics voor Joomla (22/12)</span>
+      <span class="cve-fixed-ver">3.17</span>
+      <a href="https://mysites.guru/blog/jrealtime-analytics-3-17-security-release/" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cve-fixed-row">
-      <span class="cve-fixed-prod">Microsoft Edge (21/12)</span>
-      <span class="cve-fixed-ver">159.0.4402.78</span>
-      <a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
+      <span class="cve-fixed-prod">Essential Addons for Elementor (22/12)</span>
+      <span class="cve-fixed-ver">6.8.14</span>
+      <a href="https://wordpress.org/plugins/essential-addons-for-elementor-lite/#developers" target="_blank" rel="noopener">Bron <span aria-hidden="true">↗</span></a>
     </div></div>
 </section>
 
@@ -279,7 +301,7 @@
     <div class="section-tag"><span class="tag-num">§ ARCHIEF</span>Vorige briefings</div>
     <h2 class="section-title">Eerder <em>gemeld.</em></h2>
   </div>
-  <div class="cve-archive-list"><a href="/cve/2026-12-23/" aria-current="page">23/12/2026</a><a href="/cve/2026-12-22/">22/12/2026</a><a href="/cve/2026-12-21/">21/12/2026</a><a href="/cve/2026-12-18/">18/12/2026</a><a href="/cve/2026-12-17/">17/12/2026</a><a href="/cve/2026-12-16/">16/12/2026</a><a href="/cve/2026-12-15/">15/12/2026</a><a href="/cve/2026-12-14/">14/12/2026</a><a href="/cve/2026-12-11/">11/12/2026</a><a href="/cve/2026-12-10/">10/12/2026</a><a href="/cve/2026-12-09/">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
+  <div class="cve-archive-list"><a href="/cve/2026-12-24/" aria-current="page">24/12/2026</a><a href="/cve/2026-12-23/">23/12/2026</a><a href="/cve/2026-12-22/">22/12/2026</a><a href="/cve/2026-12-21/">21/12/2026</a><a href="/cve/2026-12-18/">18/12/2026</a><a href="/cve/2026-12-17/">17/12/2026</a><a href="/cve/2026-12-16/">16/12/2026</a><a href="/cve/2026-12-15/">15/12/2026</a><a href="/cve/2026-12-14/">14/12/2026</a><a href="/cve/2026-12-11/">11/12/2026</a><a href="/cve/2026-12-10/">10/12/2026</a><a href="/cve/2026-12-09/">09/12/2026</a><a href="/cve/2026-12-08/">08/12/2026</a><a href="/cve/2026-12-07/">07/12/2026</a><a href="/cve/2026-12-04/">04/12/2026</a><a href="/cve/2026-12-03/">03/12/2026</a><a href="/cve/2026-12-02/">02/12/2026</a></div>
 </section>
 
 <section class="section wb-contact reveal" id="contact">
@@ -290,7 +312,7 @@
   </div>
   <div class="wb-contact-actions">
     <a href="tel:+32496797671" class="btn btn-primary">04 96 79 76 71 <span class="btn-arrow">→</span></a>
-    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2023/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
+    <a href="mailto:mike@it-mike.be?subject=CVE-briefing%2024/12/2026" class="btn btn-ghost">mike@it-mike.be</a>
   </div>
 </section>
 
