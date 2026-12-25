@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-25",
+  "period": "24/12 ochtend – 25/12 ochtend",
+  "headline": "PaperCut-printservers worden aangevallen,",
+  "headline_em": "en de patch komt pas na Kerstmis.",
+  "summary": "Aanvallers misbruiken nog niet gedichte lekken in PaperCut NG en MF. Haal je printserver nu van het internet; de update komt in de nacht van 28 op 29 december. Ook voor een lek in Windows-bestandsdeling is er nog geen patch, wel een workaround. En in het Linux-pakket anacron zat een verborgen achterdeur.",
+  "stats": {
+    "critical": 7,
+    "exploited": 2,
+    "fixes": 5
+  },
+  "groups": [
+    {
+      "id": "systeembeheer",
+      "label": "Systeembeheer",
+      "title": "Printservers, Windows",
+      "title_em": "& Linux.",
+      "sub": "Voor wie printservers, Windows- en Linux-servers, virtualisatie of aanmeldplatformen beheert.",
+      "items": [
+        {
+          "product": "PaperCut NG en MF (printbeheer)",
+          "cves": [],
+          "score": "",
+          "severity": "critical",
+          "exploited": true,
+          "status": "nopatch",
+          "what": "Aanvallers combineren meerdere onbekende lekken om PaperCut-servers aan te vallen die vanaf het internet bereikbaar zijn. PaperCut geeft nog geen CVE-nummers of score. Ook de recente versies 26.0.7 en 25.0.14 zijn kwetsbaar. PaperCut Hive, Pocket, Mobility Print en Print Deploy zijn niet getroffen.",
+          "steps": [
+            "Blokkeer nu alle toegang vanaf het internet, ook via een reverse proxy. Gebruik een VPN voor beheer op afstand",
+            "Plan de update naar 26.0.8 of 25.0.15. Die verschijnt op dinsdag 29/12 om 00.00 uur Belgische tijd",
+            "Versie 24 of ouder krijgt geen fix: stap nu al over naar versie 26 en installeer daarna de nieuwe update",
+            "Zoek naar onbekende beheerders, vreemde bestanden in server/lib-ext/ en een ontbrekend of ingekort server.log",
+            "Vermoed je een inbraak? Stel je back-ups veilig, installeer de server volledig opnieuw en zet een back-up terug van vóór het incident"
+          ],
+          "sources": [
+            {
+              "label": "PaperCut – aankondiging van de update",
+              "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+            },
+            {
+              "label": "BleepingComputer – PaperCut",
+              "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+            },
+            {
+              "label": "The Hacker News – PaperCut",
+              "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+            }
+          ]
+        },
+        {
+          "product": "Windows 11 en Windows Server 2022/2025 (bestandsdeling via SMB), ook Samba",
+          "cves": [
+            "CVE-2026-126983"
+          ],
+          "score": "7.4",
+          "severity": "high",
+          "exploited": false,
+          "status": "mitigation",
+          "what": "Wie al op je netwerk zit en het verkeer kan onderscheppen, kan zich voordoen als een aangemelde gebruiker en diens gedeelde bestanden lezen, wijzigen of wissen. Microsoft werkt aan een patch, maar geeft nog geen datum. Samba is al gepatcht. Misbruik is niet gemeld.",
+          "steps": [
+            "Verplicht SMB-versleuteling op de server: Set-SmbServerConfiguration -EncryptData $true. Test eerst: toestellen zonder SMB 3.0, zoals oude scanners, kunnen dan niet meer verbinden",
+            "Lukt dat niet? Haal AES-GMAC uit de lijst met handtekeningmethodes (zie Microsoft) en herstart. Doe dit niet op systemen met SMB over RDMA: die kunnen crashen",
+            "Laat poort 445 alleen toe binnen vertrouwde delen van je netwerk",
+            "Samba op Linux: minstens 4.25.3, 4.24.10 of 4.23.14. Neem meteen 4.25.4, 4.24.11 of 4.23.15, want die dichten ook het lek uit onze briefing van 23/12"
+          ],
+          "sources": [
+            {
+              "label": "Microsoft – advisory ADV260003",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"
+            },
+            {
+              "label": "BleepingComputer – SMB-lek",
+              "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+            },
+            {
+              "label": "Samba – advisory CVE-2026-126983",
+              "url": "https://www.samba.org/samba/security/CVE-2026-126983.html"
+            }
+          ]
+        },
+        {
+          "product": "Anacron op Ubuntu 26.10, Debian testing en Kali (achterdeur)",
+          "cves": [
+            "CVE-2026-159651"
+          ],
+          "score": "7.0",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Google vond een bewust verstopte achterdeur in anacron, een programma dat geplande taken uitvoert. Wie al op het toestel kan én het juiste geheime bestand heeft, krijgt volledige controle. Wie erachter zit is onbekend; misbruik is niet bevestigd. Debian stable en Ubuntu 26.04 LTS en ouder zijn niet getroffen.",
+          "steps": [
+            "Kijk je versie na met: dpkg -s anacron. Versies 2.3-46 tot en met 2.3-53 zijn getroffen",
+            "Debian testing: update naar 2.3-53.1 of hoger",
+            "Ubuntu 26.10: op 25/12 's ochtends vonden we nog geen gecorrigeerd pakket. Verwijder anacron tot het er is, en kijk eerst welke taken het gebruiken",
+            "Vind je sporen van misbruik? Installeer het toestel volledig opnieuw"
+          ],
+          "sources": [
+            {
+              "label": "Google – melding op oss-security",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+            },
+            {
+              "label": "SecurityOnline – status per distributie",
+              "url": "https://securityonline.info/anacron-backdoor-debian-ubuntu/"
+            },
+            {
+              "label": "Ubuntu – pakketversies anacron",
+              "url": "https://launchpad.net/ubuntu/+source/anacron"
+            }
+          ]
+        },
+        {
+          "product": "Proxmox VE (virtualisatie, netwerkfunctie SDN)",
+          "cves": [
+            "CVE-2026-158251"
+          ],
+          "score": "9.4",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een ander lek dan dat uit onze briefing van 23/12. Een account dat alleen virtuele netwerken mag beheren, kan alle servers in de cluster overnemen. De technische uitleg staat online; misbruik is niet gemeld. Beheren alleen volledige beheerders je netwerken? Dan is het extra risico klein.",
+          "steps": [
+            "Werk op elke node de pakketten libpve-network-api-perl en libpve-network-perl bij naar 1.6.16 of hoger",
+            "Kijk met 'pveum acl list' na wie de rol PVESDNAdmin of het recht SDN.Allocate heeft, ook bij API-tokens",
+            "Controleer /etc/pve/sdn/subnets.cfg op vreemde regels: de update verwijdert die niet"
+          ],
+          "sources": [
+            {
+              "label": "Proxmox – advisory PSA-2026-00136-1",
+              "url": "https://forum.proxmox.com/threads/proxmox-virtual-environment-security-advisories.149331/post-878811"
+            },
+            {
+              "label": "SecurityOnline – Proxmox SDN",
+              "url": "https://securityonline.info/proxmox-sdn-vulnerability-cve-2026-158251/"
+            }
+          ]
+        },
+        {
+          "product": "Dell System Update (updatetool voor Dell-servers)",
+          "cves": [
+            "CVE-2026-128955",
+            "CVE-2026-128953"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Volgens Dell kan een aanvaller op afstand en zonder login eigen code uitvoeren via deze tool, die firmware en drivers van servers bijwerkt. Het CVE-record maakt geen melding van misbruik.",
+          "steps": [
+            "Kijk na of Dell System Update (DSU) op je servers staat",
+            "Update naar versie 2.3.0.2 of hoger",
+            "Gebruik je de tool niet? Verwijder ze"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-128955",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-128955"
+            },
+            {
+              "label": "Dell – advisory DSA-2026-553",
+              "url": "https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities"
+            }
+          ]
+        },
+        {
+          "product": "IBM Security Verify Access en Verify Identity Access (aanmeldplatform)",
+          "cves": [
+            "CVE-2026-17205",
+            "CVE-2026-13261",
+            "CVE-2026-16820",
+            "CVE-2026-19495",
+            "CVE-2026-16995"
+          ],
+          "score": "9.8",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "IBM dicht 27 lekken, waarvan vijf kritiek. Door het ergste kan een aanvaller zonder login de aanmelding omzeilen en bij de toepassingen erachter komen. Misbruik is niet gemeld, maar het Nederlandse NCSC verwacht pogingen.",
+          "steps": [
+            "Security Verify Access 10.0: update naar 10.0.9.5",
+            "Verify Identity Access 11.0: update naar 11.0.4",
+            "Draai je de containerversie? Daarvoor heeft IBM aparte updates"
+          ],
+          "sources": [
+            {
+              "label": "NCSC Nederland – NCSC-2026-0597",
+              "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0597.html"
+            },
+            {
+              "label": "IBM – beveiligingsadvies",
+              "url": "https://www.ibm.com/support/pages/node/7301977"
+            }
+          ]
+        },
+        {
+          "product": "Argo CD (uitrol van software op Kubernetes)",
+          "cves": [
+            "CVE-2026-159562",
+            "CVE-2026-159564",
+            "CVE-2026-159568"
+          ],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Iemand met een beperkt account, of met schrijfrechten op een gekoppelde code-opslag, kan opdrachten uitvoeren op de Argo CD-server en zo aan wachtwoorden en sleutels komen. De CVE-records maken geen melding van misbruik.",
+          "steps": [
+            "Update naar Argo CD 3.4.19, 3.5.13 of 3.6.7",
+            "Nog op versie 2? Het CVE-record noemt daarvoor geen fix: plan de overstap naar versie 3",
+            "Beperk wie mag aanmelden en wie code mag toevoegen aan gekoppelde projecten"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-159562",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-159562"
+            },
+            {
+              "label": "CVE-record CVE-2026-159564",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-159564"
+            }
+          ]
+        },
+        {
+          "product": "Dokploy (zelf apps en websites hosten)",
+          "cves": [
+            "CVE-2026-159640"
+          ],
+          "score": "9.9",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Een gebruiker die diensten mag aanmaken, kan opdrachten uitvoeren op de server zelf. Een account is dus wel nodig. Het CVE-record maakt geen melding van misbruik.",
+          "steps": [
+            "Update versies 0.28.0 en hoger naar 0.31.0",
+            "Geef alleen mensen die je vertrouwt het recht om diensten aan te maken",
+            "Zet het beheerpaneel achter een VPN"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-159640",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-159640"
+            },
+            {
+              "label": "Dokploy – versie 0.31.0",
+              "url": "https://github.com/Dokploy/dokploy/releases/tag/v0.31.0"
+            }
+          ]
+        },
+        {
+          "product": "Apache Tomcat (webserver voor Java-toepassingen, WebDAV)",
+          "cves": [
+            "CVE-2026-138046"
+          ],
+          "score": "9.8",
+          "severity": "medium",
+          "exploited": false,
+          "status": "patch",
+          "what": "Met een extra schuine streep in het adres kan iemand bepaalde toegangsregels omzeilen. Dat speelt alleen bij WebDAV. Bronnen spreken elkaar tegen: het Franse CERT-FR vermeldt score 9.8 en publieke testcode, Apache zelf noemt het risico laag. Wij volgen Apache, maar raden de update wel aan. Misbruik is niet gemeld.",
+          "steps": [
+            "Update naar Tomcat 11.0.30, 10.1.63 of 9.0.125",
+            "Gebruik je WebDAV niet? Zet het uit",
+            "Zit Tomcat in een pakket van je softwareleverancier? Vraag wanneer die de update levert"
+          ],
+          "sources": [
+            {
+              "label": "CERT-FR – CERTFR-2026-AVI-1753",
+              "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/"
+            },
+            {
+              "label": "Apache – beveiliging Tomcat 11",
+              "url": "https://tomcat.apache.org/security-11.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algemeen",
+      "label": "Algemeen",
+      "title": "Voor",
+      "title_em": "iedereen.",
+      "sub": "iPhone.",
+      "items": [
+        {
+          "product": "iPhone (AirDrop)",
+          "cves": [
+            "CVE-2026-114015"
+          ],
+          "score": "8.1",
+          "severity": "high",
+          "exploited": false,
+          "status": "patch",
+          "what": "Nieuws over een lek uit onze briefing van 22/12: onderzoekers tonen dat iemand in de buurt een iPhone kan overnemen via AirDrop, zonder dat je iets aantikt. Dat werkte op iOS 27.3. Misbruik van dit lek is niet gemeld, maar dezelfde update dicht ook een lek dat wel misbruikt wordt.",
+          "steps": [
+            "Update naar iOS 27.3.1 via Instellingen > Algemeen > Software-update, of iOS 18.7.13 op oudere toestellen",
+            "Kun je nog niet updaten? Zet AirDrop op 'Ontvangen uit'",
+            "Weiger AirDrop-bestanden die je niet verwacht",
+            "Werk al je Apple-toestellen bij: volgens de onderzoekers kan een gehackt toestel ook je andere toestellen in gevaar brengen"
+          ],
+          "sources": [
+            {
+              "label": "SecurityOnline – aanval via AirDrop",
+              "url": "https://securityonline.info/airdrop-zero-click-exploit-cve-2026-114015/"
+            },
+            {
+              "label": "Apple – iOS 27.3.1 en iPadOS 27.3.1",
+              "url": "https://support.apple.com/en-us/150281"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cameras",
+      "label": "Camera's & toegang",
+      "title": "Camera's &",
+      "title_em": "toegangscontrole.",
+      "sub": "IP-camera's, recorders, badgelezers en deursystemen.",
+      "items": [],
+      "empty_note": "Camera's en toegangscontrole: we vonden geen nieuwe kritieke meldingen."
+    },
+    {
+      "id": "websites",
+      "label": "Websites & webshops",
+      "title": "Websites &",
+      "title_em": "webshops.",
+      "sub": "WooCommerce, Magento, WordPress en Joomla.",
+      "items": [
+        {
+          "product": "Webshops en betaalpagina's (o.a. WooCommerce en Magento)",
+          "cves": [],
+          "score": "",
+          "severity": "high",
+          "exploited": true,
+          "status": "mitigation",
+          "what": "Criminelen verstoppen code op betaalpagina's om kaartgegevens te stelen. Meer dan 300 betaalpagina's zijn getroffen, vooral via scripts van externe leveranciers. Dit is een aanvalscampagne, geen lek in één product, en er is dus geen CVE-nummer.",
+          "steps": [
+            "Bekijk welke scripts op je betaalpagina laden en verwijder wat je niet herkent of niet nodig hebt",
+            "Test met een product in je winkelmandje en als gewone bezoeker: de code verschijnt soms alleen bij het afrekenen en niet voor beheerders",
+            "Maakt je betaalpagina een WebRTC-verbinding? Behandel dat als een inbraak",
+            "Controleer in Google Tag Manager of er geen onbekende containers of tags zijn",
+            "Werk je webshop en plugins bij en zet MFA aan voor alle beheerders"
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News – kaartdiefstal op betaalpagina's",
+              "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html"
+            }
+          ]
+        },
+        {
+          "product": "JoomCCK (extensie voor Joomla)",
+          "cves": [
+            "CVE-2026-155576",
+            "CVE-2026-155579",
+            "CVE-2026-155578"
+          ],
+          "score": "9.2",
+          "severity": "critical",
+          "exploited": false,
+          "status": "patch",
+          "what": "Nieuwe lekken, bovenop die uit onze briefing van 22/12. Een bezoeker zonder login kan in bepaalde opstellingen eigen code op je site plaatsen, of bestanden lezen en wissen. De versie 6.4.5 die we toen aanraadden, is dus niet meer voldoende. De CVE-records maken geen melding van misbruik.",
+          "steps": [
+            "Update JoomCCK naar 6.4.9 of hoger",
+            "Zoek in de uploadmap naar onbekende .php-bestanden",
+            "Gebruik je de extensie niet meer? Verwijder ze volledig"
+          ],
+          "sources": [
+            {
+              "label": "CVE-record CVE-2026-155576",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-155576"
+            },
+            {
+              "label": "JoomCCK – versie 6.4.9",
+              "url": "https://github.com/JoomCoder-com/JoomCCK/releases/tag/6.4.9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "product": "Anacron (Debian)",
+      "fix": "2.3-53.1",
+      "url": "https://securityonline.info/anacron-backdoor-debian-ubuntu/"
+    },
+    {
+      "product": "Dell System Update",
+      "fix": "2.3.0.2",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-128955"
+    },
+    {
+      "product": "Argo CD",
+      "fix": "3.4.19, 3.5.13 en 3.6.7",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-159562"
+    },
+    {
+      "product": "Dokploy",
+      "fix": "0.31.0",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-159640"
+    },
+    {
+      "product": "JoomCCK voor Joomla",
+      "fix": "6.4.9",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-155576"
+    }
+  ]
+}
